@@ -106,7 +106,7 @@
   .intro{ font-size:19px; line-height:1.45; max-width:46ch; }
   .intro b{ color:var(--red); }
   .progress-row{ display:flex; align-items:center; gap:12px; margin:18px 0 6px; flex-wrap:wrap; }
-  .progress-hearts{ font-size:26px; letter-spacing:4px; color:#e5d9c8; }
+  .progress-hearts{ font-size:19px; letter-spacing:2px; color:#e5d9c8; }
   .progress-hearts .on{ color:var(--pink); animation:heartBeat 1.4s ease-in-out infinite; display:inline-block; }
   @keyframes heartBeat{ 0%,100%{ transform:scale(1); } 18%{ transform:scale(1.22); } 36%{ transform:scale(1); } 54%{ transform:scale(1.14); } }
   .progress-label{ font-family:"Caveat",cursive; font-size:24px; color:var(--ink); }
@@ -423,7 +423,88 @@
   .reaction.toosoon .r-heart{ color:var(--red); }
   .reaction.result .r-heart{ color:var(--pink); animation:heartBeat .8s ease-in-out 2; }
 
-  /* nivel 6: une las estrellas */
+
+  /* niveles 6-11: juegos nuevos */
+  .memory-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:18px; }
+  .mem-card{
+    aspect-ratio:.82; border:2.5px solid var(--ink); border-radius:14px 16px 12px 18px;
+    background:repeating-linear-gradient(45deg,var(--soft) 0 10px,#f9d3de 10px 20px);
+    font-size:clamp(30px,9vw,44px); line-height:1; color:#fff; padding:0;
+    box-shadow:2px 3px 0 rgba(34,48,74,.18); transition:transform .18s ease, background .18s ease;
+  }
+  .mem-card .face{ display:block; transform:scale(0); transition:transform .2s cubic-bezier(.2,1.8,.4,1); }
+  .mem-card.flipped{ background:#fff; transform:rotate(-1.5deg); }
+  .mem-card.flipped .face{ transform:scale(1); }
+  .mem-card.matched{ background:var(--cream); border-color:var(--gold); animation:heartBeat .7s ease-in-out; }
+  .mem-card:active{ transform:scale(.94); }
+
+  .simon-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:20px; }
+  .simon-pad{
+    aspect-ratio:1.25; border:3px solid var(--ink); border-radius:20px 24px 18px 26px;
+    font-size:64px; line-height:1; color:rgba(255,255,255,.92); padding:0;
+    box-shadow:3px 4px 0 rgba(34,48,74,.22); transition:transform .12s ease, filter .12s ease, opacity .12s ease;
+    opacity:.82;
+  }
+  .simon-pad.lit{ opacity:1; filter:brightness(1.35) saturate(1.3); transform:scale(1.06) rotate(-2deg);
+    box-shadow:0 0 0 6px rgba(244,184,201,.75), 3px 4px 0 rgba(34,48,74,.22); }
+  .simon-pad:active{ transform:scale(.95); }
+  .simon-pad:disabled{ cursor:default; }
+
+  .quiz-q{ font-family:"Caveat",cursive; font-size:clamp(30px,7.5vw,38px); font-weight:700;
+    text-align:center; padding:24px 18px 6px; margin:0; line-height:1.15; }
+  .quiz-q span{ color:var(--red); }
+  .quiz-options{ display:flex; flex-direction:column; gap:12px; padding:18px; }
+  .quiz-btn{
+    background:rgba(255,255,255,.92); border:2.5px solid var(--ink); border-radius:16px 20px 14px 22px;
+    padding:13px 18px; font-size:19px; color:var(--ink); text-align:left;
+    box-shadow:3px 4px 0 rgba(34,48,74,.16); transition:transform .15s ease;
+  }
+  .quiz-btn:nth-child(odd){ transform:rotate(-.5deg); }
+  .quiz-btn:nth-child(even){ transform:rotate(.5deg); }
+  .quiz-btn:active{ transform:scale(.97); }
+  .quiz-btn.right{ background:var(--cream); border-color:var(--gold); color:var(--red); animation:heartBeat .7s ease-in-out; }
+  .quiz-btn.wrong{ animation:shakeX .35s ease; border-color:var(--red); opacity:.65; }
+
+  .odd-grid{ display:grid; gap:8px; padding:18px; }
+  .odd-cell{
+    aspect-ratio:1; border:2px dashed rgba(34,48,74,.18); border-radius:14px; background:rgba(255,255,255,.75);
+    font-size:clamp(26px,8vw,40px); line-height:1; padding:0; color:var(--pink);
+    transition:transform .15s ease;
+  }
+  .odd-cell:active{ transform:scale(.9); }
+  .odd-cell.found{ background:var(--cream); border:2.5px solid var(--gold); animation:heartBeat .8s ease-in-out 2; }
+  .odd-cell.wrong{ animation:shakeX .35s ease; }
+
+  .timing-wrap{ padding:34px 20px 26px; text-align:center; }
+  .timing-heart{ font-size:74px; line-height:1; color:var(--soft); display:block; margin-bottom:20px;
+    transition:color .15s ease, transform .15s ease; }
+  .timing-heart.hit{ color:var(--pink); transform:scale(1.25) rotate(-6deg); text-shadow:0 0 26px rgba(226,84,122,.7); }
+  .timing-track{
+    position:relative; height:34px; border:2.5px solid var(--ink); border-radius:999px;
+    background:repeating-linear-gradient(90deg,#fff 0 22px,#fdf3e3 22px 44px); overflow:hidden;
+  }
+  .timing-zone{ position:absolute; top:0; bottom:0; background:rgba(226,84,122,.5);
+    border-left:3px dashed var(--red); border-right:3px dashed var(--red); }
+  .timing-needle{ position:absolute; top:-2px; bottom:-2px; width:6px; margin-left:-3px;
+    background:var(--ink); border-radius:99px; box-shadow:0 0 0 2px #fff; }
+  .timing-needle::after{ content:"♥"; position:absolute; top:-4px; left:50%; transform:translateX(-50%);
+    font-size:17px; color:var(--red); }
+
+  .whack-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:18px; }
+  .whack-cell{
+    aspect-ratio:1; border:2.5px solid var(--ink); border-radius:50% 46% 52% 48%; padding:0;
+    background:radial-gradient(circle at 50% 78%, rgba(244,184,201,.65), rgba(255,255,255,.85) 68%);
+    font-size:clamp(38px,11vw,54px); line-height:1; color:var(--pink);
+    box-shadow:2px 3px 0 rgba(34,48,74,.16); overflow:hidden;
+  }
+  .whack-cell .w-heart{ display:block; transform:translateY(120%) scale(.6); opacity:0;
+    transition:transform .16s cubic-bezier(.2,1.7,.4,1), opacity .12s ease; }
+  .whack-cell.up .w-heart{ transform:translateY(0) scale(1); opacity:1; animation:heartBeat .9s ease-in-out infinite; }
+  .whack-cell.golden{ color:var(--gold); }
+  .whack-cell.caught{ background:var(--cream); border-color:var(--gold); }
+  .whack-cell:active{ transform:scale(.95); }
+
+  /* nivel 12: une las estrellas */
   .sky{
     aspect-ratio:1; max-width:500px; margin:0 auto;
     background:radial-gradient(ellipse at 70% 15%, #3b4a7a 0%, #22304a 55%, #182238 100%);
@@ -576,8 +657,8 @@
   <section id="home">
     <div class="doodles" aria-hidden="true"><span>♥</span><span class="g">★</span><span class="r">♥</span><span>☾</span><span class="g">♥</span></div>
     <h1>para Verónica</h1>
-    <p class="subtitle">parte 2: juegos nuevos (con premios)</p>
-    <p class="intro">Los juegos de antes ya te los sabías de memoria… así que los he quitado todos y he metido <b>6 juegos nuevos</b>, más bonitos y más ñoños que nunca. En cada nivel se desbloquea un <b>vale de verdad</b> para hacer cosas juntos. Pásalos en orden y quédate con todos. Sin trampas, eh. Bueno… alguna trampita a tu favor sí que hay.</p>
+    <p class="subtitle">parte 2: ¡ahora con 12 niveles!</p>
+    <p class="intro">Me pediste más… y aquí tienes <b>12 niveles</b> en total: los que ya te encantaron y <b>6 juegos nuevos</b> todavía más ñoños. En cada nivel se desbloquea un <b>vale de verdad</b> para hacer cosas juntos, así que al final tendrás la cartera llenita. Pásalos en orden y quédate con todos. Sin trampas, eh. Bueno… alguna trampita a tu favor sí que hay.</p>
 
     <div class="progress-row">
       <span class="progress-hearts" id="progress-hearts" aria-hidden="true"></span>
@@ -629,7 +710,7 @@
       <p>Así que prepárate, porque pienso seguir desbloqueando niveles a tu lado, uno a uno, sin prisa y sin final. Y cuando se acaben los vales, inventamos más. Y cuando se acaben las ideas, te miro y se me ocurren otras mil.</p>
       <p class="sign">— Sergio ♥</p>
       <div class="wax-seal" aria-hidden="true">♥</div>
-      <p class="pd">p.d. los vales no caducan. Y yo tampoco pienso caducar a tu lado.</p>
+      <p class="pd">p.d. los 12 vales no caducan. Y yo tampoco pienso caducar a tu lado.</p>
     </div>
 
     <div class="final-question">
@@ -641,7 +722,7 @@
       <p class="final-answer-msg" id="final-answer-msg" aria-live="polite"></p>
     </div>
 
-    <p class="final-hearts" aria-hidden="true">♥ ♥ ♥ ♥ ♥</p>
+    <p class="final-hearts" aria-hidden="true">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</p>
     <div class="center">
       <button class="big-btn" id="final-map-btn" type="button">ver mis vales</button>
     </div>
@@ -695,6 +776,30 @@
       intro:"Espera… espera… y en cuanto el corazón se ponga <b>dorado</b>, tócalo lo más rápido que puedas. Hay que acertar <b>3 veces</b> sin adelantarse. Cupido está mirando.",
       winLine:"ni cupido te gana a reflejos",
       vale:{ title:"Merienda (o desayuno)", desc:"Vale por una merienda rica juntos, o desayuno si eres más de mañanas. Tú mandas la hora." } },
+    { icon:"♡", name:"Memoria enamorada", desc:"encuentra las 6 parejas escondidas",
+      intro:"Hay <b>6 parejas</b> escondidas boca abajo, como nosotros al principio: buscándose. Voltea dos cartas y encuentra cada pareja. Sin prisa, que el amor verdadero no caduca… ni se penaliza.",
+      winLine:"todas las parejas encontradas, como nosotros",
+      vale:{ title:"Un picnic juntos", desc:"Vale por un picnic con cositas ricas, mantita y cero prisas. Tú eliges el sitio bonito." } },
+    { icon:"♪", name:"Simón de corazones", desc:"repite la melodía de colores",
+      intro:"Cuatro corazones van a cantarte una <b>secuencia</b>. Escúchala, mírala bien y repítela tocando en el mismo orden. Cada ronda suena un poquito más larga… como lo que siento por ti.",
+      winLine:"nuestra melodía, aprendida de memoria",
+      vale:{ title:"Tarde de juegos juntos", desc:"Vale por una tarde de juegos a tu elección: bolos, minigolf, recreativos… El perdedor invita a un refresco." } },
+    { icon:"?", name:"El quiz de pareja", desc:"5 preguntas, una sola verdad",
+      intro:"Examen sorpresa, pero de los fáciles: <b>5 preguntas</b> sobre nosotros y solo una respuesta es la verdadera. Si fallas no pasa nada… te doy otra oportunidad, como siempre.",
+      winLine:"examen aprobado con matrícula de amor",
+      vale:{ title:"Sesión de fotos tontas", desc:"Vale por una sesión de fotos juntos haciendo el tonto, con la mejor foto de fondo de pantalla para los dos." } },
+    { icon:"◎", name:"El corazón distinto", desc:"encuentra el que no es como los demás",
+      intro:"Entre tanto corazón hay uno <b>diferente</b> escondido, como tú entre toda la gente. Encuéntralo en <b>5 rondas</b>… cada vez se esconde un poquito mejor.",
+      winLine:"te encontraría entre mil corazones",
+      vale:{ title:"Abrazo de oso larguísimo", desc:"Vale por un abrazo de oso de un minuto entero, sin soltar y sin mirar el reloj. Renovable al momento." } },
+    { icon:"💋", name:"El beso en el momento justo", desc:"para la aguja en la zona rosa",
+      intro:"La aguja no para de moverse, como mi corazón cuando te veo. Pulsa el botón para pararla dentro de la <b>zona rosa</b> y acierta <b>3 veces</b>. Cada beso, un poquito más rápido.",
+      winLine:"tres besos, tres dianas",
+      vale:{ title:"Postre para compartir", desc:"Vale por el postre más rico que encontremos, dos cucharas y cero vergüenza de rebañar el plato." } },
+    { icon:"✦", name:"Corazones fugaces", desc:"atrapa 12 corazones antes de que se escapen",
+      intro:"Los corazones aparecen y desaparecen como mariposas en la barriga. Tócalos en cuanto asomen y atrapa <b>12</b>. Los dorados ★ valen por dos… a por ellos, campeona.",
+      winLine:"ningún corazón se te escapa. Ni el mío",
+      vale:{ title:"Vale comodín sorpresa", desc:"El vale misterioso: tú pides un plan y yo lo hago realidad. Lo que sea, cuando sea. Palabra de Sergio." } },
     { icon:"★", name:"Une las estrellas", desc:"dibuja algo en el cielo, punto a punto",
       intro:"Último nivel. Une las estrellas <b>en orden, del 1 al 12</b>, y mira qué se dibuja en el cielo para ti. Cada estrella suena un poquito más bonito que la anterior.",
       winLine:"has dibujado un corazón en el cielo",
@@ -713,7 +818,10 @@
     "Eres más bonita que un vale de helado. Y eso es decir mucho.",
     "Contigo el «para siempre» se me queda corto.",
     "Sergio me ha pedido que te diga que le gustas muchísimo. Yo solo soy el mensajero ♥",
-    "¿Sabes qué es lo mejor de esta página? Que la estás mirando tú."
+    "¿Sabes qué es lo mejor de esta página? Que la estás mirando tú.",
+    "12 niveles y ni uno solo se acerca a lo que me gustas tú.",
+    "Si juntáramos todos los vales, aún me quedaría debiéndote planes.",
+    "Eres mi nivel favorito. Y no pienso desbloquear ningún otro corazón."
   ];
 
   var state = { unlocked:1, done:{}, redeemed:{}, current:null, sound:true, music:false };
@@ -902,7 +1010,7 @@
         (redeemed ? '<span>canjeado</span>' : '<button type="button" data-redeem="'+n+'">canjear</button>') + '</div>'
       : '<div class="stub"><span class="heart">♥</span><span>nivel '+n+'</span></div>';
     return '<div class="ticket' + (redeemed ? ' redeemed' : '') + '">' +
-      '<div class="body"><div class="vale-tag">vale · nivel ' + n + ' de 6 · nº 00' + n + '-VERO</div>' +
+      '<div class="body"><div class="vale-tag">vale · nivel ' + n + ' de ' + LEVELS.length + ' · nº ' + (n < 10 ? '00' : '0') + n + '-VERO</div>' +
       '<div class="vale-title">' + v.title + '</div>' +
       '<div class="vale-desc">' + v.desc + '</div>' +
       '<div class="vale-fine">válido para siempre · sin letra pequeña · firmado: <span class="firma">Sergio ♥</span></div></div>' +
@@ -912,11 +1020,11 @@
   function renderHome(){
     var doneCount = Object.keys(state.done).length;
     var hearts = "";
-    for(var i=1;i<=6;i++) hearts += '<span class="' + (state.done[i] ? "on" : "") + '">♥</span>';
+    for(var i=1;i<=LEVELS.length;i++) hearts += '<span class="' + (state.done[i] ? "on" : "") + '">♥</span>';
     $("progress-hearts").innerHTML = hearts;
-    $("progress-label").textContent = doneCount === 6
-      ? "¡los 6 niveles superados, campeona!"
-      : doneCount + " de 6 niveles · amor desbloqueado: " + Math.round(doneCount/6*100) + "%";
+    $("progress-label").textContent = doneCount === LEVELS.length
+      ? "¡los " + LEVELS.length + " niveles superados, campeona!"
+      : doneCount + " de " + LEVELS.length + " niveles · amor desbloqueado: " + Math.round(doneCount/LEVELS.length*100) + "%";
 
     var html = "";
     LEVELS.forEach(function(lv, idx){
@@ -981,20 +1089,26 @@
     "Estas frases son de verdad, ¿eh? Las he leído y me he derretido.",
     "Tres corazoncitos escondidos… tú puedes, exploradora ♥",
     "Reflejos de cupido: respira, espera al dorado y ¡zas!",
+    "Las parejas están escondidas… como nosotros al principio, buscándonos ♡",
+    "Escucha la melodía con el corazón, que así se memoriza mejor ♪",
+    "Examen fácil, prometido. Todas las respuestas bonitas son verdad.",
+    "Uno de esos corazones es distinto. Como tú, vaya ◎",
+    "Respira, apunta a la zona rosa… y beso 💋",
+    "¡Que no se te escape ninguno! Bueno, el de Sergio ya lo tienes.",
     "El último nivel. Prepara los ojos, que el cielo te va a decir algo ★"
   ];
   function startLevel(n){
     leaveGame();
     state.current = n;
     var lv = LEVELS[n-1];
-    $("game-kicker").textContent = "nivel " + n + " de 6 · premio: un vale sorpresa";
+    $("game-kicker").textContent = "nivel " + n + " de " + LEVELS.length + " · premio: un vale sorpresa";
     $("game-title").textContent = lv.name;
     $("game-desc").innerHTML = lv.intro;
     $("game-status").textContent = "";
     $("game-zone").innerHTML = "";
     show("game");
     mascotSay(LEVEL_GREETINGS[n-1], 4600);
-    [null, gameBasket, gameRps, gamePhrase, gameMaze, gameReaction, gameStars][n]();
+    [null, gameBasket, gameRps, gamePhrase, gameMaze, gameReaction, gameMemory, gameSimon, gameQuiz, gameOdd, gameTiming, gameWhack, gameStars][n]();
   }
 
   function winLevel(){
@@ -1002,20 +1116,20 @@
     leaveGame();
     var firstTime = !state.done[n];
     state.done[n] = true;
-    if(n === state.unlocked && state.unlocked < 6) state.unlocked++;
+    if(n === state.unlocked && state.unlocked < LEVELS.length) state.unlocked++;
     fanfare(); confetti(48); vibrate([40,60,40]);
     $("vale-overlay-text").textContent = firstTime
-      ? (n === 6 ? "¡Lo has conseguido! Y este es el vale más gordo de todos:"
+      ? (n === LEVELS.length ? "¡Lo has conseguido! Y este es el vale más gordo de todos:"
                  : "Nivel " + n + " superado. Esto es lo que has ganado:")
       : "Otra vez superado. Tu vale sigue en la cartera:";
     $("vale-overlay-line").textContent = "«" + LEVELS[n-1].winLine + "»";
     $("vale-overlay-ticket").innerHTML = ticketHTML(n, false);
-    $("vale-overlay-btn").textContent = n === 6 ? "y ahora… la carta" : "guardarlo en mi cartera";
+    $("vale-overlay-btn").textContent = n === LEVELS.length ? "y ahora… la carta" : "guardarlo en mi cartera";
     $("vale-overlay").classList.remove("hidden");
     $("vale-overlay-btn").onclick = function(){
       $("vale-overlay").classList.add("hidden");
       renderHome();
-      if(n === 6){
+      if(n === LEVELS.length){
         show("final"); confetti(70);
         mascotSay("Lee la carta despacito, <b>Verónica</b>. Esta parte es la buena ♥", 5600);
       } else {
@@ -1666,7 +1780,446 @@
     cleanup = function(){ finished = true; if(timer) clearTimeout(timer); };
   }
 
-  /* ---------------- nivel 6: une las estrellas ---------------- */
+
+  /* ---------------- nivel 6: memoria enamorada ---------------- */
+  function gameMemory(){
+    var zone = $("game-zone"), status = $("game-status");
+    var symbols = [
+      { g:"♥", c:"#e2547a" }, { g:"★", c:"#e8b13c" }, { g:"💋", c:"#c93a4b" },
+      { g:"☾", c:"#3b4a7a" }, { g:"✦", c:"#2b8a8f" }, { g:"🍦", c:"#b57f14" }
+    ];
+    var deck = symbols.concat(symbols).map(function(sym, i){ return { sym:sym, id:i % symbols.length }; });
+    for(var i = deck.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1)), tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+    }
+    zone.innerHTML = '<div class="arena"><div class="memory-grid">' +
+      deck.map(function(card, idx){
+        return '<button type="button" class="mem-card" data-i="' + idx + '" aria-label="carta ' + (idx+1) + '">' +
+          '<span class="face" style="color:' + card.sym.c + '">' + card.sym.g + '</span></button>';
+      }).join("") + '</div></div>' +
+      '<p class="game-hint">voltea dos cartas y encuentra cada pareja</p>';
+    var cards = Array.prototype.slice.call(zone.querySelectorAll(".mem-card"));
+    var open = [], pairs = 0, tries = 0, busy = false, timers = [], finished = false;
+    var praises = ["¡pareja encontrada! Como nosotros ♥", "¡esa era! Están hechos el uno para el otro",
+                   "¡otra pareja juntita!", "¡mitad del camino, campeona!", "¡casi todas! Solo queda una…"];
+    status.textContent = "parejas: 0 / 6";
+    cards.forEach(function(btn, idx){
+      btn.addEventListener("click", function(ev){
+        if(busy || finished || btn.classList.contains("flipped")) return;
+        btn.classList.add("flipped");
+        tone(560 + open.length * 140, 0.16);
+        open.push(idx);
+        if(open.length < 2) return;
+        tries++;
+        var a = open[0], b = open[1];
+        open = [];
+        if(deck[a].id === deck[b].id){
+          pairs++;
+          cards[a].classList.add("matched"); cards[b].classList.add("matched");
+          tone(880, 0.25); setTimeout(function(){ tone(1175, 0.3); }, 120);
+          confetti(12); vibrate(25); burst(ev.clientX, ev.clientY, 12);
+          status.textContent = pairs >= 6
+            ? "¡las 6 parejas en " + tries + " intentos! ♥"
+            : praises[pairs - 1] + " · " + pairs + " / 6";
+          if(pairs >= 6){
+            finished = true;
+            mascotSay("Todas las parejas juntas… <b>como nosotros</b>, vaya ♥", 4600);
+            timers.push(setTimeout(winLevel, 1300));
+          }
+        } else {
+          busy = true;
+          tone(300, 0.18);
+          status.textContent = pick(["uy, esos dos no… todavía", "no son pareja, pero ya se conocen",
+                                     "casi. Acuérdate de dónde estaban ♥"]);
+          timers.push(setTimeout(function(){
+            cards[a].classList.remove("flipped"); cards[b].classList.remove("flipped");
+            busy = false;
+          }, 780));
+        }
+      });
+    });
+    cleanup = function(){ finished = true; timers.forEach(clearTimeout); };
+  }
+
+  /* ---------------- nivel 7: simón de corazones ---------------- */
+  function gameSimon(){
+    var zone = $("game-zone"), status = $("game-status");
+    var pads = [
+      { c:"#e2547a", f:523 }, { c:"#e8b13c", f:659 },
+      { c:"#2b8a8f", f:784 }, { c:"#c93a4b", f:880 }
+    ];
+    zone.innerHTML = '<div class="arena"><div class="simon-grid">' +
+      pads.map(function(pad, i){
+        return '<button type="button" class="simon-pad" data-i="' + i + '" aria-label="corazón ' + (i+1) +
+          '" style="background:' + pad.c + '">♥</button>';
+      }).join("") + '</div></div>' +
+      '<div class="center"><button type="button" class="big-btn" id="simon-start">escuchar la melodía ♪</button></div>' +
+      '<p class="game-hint">mira y escucha la secuencia… luego repítela tú</p>';
+    var btns = Array.prototype.slice.call(zone.querySelectorAll(".simon-pad"));
+    var startBtn = $("simon-start");
+    var sequence = [], pos = 0, round = 0, listening = false, timers = [], finished = false;
+    var GOAL_ROUNDS = 4;
+    status.textContent = "pulsa el botón y escucha con el corazón";
+
+    function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+    function light(i, ms){
+      btns[i].classList.add("lit");
+      tone(pads[i].f, 0.34, "triangle", 0.13);
+      later(function(){ btns[i].classList.remove("lit"); }, ms || 420);
+    }
+    function setEnabled(on){ btns.forEach(function(b){ b.disabled = !on; }); }
+    setEnabled(false);
+
+    function playSequence(){
+      listening = false; pos = 0; setEnabled(false);
+      startBtn.disabled = true;
+      status.textContent = "ronda " + round + " de " + GOAL_ROUNDS + " · escucha… ♪";
+      sequence.forEach(function(step, i){
+        later(function(){ light(step); }, 650 + i * 620);
+      });
+      later(function(){
+        listening = true; setEnabled(true);
+        status.textContent = "¡tu turno! repite los " + sequence.length + " corazones ♥";
+      }, 650 + sequence.length * 620);
+    }
+    function nextRound(){
+      round++;
+      sequence.push(Math.floor(Math.random() * 4));
+      if(round === 1) sequence.push(Math.floor(Math.random() * 4), Math.floor(Math.random() * 4));
+      playSequence();
+    }
+    startBtn.addEventListener("click", function(){
+      startBtn.classList.add("hidden");
+      nextRound();
+    });
+    btns.forEach(function(btn, i){
+      btn.addEventListener("click", function(ev){
+        if(!listening || finished) return;
+        light(i, 300);
+        if(i === sequence[pos]){
+          pos++;
+          if(pos >= sequence.length){
+            listening = false; setEnabled(false);
+            confetti(14); vibrate(30); burst(ev.clientX, ev.clientY, 12);
+            if(round >= GOAL_ROUNDS){
+              finished = true;
+              status.textContent = "¡melodía completa! Nuestra canción ya suena ♥";
+              mascotSay("La has repetido perfecta. <b>Nuestra melodía</b>, de memoria ♪", 4600);
+              later(winLevel, 1400);
+            } else {
+              status.textContent = pick(["¡perfecta! Una nota más la próxima…",
+                                         "¡eso es! Tu corazón tiene buen oído ♥",
+                                         "¡ronda superada! Prepárate, que crece…"]);
+              later(nextRound, 1250);
+            }
+          } else {
+            status.textContent = "bien… " + pos + " de " + sequence.length + " ♥";
+          }
+        } else {
+          listening = false; setEnabled(false);
+          tone(240, 0.3); vibrate(40);
+          btn.classList.add("shaking");
+          later(function(){ btn.classList.remove("shaking"); }, 400);
+          status.textContent = "uy, esa nota no… te la repito, sin enfados ♥";
+          mascotSay("Sin prisa: te la toco otra vez. <b>Tú puedes</b> ♪", 3800);
+          later(playSequence, 1300);
+        }
+      });
+    });
+    cleanup = function(){ finished = true; timers.forEach(clearTimeout); };
+  }
+
+  /* ---------------- nivel 8: el quiz de pareja ---------------- */
+  function gameQuiz(){
+    var zone = $("game-zone"), status = $("game-status");
+    var questions = [
+      { q:"¿Cuál es mi <span>plan favorito</span>?",
+        options:["Dormir hasta tarde", "Lo que sea, pero contigo", "Mirar el techo"], right:1,
+        ok:"¡exacto! El plan da igual, lo bonito es el contigo ♥" },
+      { q:"¿Cuál es mi <span>notificación favorita</span>?",
+        options:["La tuya, siempre", "La del banco", "Ninguna, móvil apagado"], right:0,
+        ok:"¡esa! Me vibra el corazón, no el móvil" },
+      { q:"Si un día estás <span>triste</span>, ¿qué hago?",
+        options:["Nada, ya se te pasará", "Te mando un meme y listo", "Abrazarte y plan para animarte"], right:2,
+        ok:"¡eso! Abrazo primero, plan después ♥" },
+      { q:"¿Cuánto <span>te quiero</span>?",
+        options:["Un poquito", "Infinito (el medidor lo probó)", "Depende del día"], right:1,
+        ok:"¡infinito! Ciencia comprobada en esta misma página" },
+      { q:"¿Qué quiero para <span>nosotros</span>?",
+        options:["Mil niveles más, juntos", "Acabar ya la página", "Que se acaben los vales"], right:0,
+        ok:"¡mil como mínimo! Y luego inventamos más ♥" }
+    ];
+    var at = 0, timers = [], finished = false;
+
+    function render(){
+      var item = questions[at];
+      status.textContent = "pregunta " + (at + 1) + " de " + questions.length;
+      zone.innerHTML = '<div class="arena"><p class="quiz-q">' + item.q + '</p>' +
+        '<div class="quiz-options">' +
+        item.options.map(function(opt, i){
+          return '<button type="button" class="quiz-btn" data-i="' + i + '">' + opt + '</button>';
+        }).join("") + '</div></div>' +
+        '<div class="phrase-dots" aria-hidden="true">' +
+        questions.map(function(_, i){ return '<span class="' + (i < at ? "on" : "") + '">♥</span>'; }).join("") +
+        '</div>';
+      Array.prototype.forEach.call(zone.querySelectorAll(".quiz-btn"), function(btn){
+        btn.addEventListener("click", function(ev){
+          if(finished || btn.classList.contains("right")) return;
+          if(parseInt(btn.getAttribute("data-i"), 10) === item.right){
+            btn.classList.add("right");
+            tone(880, 0.25); confetti(12); vibrate(25); burst(ev.clientX, ev.clientY, 12);
+            status.textContent = item.ok;
+            timers.push(setTimeout(function(){
+              at++;
+              if(at >= questions.length){
+                finished = true;
+                status.textContent = "¡5 de 5! Matrícula de honor en nosotros ♥";
+                mascotSay("Examen perfecto. Sergio dice que <b>ya lo sabía</b> ♥", 4600);
+                timers.push(setTimeout(winLevel, 900));
+              } else render();
+            }, 1350));
+          } else {
+            btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+            tone(260, 0.18); vibrate(25);
+            status.textContent = pick(["esa no, mi vida. Piensa en nosotros ♥",
+                                       "nooo. La respuesta bonita es la verdad",
+                                       "casi… pero mi corazón dice otra"]);
+          }
+        });
+      });
+    }
+    render();
+    cleanup = function(){ finished = true; timers.forEach(clearTimeout); };
+  }
+
+  /* ---------------- nivel 9: el corazón distinto ---------------- */
+  function gameOdd(){
+    var zone = $("game-zone"), status = $("game-status");
+    var rounds = [
+      { n:3, base:"♥", odd:"♡", baseC:"#e2547a", oddC:"#e2547a" },
+      { n:4, base:"♥", odd:"★", baseC:"#f4b8c9", oddC:"#e8b13c" },
+      { n:4, base:"♡", odd:"♥", baseC:"#e2547a", oddC:"#c93a4b" },
+      { n:5, base:"♥", odd:"♥", baseC:"#f4b8c9", oddC:"#c93a4b" },
+      { n:5, base:"★", odd:"♥", baseC:"#e8b13c", oddC:"#e2547a" }
+    ];
+    var at = 0, timers = [], finished = false, busy = false;
+
+    function render(){
+      var r = rounds[at];
+      var total = r.n * r.n;
+      var oddAt = Math.floor(Math.random() * total);
+      busy = false;
+      status.textContent = "ronda " + (at + 1) + " de " + rounds.length + " · encuentra el distinto";
+      var cells = "";
+      for(var i = 0; i < total; i++){
+        var isOdd = i === oddAt;
+        cells += '<button type="button" class="odd-cell" data-odd="' + (isOdd ? "1" : "0") +
+          '" aria-label="corazón ' + (i+1) + '" style="color:' + (isOdd ? r.oddC : r.baseC) + '">' +
+          (isOdd ? r.odd : r.base) + '</button>';
+      }
+      zone.innerHTML = '<div class="arena"><div class="odd-grid" style="grid-template-columns:repeat(' + r.n + ',1fr)">' +
+        cells + '</div></div>' +
+        '<div class="phrase-dots" aria-hidden="true">' +
+        rounds.map(function(_, i){ return '<span class="' + (i < at ? "on" : "") + '">♥</span>'; }).join("") +
+        '</div>';
+      Array.prototype.forEach.call(zone.querySelectorAll(".odd-cell"), function(btn){
+        btn.addEventListener("click", function(ev){
+          if(finished || busy) return;
+          if(btn.getAttribute("data-odd") === "1"){
+            busy = true;
+            btn.classList.add("found");
+            tone(880 + at * 80, 0.25); confetti(12); vibrate(25); burst(ev.clientX, ev.clientY, 12);
+            status.textContent = pick(["¡ahí estaba! Te encontraría entre mil ♥",
+                                       "¡ese! Distinto, como tú entre la gente",
+                                       "¡visto! Ojos de enamorada, eh"]);
+            timers.push(setTimeout(function(){
+              at++;
+              if(at >= rounds.length){
+                finished = true;
+                status.textContent = "¡los 5 encontrados! Y el mío, el primero ♥";
+                mascotSay("Entre mil corazones, siempre darías con <b>el distinto</b>. Como Sergio contigo.", 5000);
+                timers.push(setTimeout(winLevel, 900));
+              } else render();
+            }, 1050));
+          } else {
+            btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+            tone(280, 0.15);
+            status.textContent = pick(["ese no… sigue buscando, mi vida",
+                                       "casi. El distinto se esconde bien",
+                                       "ese es de los normales. Tú busca el especial"]);
+          }
+        });
+      });
+    }
+    render();
+    cleanup = function(){ finished = true; timers.forEach(clearTimeout); };
+  }
+
+  /* ---------------- nivel 10: el beso en el momento justo ---------------- */
+  function gameTiming(){
+    var zone = $("game-zone"), status = $("game-status");
+    zone.innerHTML = '<div class="arena"><div class="timing-wrap">' +
+      '<span class="timing-heart" id="timing-heart">♥</span>' +
+      '<div class="timing-track"><div class="timing-zone" id="timing-zone"></div>' +
+      '<div class="timing-needle" id="timing-needle"></div></div></div></div>' +
+      '<div class="center"><button type="button" class="big-btn" id="timing-btn">¡beso! 💋</button></div>' +
+      '<p class="game-hint">para la aguja dentro de la zona rosa · 3 aciertos</p>';
+    var needle = $("timing-needle"), zoneEl = $("timing-zone"), heart = $("timing-heart"), btn = $("timing-btn");
+    var hits = 0, pos = 0, dir = 1, speed = 0.055, raf = null, last = null;
+    var zoneStart = 38, zoneWidth = 24, paused = false, finished = false, timers = [];
+
+    function newZone(){
+      zoneWidth = Math.max(15, 24 - hits * 3);
+      zoneStart = 8 + Math.random() * (84 - zoneWidth);
+      zoneEl.style.left = zoneStart + "%";
+      zoneEl.style.width = zoneWidth + "%";
+    }
+    function drawStatus(msg){
+      status.textContent = msg || ("besos acertados: " + hits + " / 3");
+    }
+    newZone(); drawStatus();
+
+    function frame(t){
+      if(finished) return;
+      if(last === null) last = t;
+      var dt = Math.min(t - last, 50); last = t;
+      if(!paused){
+        pos += dir * speed * dt;
+        if(pos >= 100){ pos = 100; dir = -1; }
+        if(pos <= 0){ pos = 0; dir = 1; }
+        needle.style.left = pos + "%";
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+
+    btn.addEventListener("click", function(ev){
+      if(finished || paused) return;
+      paused = true;
+      var inZone = pos >= zoneStart && pos <= zoneStart + zoneWidth;
+      var centerDist = Math.abs(pos - (zoneStart + zoneWidth / 2));
+      if(inZone){
+        hits++;
+        heart.classList.add("hit");
+        tone(880 + hits * 120, 0.28); confetti(14); vibrate(30); burst(ev.clientX, ev.clientY, 16);
+        drawStatus(centerDist < zoneWidth / 5
+          ? "¡beso perfecto, justo en el centro! 💋 " + hits + " / 3"
+          : "¡dentro! Beso acertado 💋 " + hits + " / 3");
+        if(hits >= 3){
+          finished = true;
+          mascotSay("Tres besos, tres dianas. Sergio está <b>derretido</b> 💋", 4600);
+          timers.push(setTimeout(winLevel, 1300));
+          return;
+        }
+        speed += 0.016;
+      } else {
+        tone(280, 0.22); vibrate(35);
+        heart.classList.remove("hit");
+        var near = Math.min(Math.abs(pos - zoneStart), Math.abs(pos - (zoneStart + zoneWidth)));
+        drawStatus(near < 7
+          ? "¡por los pelos! Casi me besas… otra vez ♥"
+          : pick(["uy, ese beso se fue al aire. Otra vez 💋",
+                  "casi, mi vida. Respira y apunta a la rosa",
+                  "ese beso lo guardo igualmente, eh"]));
+      }
+      timers.push(setTimeout(function(){
+        heart.classList.remove("hit");
+        newZone();
+        paused = false;
+        drawStatus();
+      }, 950));
+    });
+    cleanup = function(){
+      finished = true;
+      if(raf) cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+    };
+  }
+
+  /* ---------------- nivel 11: corazones fugaces ---------------- */
+  function gameWhack(){
+    var zone = $("game-zone"), status = $("game-status");
+    zone.innerHTML = '<div class="arena"><div class="whack-grid">' +
+      [0,1,2,3,4,5,6,7,8].map(function(i){
+        return '<button type="button" class="whack-cell" data-i="' + i + '" aria-label="hueco ' + (i+1) +
+          '"><span class="w-heart">♥</span></button>';
+      }).join("") + '</div></div>' +
+      '<p class="game-hint">tócalos en cuanto asomen · el dorado ★ vale por dos</p>';
+    var cells = Array.prototype.slice.call(zone.querySelectorAll(".whack-cell"));
+    var score = 0, goal = 12, active = -1, golden = false, finished = false;
+    var spawnTimer = null, hideTimer = null, saidHalf = false;
+
+    function drawStatus(msg){
+      status.textContent = msg || ("corazones atrapados: " + score + " / " + goal);
+    }
+    drawStatus();
+
+    function hide(){
+      if(active >= 0){
+        cells[active].classList.remove("up", "golden", "caught");
+        cells[active].querySelector(".w-heart").textContent = "♥";
+        active = -1;
+      }
+    }
+    function spawn(){
+      if(finished) return;
+      hide();
+      var next;
+      do{ next = Math.floor(Math.random() * 9); }while(next === active);
+      active = next;
+      golden = Math.random() < 0.16;
+      var cell = cells[active];
+      cell.classList.add("up");
+      if(golden){
+        cell.classList.add("golden");
+        cell.querySelector(".w-heart").textContent = "★";
+      }
+      var visibleMs = Math.max(760, 1180 - score * 30);
+      hideTimer = setTimeout(function(){
+        if(finished) return;
+        hide();
+        spawnTimer = setTimeout(spawn, 240 + Math.random() * 320);
+      }, visibleMs);
+    }
+    spawnTimer = setTimeout(spawn, 500);
+
+    cells.forEach(function(cell, i){
+      cell.addEventListener("click", function(ev){
+        if(finished) return;
+        if(i === active){
+          var value = golden ? 2 : 1;
+          score = Math.min(goal, score + value);
+          clearTimeout(hideTimer);
+          cell.classList.add("caught");
+          tone(640 + score * 32, 0.18); vibrate(22); burst(ev.clientX, ev.clientY, golden ? 14 : 8);
+          drawStatus(golden ? "¡dorado! Vale por dos ★ " + score + " / " + goal : null);
+          if(score >= 6 && !saidHalf){
+            saidHalf = true;
+            mascotSay("¡Mitad de corazones atrapados! El de Sergio ya lo tenías ♥", 3800);
+          }
+          active = -1;
+          if(score >= goal){
+            finished = true;
+            status.textContent = "¡los 12 atrapados! Ninguno se te escapa ♥";
+            confetti(26); vibrate([40,60,40]);
+            setTimeout(winLevel, 1100);
+            return;
+          }
+          spawnTimer = setTimeout(spawn, 300);
+        } else {
+          tone(300, 0.12);
+          cell.classList.remove("shaking"); void cell.offsetWidth; cell.classList.add("shaking");
+        }
+      });
+    });
+    cleanup = function(){
+      finished = true;
+      if(spawnTimer) clearTimeout(spawnTimer);
+      if(hideTimer) clearTimeout(hideTimer);
+    };
+  }
+
+  /* ---------------- nivel 12: une las estrellas ---------------- */
   function gameStars(){
     var zone = $("game-zone"), status = $("game-status");
     var COUNT = 12;

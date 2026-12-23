@@ -959,6 +959,196 @@
   .dress-btn .swatch{ display:block; height:44px; border-radius:11px; border:2px dashed rgba(34,48,74,.3); margin-bottom:5px; }
   .dress-btn:active{ transform:scale(.93) rotate(-2deg); }
 
+
+  /* ---------- mascotitas, logros y cositas ---------- */
+  main{ padding-bottom:150px; }
+  .speech{ bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 156px); }
+  .speech-who{ font-size:23px; line-height:1; }
+  .sat-mascot{
+    position:fixed; z-index:45; width:48px; min-height:0; padding:0;
+    background:none; border:none; text-align:center;
+  }
+  #sat-estrellita{ right:90px; bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 8px); }
+  #sat-lunita{ right:80px; bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 66px); }
+  .sat-mascot .s-face{
+    position:relative; display:block; font-size:42px; line-height:1;
+    text-shadow:2px 3px 0 rgba(34,48,74,.25); animation:mascotBob 2.6s ease-in-out infinite;
+  }
+  #sat-lunita .s-face{ animation-delay:.7s; }
+  .sat-mascot .s-label{
+    display:block; font-family:"Caveat",cursive; font-size:14px; font-weight:700; color:var(--red);
+    background:rgba(255,255,255,.85); border:2px dashed var(--soft); border-radius:999px; padding:0 5px; margin-top:1px;
+    white-space:nowrap; width:max-content; margin-left:50%; transform:translateX(-50%);
+  }
+  .mascot .m-label{ white-space:nowrap; }
+  .sat-mascot:active .s-face{ transform:scale(.88); }
+  .face-eyes{ position:absolute; left:50%; top:36%; transform:translateX(-50%); display:flex; gap:11px; }
+  .face-eyes i{ width:5px; height:8px; border-radius:50%; background:#fff; display:block; animation:blink 3.8s infinite; }
+  .face-mouth{
+    position:absolute; left:50%; top:52%; width:13px; height:8px; transform:translateX(-50%);
+    border:3px solid #fff; border-top:none; border-left-color:transparent; border-right-color:transparent;
+    border-radius:0 0 13px 13px;
+  }
+  @media (max-width:480px){
+    .sat-mascot{ width:40px; }
+    .sat-mascot .s-face{ font-size:35px; }
+    .sat-mascot .s-label{ font-size:12.5px; }
+    #sat-estrellita{ right:72px; }
+    #sat-lunita{ right:64px; bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 56px); }
+  }
+
+  .extra-card{
+    position:relative; background:rgba(255,255,255,.9); border:2.5px solid var(--ink);
+    border-radius:22px 18px 24px 16px; box-shadow:3px 4px 0 rgba(34,48,74,.18);
+    padding:18px; color:var(--ink);
+  }
+  .extra-card.tilt-l{ transform:rotate(-.4deg); }
+  .extra-card.tilt-r{ transform:rotate(.4deg); }
+  .extra-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .extra-title{ font-family:"Caveat",cursive; font-size:31px; font-weight:700; margin:0; flex:1; min-width:170px; }
+  .extra-title span{ color:var(--red); }
+  .extra-count{
+    font-family:"Caveat",cursive; font-size:23px; font-weight:700; color:var(--red);
+    background:var(--cream); border:2px dashed var(--gold); border-radius:999px; padding:1px 14px;
+  }
+  .extra-sub{ font-size:15.5px; line-height:1.45; margin:6px 0 14px; opacity:.9; }
+  .extra-sub b{ color:var(--red); }
+  .extra-track{ height:18px; border:2.5px solid var(--ink); border-radius:999px; background:#fff; overflow:hidden; margin-bottom:14px; }
+  .extra-fill{
+    height:100%; width:0%; border-radius:999px;
+    background:repeating-linear-gradient(45deg,var(--gold) 0 12px,#f2c14e 12px 24px);
+    transition:width .8s cubic-bezier(.3,.7,.3,1);
+  }
+  .extra-fill.pink{ background:repeating-linear-gradient(45deg,var(--pink) 0 12px,var(--red) 12px 24px); }
+  .extra-note{ font-size:15px; opacity:.78; margin:13px 0 0; line-height:1.4; }
+
+  .mascot-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:480px){ .mascot-grid{ grid-template-columns:repeat(2,1fr); } }
+  .mascot-card{
+    background:rgba(255,255,255,.92); border:2.5px solid var(--ink); border-radius:18px 20px 16px 22px;
+    padding:12px 8px 11px; color:var(--ink); box-shadow:2px 3px 0 rgba(34,48,74,.16);
+    transition:transform .15s ease; text-align:center;
+  }
+  .mascot-card:nth-child(odd){ transform:rotate(-1deg); }
+  .mascot-card:nth-child(even){ transform:rotate(1deg); }
+  .mascot-card:active{ transform:scale(.94) rotate(0); }
+  .mascot-card .mf-face{
+    position:relative; display:inline-block; font-size:62px; line-height:1.05;
+    text-shadow:2px 3px 0 rgba(34,48,74,.22); animation:mascotBob 2.4s ease-in-out infinite;
+  }
+  .mascot-card .mf-face .face-eyes{ gap:16px; top:37%; }
+  .mascot-card .mf-face .face-eyes i{ width:7px; height:11px; }
+  .mascot-card .mf-face .face-mouth{ width:17px; height:10px; top:53%; }
+  .mascot-card .mf-name{ display:block; font-family:"Caveat",cursive; font-size:27px; font-weight:700; line-height:1.05; margin-top:3px; }
+  .mascot-card .mf-role{ display:block; font-size:14px; line-height:1.3; opacity:.85; min-height:36px; }
+  .mascot-card .mf-chip{
+    display:inline-block; margin-top:6px; font-size:13.5px; background:var(--cream);
+    border:2px dashed var(--gold); border-radius:999px; padding:1px 11px; color:#8a5d08;
+  }
+  .mascot-card.locked{ background:rgba(240,235,224,.85); border-style:dashed; }
+  .mascot-card.locked .mf-face{ filter:grayscale(1); opacity:.32; animation:none; }
+  .mascot-card.locked .mf-name{ color:#9a8f7a; }
+  .mascot-card.locked .mf-chip{ border-color:#c9bda6; color:#7d7260; background:rgba(255,255,255,.6); }
+
+  .ach-grid{ display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+  @media (max-width:560px){ .ach-grid{ grid-template-columns:1fr; } }
+  .ach-item{
+    display:flex; align-items:center; gap:12px; text-align:left; width:100%;
+    background:rgba(255,255,255,.75); border:2px dashed rgba(34,48,74,.3); border-radius:16px 18px 14px 20px;
+    padding:10px 13px; color:var(--ink); transition:transform .15s ease;
+  }
+  .ach-item:active{ transform:scale(.97); }
+  .ach-item .a-medal{
+    flex:0 0 auto; width:50px; height:50px; display:grid; place-items:center; font-size:26px; line-height:1;
+    border-radius:50% 46% 52% 48%; background:#eee7da; color:#9a8f7a; border:2.5px solid #c9bda6;
+  }
+  .ach-item .a-info{ flex:1; min-width:0; }
+  .ach-item .a-name{ display:block; font-family:"Caveat",cursive; font-size:24px; font-weight:700; line-height:1.05; }
+  .ach-item .a-desc{ display:block; font-size:14px; line-height:1.3; opacity:.82; }
+  .ach-item .a-state{ flex:0 0 auto; font-family:"Caveat",cursive; font-size:20px; font-weight:700; color:#9a8f7a; }
+  .ach-item.got{ background:var(--cream); border:2.5px solid var(--gold); box-shadow:2px 3px 0 rgba(232,177,60,.35); }
+  .ach-item.got .a-medal{
+    background:radial-gradient(circle at 35% 30%, #f6d27a, var(--gold) 75%);
+    color:#fff; border-color:#b57f14; animation:heartBeat 1.6s ease-in-out infinite;
+  }
+  .ach-item.got .a-name{ color:var(--red); }
+  .ach-item.got .a-state{ color:#b57f14; }
+
+  .collection-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+  @media (max-width:560px){ .collection-grid{ grid-template-columns:repeat(4,1fr); } }
+  .slot{
+    aspect-ratio:.92; border:2px dashed rgba(34,48,74,.28); border-radius:14px 16px 12px 18px;
+    background:rgba(255,255,255,.6); color:#9a8f7a; padding:6px 3px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    transition:transform .15s ease; min-height:0;
+  }
+  .slot:active{ transform:scale(.92) rotate(-2deg); }
+  .slot .s-ico{ font-size:30px; line-height:1.1; }
+  .slot .s-name{ font-size:12.5px; line-height:1.15; text-align:center; }
+  .slot.got{
+    background:var(--cream); border:2.5px solid var(--gold); color:var(--ink);
+    box-shadow:2px 3px 0 rgba(232,177,60,.35);
+  }
+  .slot.got .s-name{ font-family:"Caveat",cursive; font-size:16px; font-weight:700; color:var(--red); }
+
+  .collect-line{
+    font-family:"Caveat",cursive; font-size:24px; font-weight:700; color:#b57f14;
+    margin:-6px 0 14px; transform:rotate(-.4deg);
+  }
+  body[data-theme="noche"] .collect-line{ color:#ffe9a8; }
+  .collect-token{
+    position:fixed; z-index:48; width:54px; height:54px; min-height:0; padding:0;
+    border-radius:50% 46% 52% 48%; border:2.5px dashed var(--gold);
+    background:rgba(255,248,230,.97); font-size:28px; line-height:1;
+    box-shadow:0 0 0 6px rgba(232,177,60,.35), 3px 4px 0 rgba(34,48,74,.28);
+    animation:collectBob 1.1s ease-in-out infinite;
+  }
+  .collect-token .collect-tag{
+    position:absolute; left:50%; top:-21px; transform:translateX(-50%) rotate(-4deg);
+    background:var(--gold); color:var(--ink); font-family:"Caveat",cursive; font-size:16px; font-weight:700;
+    padding:0 9px; border-radius:999px; border:2px solid var(--ink); white-space:nowrap;
+  }
+  @keyframes collectBob{ 50%{ transform:translateY(-7px) rotate(-6deg) scale(1.08); } }
+  .collect-token.spot-0{ left:max(8px, calc(50% - 378px)); top:44%; }
+  .collect-token.spot-1{ right:max(8px, calc(50% - 378px)); top:40%; }
+  .collect-token.spot-2{ left:max(8px, calc(50% - 378px)); top:60%; }
+  .collect-token.spot-3{ right:max(8px, calc(50% - 378px)); top:54%; }
+  .collect-token.spot-4{ left:max(8px, calc(50% - 378px)); top:75%; }
+  .collect-token.spot-5{ right:max(8px, calc(50% - 378px)); top:67%; }
+  .collect-token.spot-0 .collect-tag, .collect-token.spot-2 .collect-tag,
+  .collect-token.spot-4 .collect-tag{ transform:translateX(-24%) rotate(-4deg); }
+  .collect-token.spot-1 .collect-tag, .collect-token.spot-3 .collect-tag,
+  .collect-token.spot-5 .collect-tag{ transform:translateX(-76%) rotate(-4deg); }
+
+  .toast-stack{
+    position:fixed; top:calc(env(safe-area-inset-top, 0px) + 36px); left:50%; transform:translateX(-50%);
+    z-index:80; display:flex; flex-direction:column; gap:10px; align-items:center;
+    width:min(430px, 92vw); pointer-events:none;
+  }
+  .toast{
+    pointer-events:auto; display:flex; gap:12px; align-items:center; width:100%; text-align:left;
+    background:var(--cream); border:2.5px solid var(--gold); border-radius:18px 20px 16px 22px;
+    box-shadow:3px 5px 0 rgba(34,48,74,.3); padding:10px 14px; color:var(--ink);
+    animation:toastIn .45s cubic-bezier(.2,1.6,.4,1);
+  }
+  .toast .t-icon{
+    flex:0 0 auto; width:50px; height:50px; display:grid; place-items:center; font-size:27px; line-height:1;
+    background:#fff; border:2.5px solid var(--gold); border-radius:50% 46% 52% 48%;
+  }
+  .toast .t-title{ display:block; font-family:"Caveat",cursive; font-size:26px; font-weight:700; color:var(--red); line-height:1; }
+  .toast .t-body{ display:block; font-size:15.5px; line-height:1.32; }
+  .toast.out{ opacity:0; transform:translateY(-14px) rotate(-1deg); transition:opacity .35s ease, transform .35s ease; }
+  @keyframes toastIn{ from{ opacity:0; transform:translateY(-26px) rotate(-2deg) scale(.9); } }
+
+  .overlay-mascots{ font-size:31px; letter-spacing:7px; line-height:1.2; margin:0 0 12px; }
+  .final-parade{ text-align:center; font-size:46px; letter-spacing:12px; line-height:1.15; margin-top:24px; }
+  .final-parade span{ display:inline-block; animation:mascotBob 2.4s ease-in-out infinite; text-shadow:2px 3px 0 rgba(34,48,74,.25); }
+  .final-extras{
+    text-align:center; font-family:"Caveat",cursive; font-size:28px; font-weight:700;
+    color:var(--red); margin:6px 0 0; transform:rotate(-.6deg);
+  }
+  body[data-theme="noche"] .final-extras{ color:#ffb3c9; }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
     .ambient{ display:none; }
@@ -990,8 +1180,8 @@
   <section id="home">
     <div class="doodles" aria-hidden="true"><span>♥</span><span class="g">★</span><span class="r">♥</span><span>☾</span><span class="g">♥</span></div>
     <h1>para Verónica</h1>
-    <p class="subtitle">parte 3: la aventura larga, 24 niveles</p>
-    <p class="intro">¿Que querías más? Pues toma: <b>24 niveles</b>, tres capítulos y <b>unos 25 minutos</b> de aventura para ti solita. Hay sopa de letras, ahorcado, vasos que esconden mi corazón, una historia que eliges tú, un Corazoncito para vestir… y en cada nivel se desbloquea un <b>vale de verdad</b> para hacer cosas juntos. Al final tendrás la cartera a reventar y una carta esperándote. Sin prisa, mi vida: si te cansas, descansa, que los vales no caducan. Y sigues pudiendo <b>cambiar el fondo</b> cuando quieras, justo aquí debajo.</p>
+    <p class="subtitle">parte 4: mascotitas, logros y cositas escondidas</p>
+    <p class="intro">¿Que querías más? Pues toma: <b>24 niveles</b>, tres capítulos y <b>unos 25 minutos</b> de aventura para ti solita. Y ojo a las novedades: Corazoncito ha traído a su <b>pandilla de mascotitas</b>, hay <b>18 logros</b> para desbloquear y en cada juego se esconde una <b>cosita coleccionable</b> que aparece brillando mientras juegas: tócala y va directa a tu álbum. Como siempre, en cada nivel se desbloquea un <b>vale de verdad</b> para hacer cosas juntos, y al final te espera una carta. Sin prisa, mi vida: si te cansas, descansa, que los vales no caducan.</p>
 
     <div class="progress-row">
       <span class="progress-hearts" id="progress-hearts" aria-hidden="true"></span>
@@ -1033,8 +1223,42 @@
       </div>
     </div>
 
+    <h2>las <span class="hl">mascotitas</span></h2>
+    <div class="extra-card tilt-l">
+      <div class="extra-head">
+        <p class="extra-title">tu pandilla <span>de bolsillo</span></p>
+        <span class="extra-count" id="mascots-count"></span>
+      </div>
+      <p class="extra-sub">Corazoncito ya no está solo: <b>Estrellita</b> y <b>Lunita</b> le acompañan abajo a la derecha, y hay tres amigas más escondidas que se unen cuando avanzas. Tócalas y te hablarán; cada una guarda sus propios piropos y secretos.</p>
+      <div class="mascot-grid" id="mascots-grid"></div>
+    </div>
+
     <h2>el <span class="hl">mapa</span> del tesoro</h2>
     <div class="levels" id="levels"></div>
+
+    <h2>tus <span class="hl">logros</span></h2>
+    <div class="extra-card tilt-r">
+      <div class="extra-head">
+        <p class="extra-title">medallas de <span>campeona</span></p>
+        <span class="extra-count" id="ach-count"></span>
+      </div>
+      <p class="extra-sub">Estrellita lleva la cuenta: cada vez que consigas uno, te saltará su medalla en pantalla. Toca un logro para que te cuente cómo se gana.</p>
+      <div class="extra-track"><div class="extra-fill" id="ach-fill"></div></div>
+      <div class="ach-grid" id="ach-grid"></div>
+      <p class="extra-note">Consejo: cuando consigas varios, hazles captura para presumir. Sergio ya está avisado de que vas a por todos.</p>
+    </div>
+
+    <h2>tu álbum de <span class="hl">cositas</span></h2>
+    <div class="extra-card tilt-l">
+      <div class="extra-head">
+        <p class="extra-title">24 cositas <span>escondidas</span></p>
+        <span class="extra-count" id="col-count"></span>
+      </div>
+      <p class="extra-sub">En cada nivel se esconde <b>una cosita</b>: aparece brillando en un ladito mientras juegas. Tócala antes de terminar el nivel y se guarda aquí. Si se te escapa, repite el nivel y vuelve a buscarla.</p>
+      <div class="extra-track"><div class="extra-fill pink" id="col-fill"></div></div>
+      <div class="collection-grid" id="collection-grid"></div>
+      <p class="extra-note">Toca una cosita conseguida y te contará su historia. Las que faltan solo dicen en qué nivel se esconden… el resto es cosa tuya, exploradora.</p>
+    </div>
 
     <h2>tu cartera de <span class="hl">vales</span></h2>
     <div id="wallet-zone"></div>
@@ -1047,6 +1271,7 @@
     <p class="game-kicker" id="game-kicker"></p>
     <h2 class="game-title" id="game-title" style="margin-top:0"></h2>
     <p class="game-desc" id="game-desc"></p>
+    <p class="collect-line" id="collect-line"></p>
     <p class="game-status" id="game-status" aria-live="polite"></p>
     <div id="game-zone"></div>
   </section>
@@ -1074,6 +1299,8 @@
       <p class="final-answer-msg" id="final-answer-msg" aria-live="polite"></p>
     </div>
 
+    <div class="final-parade" id="final-parade" aria-hidden="true"></div>
+    <p class="final-extras" id="final-extras"></p>
     <p class="final-hearts" aria-hidden="true">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</p>
     <div class="center">
       <button class="big-btn" id="final-map-btn" type="button">ver mis vales</button>
@@ -1081,6 +1308,12 @@
   </section>
 
 </main>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<!-- mascotitas acompañantes -->
+<button class="sat-mascot" id="sat-lunita" type="button" data-mascot-tap="lunita" aria-label="Lunita, toca para que te hable"><span class="s-face" style="color:#5b6fb8">☾<span class="face-eyes"><i></i><i></i></span><span class="face-mouth"></span></span><span class="s-label">Lunita</span></button>
+<button class="sat-mascot" id="sat-estrellita" type="button" data-mascot-tap="estrellita" aria-label="Estrellita, toca para que te hable"><span class="s-face" style="color:#e8b13c">★<span class="face-eyes"><i></i><i></i></span><span class="face-mouth"></span></span><span class="s-label">Estrellita</span></button>
 
 <!-- mascota -->
 <div class="speech" id="speech" aria-live="polite"></div>
@@ -1095,6 +1328,7 @@
     <h3 id="vale-overlay-title">¡vale desbloqueado!</h3>
     <p id="vale-overlay-text"></p>
     <p class="win-line" id="vale-overlay-line"></p>
+    <div class="overlay-mascots" id="vale-overlay-mascots" aria-hidden="true"></div>
     <div id="vale-overlay-ticket"></div>
     <button class="big-btn" id="vale-overlay-btn" type="button">guardarlo en mi cartera</button>
   </div>
@@ -1226,7 +1460,349 @@
     "Eres mi nivel favorito. Y no pienso desbloquear ningún otro corazón."
   ];
 
-  var state = { unlocked:1, done:{}, redeemed:{}, current:null, sound:true, music:false };
+  var state = { unlocked:1, done:{}, redeemed:{}, current:null, sound:true, music:false,
+    collectibles:{}, achievements:{},
+    mascotsUnlocked:{ corazoncito:true, estrellita:true, lunita:true },
+    counters:{ opened:false, measured:false, rain:false, redeemedAny:false, replayed:false,
+      mascotTaps:0, starts:0, themes:{}, levelsStarted:{}, mascotsTapped:{} } };
+
+  /* ---------------- mascotitas, logros y cositas ---------------- */
+  var MASCOTS = [
+    { id:"corazoncito", icon:"♥", name:"Corazoncito", color:"#e2547a", note:880,
+      role:"el de siempre: piropos las 24 horas", hint:"desde el principio, a tu lado",
+      phrases:PIROPOS },
+    { id:"estrellita", icon:"★", name:"Estrellita", color:"#e8b13c", note:1047,
+      role:"guardiana oficial de tus logros", hint:"desde el principio, brillando",
+      phrases:[
+        "Yo llevo la cuenta de tus <b>logros</b>. De momento vas de maravilla, campeona ★",
+        "Cada medalla tuya me hace brillar un poquito más. Es un hecho científico.",
+        "Sergio dice que eres su estrella favorita. Yo, que soy una estrella, no me ofendo: tiene razón.",
+        "¿Has mirado ya tus logros? Hay uno por tocarme mucho. Guiño, guiño ★",
+        "Brilla, Verónica. Yo solo te sigo el ritmo."
+      ] },
+    { id:"lunita", icon:"☾", name:"Lunita", color:"#5b6fb8", note:659,
+      role:"cuenta secretos cuando nadie mira", hint:"desde el principio, en silencio",
+      phrases:[
+        "Psst… secreto: Sergio piensa en ti también <b>de noche</b>. Lo he visto ☾",
+        "Yo guardo los secretos bonitos. El tuyo y el de Sergio es mi favorito.",
+        "Si una noche no puedes dormir, cuenta planes con Sergio. Funciona mejor que contar ovejas.",
+        "La luna de verdad me tiene envidia: ella no os ve de cerca.",
+        "Silencio… que estoy escuchando cómo late tu corazón cuando lees esto ☾"
+      ] },
+    { id:"florecita", icon:"✿", name:"Florecita", color:"#3d9970", note:784,
+      role:"huele a primavera y a planes bonitos", hint:"se une al superar 4 niveles",
+      phrases:[
+        "¡Hola! He florecido solo para verte jugar, <b>Verónica</b> ✿",
+        "Sergio dice que tú eres la flor más bonita del jardín. Yo asiento con mis pétalos.",
+        "Cada nivel que superas, yo crezco un poquito. Mira qué alta estoy ya.",
+        "¿Un picnic entre flores? Hay un vale para eso… solo digo eso ✿"
+      ] },
+    { id:"nubecita", icon:"☁", name:"Nubecita", color:"#7db8dd", note:587,
+      role:"flota feliz y reparte abrazos suaves", hint:"se une al superar 12 niveles",
+      phrases:[
+        "Floto de felicidad desde que llegaste a la mitad de la aventura ☁",
+        "Si un nivel se pone difícil, súbete a mí y lo miramos desde arriba, sin prisa.",
+        "Sergio está en una nube contigo. Literalmente: mírame a mí.",
+        "Abrazo de nube para ti, Verónica. Suave, suavecito ☁"
+      ] },
+    { id:"solcito", icon:"☀", name:"Solcito", color:"#f0a832", note:1175,
+      role:"premio a las grandes coleccionistas", hint:"se une al recoger 10 cositas",
+      phrases:[
+        "¡Diez cositas! He salido solo para celebrarlo contigo, <b>coleccionista</b> ☀",
+        "Tu álbum brilla casi tanto como yo. Casi.",
+        "Sergio dice que eres su sol. Yo confirmo: sin ti, esta página estaría a oscuras.",
+        "A por las 24 cositas, campeona. Yo te ilumino los rincones donde se esconden ☀"
+      ] }
+  ];
+  function mascotById(id){
+    for(var i=0;i<MASCOTS.length;i++) if(MASCOTS[i].id === id) return MASCOTS[i];
+    return MASCOTS[0];
+  }
+  function doneCount(){ return Object.keys(state.done).length; }
+  function collectCount(){ return Object.keys(state.collectibles).length; }
+  function mascotUnlocked(m){
+    if(m.id === "florecita") return doneCount() >= 4;
+    if(m.id === "nubecita") return doneCount() >= 12;
+    if(m.id === "solcito") return collectCount() >= 10;
+    return true;
+  }
+  function unlockedMascots(){ return MASCOTS.filter(mascotUnlocked); }
+
+  var COLLECTIBLES = [
+    ["🍓","Fresita dulce","Cayó en la cesta entre los corazones y nadie la vio… menos tú."],
+    ["💌","Cartita sellada","Dentro pone lo mismo que fuera: que le gustas muchísimo."],
+    ["📝","Notita doblada","La frase ordenada, guardada para releerla cuando quieras."],
+    ["🧭","Brújula del laberinto","Siempre apunta a Sergio. No falla nunca."],
+    ["🏹","Flechita de cupido","Cupido la perdió porque ya había acertado contigo."],
+    ["🃏","Carta de la suerte","La pareja que nadie encontraba. Ahora es tuya."],
+    ["🎵","Nota de nuestra melodía","Suena bajito si la acercas al oído. Es vuestra canción."],
+    ["🎓","Diploma de amor","Matrícula de honor en conocerte. Firmado: Sergio."],
+    ["🔍","Lupa de corazones","Con ella se encuentra hasta el corazón más escondido."],
+    ["🍒","Cereza del beso","El premio dulce de parar la aguja justo a tiempo."],
+    ["🫙","Tarrito de luciérnagas","Atrapadas una a una, como los corazones fugaces."],
+    ["🔤","Letra dorada","La letra que faltaba en la sopa. Era la inicial de tu nombre."],
+    ["🧶","Ovillo de lana","Del ahorcado ñoño, para tejer planes juntos."],
+    ["🪄","Varita de los vasos","El truco era fácil: su corazón siempre va contigo."],
+    ["🎲","Dado enamorado","Salga lo que salga, siempre ganas tú."],
+    ["🎨","Pincelito rosa","Con el que pintaste nuestro corazón. Todavía tiene pintura."],
+    ["🧩","Pieza del puzzle","La que faltaba para que todo encajara. Como tú."],
+    ["🗺️","Mapa de la aventura","Con una X marcada: donde estéis los dos."],
+    ["🪙","Moneda de decidir","Cara: contigo. Cruz: también contigo."],
+    ["🪞","Espejito bonito","Mírate: eso es lo que Sergio ve cada día."],
+    ["🌡️","Termómetro de amor","Marca siempre lo mismo: altísimo."],
+    ["🎟️","Entrada de cine","Para el plan que adivinaste. Palomitas incluidas."],
+    ["🎩","Sombrerito de Corazoncito","Se lo quita ante ti, como un caballero."],
+    ["🌟","Estrella fugaz","Pide un deseo, Verónica. Sergio ya pidió el suyo: tú."]
+  ];
+
+  var ACHIEVEMENTS = [
+    { id:"sobre", icon:"✉", name:"Correo abierto", desc:"Abre el sobre de bienvenida",
+      test:function(){ return state.counters.opened; } },
+    { id:"medidor", icon:"∞", name:"Amor inmedible", desc:"Mide vuestro amor hasta el infinito",
+      test:function(){ return state.counters.measured; } },
+    { id:"fondos", icon:"✿", name:"Decoradora oficial", desc:"Prueba 3 fondos distintos",
+      test:function(){ return Object.keys(state.counters.themes).length >= 3; },
+      progress:function(){ return Math.min(3, Object.keys(state.counters.themes).length) + "/3"; } },
+    { id:"lluvia", icon:"♥", name:"Que llueva amor", desc:"Haz llover corazones una vez",
+      test:function(){ return state.counters.rain; } },
+    { id:"piropos", icon:"♡", name:"10 toques de cariño", desc:"Toca a las mascotitas 10 veces",
+      test:function(){ return state.counters.mascotTaps >= 10; },
+      progress:function(){ return Math.min(10, state.counters.mascotTaps) + "/10"; } },
+    { id:"primera-cosita", icon:"✦", name:"Primera cosita", desc:"Recoge tu primera cosita escondida",
+      test:function(){ return collectCount() >= 1; } },
+    { id:"col6", icon:"★", name:"Coleccionista en marcha", desc:"Reúne 6 cositas en tu álbum",
+      test:function(){ return collectCount() >= 6; },
+      progress:function(){ return Math.min(6, collectCount()) + "/6"; } },
+    { id:"col12", icon:"★", name:"Media colección", desc:"Reúne 12 cositas en tu álbum",
+      test:function(){ return collectCount() >= 12; },
+      progress:function(){ return Math.min(12, collectCount()) + "/12"; } },
+    { id:"col24", icon:"🌟", name:"Álbum completo", desc:"Reúne las 24 cositas escondidas",
+      test:function(){ return collectCount() >= 24; },
+      progress:function(){ return Math.min(24, collectCount()) + "/24"; } },
+    { id:"primer-nivel", icon:"♥", name:"Primer nivel", desc:"Supera tu primer nivel",
+      test:function(){ return doneCount() >= 1; } },
+    { id:"cap1", icon:"✿", name:"Capítulo 1 cerrado", desc:"Supera los 8 primeros niveles",
+      test:function(){ return !!state.done[8]; },
+      progress:function(){ return Math.min(8, doneCount()) + "/8"; } },
+    { id:"cap2", icon:"☾", name:"Capítulo 2 cerrado", desc:"Supera hasta el nivel 16",
+      test:function(){ return !!state.done[16]; },
+      progress:function(){ return Math.min(16, doneCount()) + "/16"; } },
+    { id:"final", icon:"★", name:"La gran final", desc:"Supera los 24 niveles y lee la carta",
+      test:function(){ return !!state.done[24]; },
+      progress:function(){ return Math.min(24, doneCount()) + "/24"; } },
+    { id:"canje", icon:"🎟️", name:"Vale en mano", desc:"Canjea tu primer vale",
+      test:function(){ return state.counters.redeemedAny; } },
+    { id:"familia", icon:"♥", name:"Pandilla completa", desc:"Desbloquea a las 6 mascotitas",
+      test:function(){ return unlockedMascots().length >= 6; },
+      progress:function(){ return unlockedMascots().length + "/6"; } },
+    { id:"foto", icon:"📸", name:"Foto de familia", desc:"Toca a las 6 mascotitas al menos una vez",
+      test:function(){ return Object.keys(state.counters.mascotsTapped).length >= 6; },
+      progress:function(){ return Math.min(6, Object.keys(state.counters.mascotsTapped).length) + "/6"; } },
+    { id:"rejugadora", icon:"↻", name:"Otra vez, por gusto", desc:"Repite un nivel ya superado",
+      test:function(){ return state.counters.replayed; } },
+    { id:"exploradora", icon:"◎", name:"Exploradora del mapa", desc:"Entra en 6 niveles distintos",
+      test:function(){ return Object.keys(state.counters.levelsStarted).length >= 6; },
+      progress:function(){ return Math.min(6, Object.keys(state.counters.levelsStarted).length) + "/6"; } }
+  ];
+
+  /* avisos bonitos (logros, cositas, mascotitas nuevas) */
+  var toastQueue = [], toastShowing = 0;
+  function toast(icon, title, body){
+    toastQueue.push({ icon:icon, title:title, body:body });
+    pumpToasts();
+  }
+  function pumpToasts(){
+    while(toastShowing < 2 && toastQueue.length){
+      var t = toastQueue.shift();
+      toastShowing++;
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "toast";
+      el.innerHTML = '<span class="t-icon">' + t.icon + '</span><span>' +
+        '<span class="t-title">' + t.title + '</span>' +
+        '<span class="t-body">' + t.body + '</span></span>';
+      var gone = false;
+      var dismiss = function(){
+        if(gone) return; gone = true;
+        el.classList.add("out");
+        setTimeout(function(){ el.remove(); toastShowing--; pumpToasts(); }, 360);
+      };
+      el.addEventListener("click", dismiss);
+      $("toast-stack").appendChild(el);
+      setTimeout(dismiss, 4800);
+    }
+  }
+
+  function unlockAchievement(a){
+    if(state.achievements[a.id]) return;
+    state.achievements[a.id] = true;
+    toast(a.icon, "¡Logro conseguido!", "<b>" + a.name + "</b> — " + a.desc + ". Ya es tuyo, campeona.");
+    [784, 988, 1319].forEach(function(f, i){ setTimeout(function(){ tone(f, 0.26, "triangle", 0.11); }, i * 110); });
+    vibrate([30, 50, 30]);
+    renderExtras();
+  }
+  function checkAchievements(){
+    ACHIEVEMENTS.forEach(function(a){
+      if(!state.achievements[a.id] && a.test()) unlockAchievement(a);
+    });
+    renderExtras();
+  }
+  function checkMascotUnlocks(){
+    MASCOTS.forEach(function(m){
+      if(mascotUnlocked(m) && !state.mascotsUnlocked[m.id]){
+        state.mascotsUnlocked[m.id] = true;
+        toast(m.icon, "¡Nueva mascotita!", "<b>" + m.name + "</b> se ha unido a tu pandilla: " + m.role + ". Búscala en su rincón y tócala.");
+        confetti(20); vibrate([30, 50, 30]);
+      }
+    });
+    renderExtras();
+  }
+
+  /* tocar mascotitas */
+  var lastPhraseIdx = {};
+  function tapMascot(id, ev){
+    var m = mascotById(id);
+    if(!mascotUnlocked(m)){
+      mascotSay("Esa mascotita todavía está escondida: <b>" + m.hint + "</b>. ¡Tú puedes, Verónica!", 4800, "corazoncito");
+      tone(330, 0.18);
+      return;
+    }
+    var i;
+    do{ i = Math.floor(Math.random() * m.phrases.length); }while(m.phrases.length > 1 && i === lastPhraseIdx[id]);
+    lastPhraseIdx[id] = i;
+    mascotSay(m.phrases[i], 5400, id);
+    state.counters.mascotTaps++;
+    state.counters.mascotsTapped[id] = true;
+    tone(m.note, 0.18);
+    setTimeout(function(){ tone(m.note * 1.335, 0.22); }, 110);
+    vibrate(18);
+    if(ev) burst(ev.clientX || window.innerWidth - 50, ev.clientY || window.innerHeight - 90, 12);
+    checkAchievements();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mascot-tap]"), function(btn){
+    btn.addEventListener("click", function(ev){ tapMascot(btn.getAttribute("data-mascot-tap"), ev); });
+  });
+
+  /* la cosita escondida de cada nivel */
+  var collectTimer = null;
+  function clearCollectible(){
+    if(collectTimer){ clearTimeout(collectTimer); collectTimer = null; }
+    var t = $("collect-token");
+    if(t) t.remove();
+  }
+  function updateCollectLine(n){
+    var el = $("collect-line");
+    if(!el) return;
+    el.textContent = state.collectibles[n]
+      ? "✦ cosita de este nivel: " + COLLECTIBLES[n-1][0] + " " + COLLECTIBLES[n-1][1] + " · ya está en tu álbum ✓"
+      : "✦ en este nivel se esconde una cosita… aparecerá brillando en un ladito mientras juegas: tócala para tu álbum";
+  }
+  function scheduleCollectible(n){
+    clearCollectible();
+    if(state.collectibles[n]) return;
+    collectTimer = setTimeout(function(){
+      collectTimer = null;
+      if(state.current !== n || state.collectibles[n]) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "collect-token";
+      btn.className = "collect-token spot-" + ((n - 1) % 6);
+      btn.setAttribute("aria-label", "una cosita escondida brillando, tócala para coleccionarla");
+      btn.innerHTML = COLLECTIBLES[n-1][0] + '<span class="collect-tag">¡una cosita! ✦</span>';
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        collectItem(n, ev);
+      });
+      document.body.appendChild(btn);
+      tone(1319, 0.2, "triangle", 0.07);
+      setTimeout(function(){ tone(1568, 0.24, "triangle", 0.07); }, 130);
+    }, 3000 + ((n * 137) % 3500));
+  }
+  function collectItem(n, ev){
+    if(state.collectibles[n]) return;
+    state.collectibles[n] = true;
+    clearCollectible();
+    var c = COLLECTIBLES[n-1];
+    toast(c[0], "¡Cosita encontrada!", "<b>" + c[1] + "</b> va directa a tu álbum: llevas " +
+      collectCount() + " de 24. " + c[2]);
+    [988, 1175, 1568].forEach(function(f, i){ setTimeout(function(){ tone(f, 0.26, "triangle", 0.11); }, i * 105); });
+    confetti(16); vibrate([25, 45, 25]);
+    if(ev) burst(ev.clientX, ev.clientY, 14);
+    updateCollectLine(n);
+    checkMascotUnlocks();
+    checkAchievements();
+  }
+
+  /* pintar pandilla, logros y álbum */
+  function renderExtras(){
+    if(!$("mascots-grid")) return;
+    var mascots = unlockedMascots().length;
+    $("mascots-count").textContent = mascots + " de 6 en tu pandilla";
+    $("mascots-grid").innerHTML = MASCOTS.map(function(m){
+      var on = mascotUnlocked(m);
+      return '<button type="button" class="mascot-card' + (on ? "" : " locked") + '" data-family-mascot="' + m.id + '"' +
+        ' aria-label="' + (on ? m.name + ", toca para que te hable" : "mascotita escondida: " + m.hint) + '">' +
+        '<span class="mf-face" style="color:' + m.color + '">' + m.icon +
+        '<span class="face-eyes"><i></i><i></i></span><span class="face-mouth"></span></span>' +
+        '<span class="mf-name">' + (on ? m.name : "¿¿¿") + '</span>' +
+        '<span class="mf-role">' + (on ? m.role : "alguien te está esperando…") + '</span>' +
+        '<span class="mf-chip">' + (on ? "tócame ♥" : "🔒 " + m.hint) + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-family-mascot]"), function(btn){
+      btn.addEventListener("click", function(ev){ tapMascot(btn.getAttribute("data-family-mascot"), ev); });
+    });
+
+    var got = Object.keys(state.achievements).length;
+    $("ach-count").textContent = got + " de " + ACHIEVEMENTS.length + " medallas";
+    $("ach-fill").style.width = Math.round(got / ACHIEVEMENTS.length * 100) + "%";
+    $("ach-grid").innerHTML = ACHIEVEMENTS.map(function(a){
+      var on = !!state.achievements[a.id];
+      return '<button type="button" class="ach-item' + (on ? " got" : "") + '" data-ach="' + a.id + '">' +
+        '<span class="a-medal">' + a.icon + '</span>' +
+        '<span class="a-info"><span class="a-name">' + a.name + '</span>' +
+        '<span class="a-desc">' + a.desc + '</span></span>' +
+        '<span class="a-state">' + (on ? "★ tuya" : (a.progress ? a.progress() : "🔒")) + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ach]"), function(btn){
+      btn.addEventListener("click", function(){
+        var a = ACHIEVEMENTS.filter(function(x){ return x.id === btn.getAttribute("data-ach"); })[0];
+        mascotSay(state.achievements[a.id]
+          ? "La medalla <b>«" + a.name + "»</b> ya es tuya, campeona. Yo la guardo brillando ★"
+          : "Para ganar <b>«" + a.name + "»</b>: " + a.desc.toLowerCase() + ". Yo te aviso en cuanto la consigas ★",
+          5000, "estrellita");
+        tone(1047, 0.16);
+      });
+    });
+
+    var col = collectCount();
+    $("col-count").textContent = col + " de 24 cositas";
+    $("col-fill").style.width = Math.round(col / 24 * 100) + "%";
+    $("collection-grid").innerHTML = COLLECTIBLES.map(function(c, idx){
+      var n = idx + 1, on = !!state.collectibles[n];
+      return '<button type="button" class="slot' + (on ? " got" : "") + '" data-slot="' + n + '"' +
+        ' aria-label="' + (on ? c[1] : "cosita escondida en el nivel " + n) + '">' +
+        '<span class="s-ico">' + (on ? c[0] : "?") + '</span>' +
+        '<span class="s-name">' + (on ? c[1] : "nivel " + n) + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-slot]"), function(btn){
+      btn.addEventListener("click", function(){
+        var n = parseInt(btn.getAttribute("data-slot"), 10), c = COLLECTIBLES[n-1];
+        mascotSay(state.collectibles[n]
+          ? c[0] + " <b>" + c[1] + "</b>: " + c[2]
+          : "Esa cosita se esconde en el <b>nivel " + n + "</b> (" + LEVELS[n-1].name + "). Aparecerá brillando en un ladito mientras juegas ✦",
+          5400, "solcito");
+        tone(1175, 0.16);
+      });
+    });
+
+    if($("final-parade")){
+      $("final-parade").innerHTML = unlockedMascots().map(function(m, i){
+        return '<span style="color:' + m.color + ';animation-delay:' + (i * 0.22) + 's">' + m.icon + '</span>';
+      }).join("");
+      $("final-extras").textContent = "tu pandilla al completo te aplaude: " + mascots + " mascotitas · " +
+        got + " logros · " + col + " cositas en tu álbum ♥";
+    }
+  }
 
   /* ---------------- sonido y música ---------------- */
   var audioCtx = null;
@@ -1381,6 +1957,8 @@
       sp.style.color = t.colors[i % t.colors.length];
     });
     if(announce){
+      state.counters.themes[id] = true;
+      checkAchievements();
       [659,880,1047].forEach(function(f,i){ setTimeout(function(){ tone(f,0.24,"triangle",0.1); }, i*95); });
       vibrate(22);
       confetti(16);
@@ -1398,6 +1976,8 @@
     setTheme(pick(ids), true, ev);
   });
   $("heart-rain").addEventListener("click", function(ev){
+    state.counters.rain = true;
+    checkAchievements();
     confetti(64); vibrate([30,50,30]);
     burst(ev.clientX || window.innerWidth/2, ev.clientY || 200, 18);
     [784,988,1175,1319].forEach(function(f,i){ setTimeout(function(){ tone(f,0.26,"triangle",0.1); }, i*110); });
@@ -1411,23 +1991,16 @@
 
   /* ---------------- mascota: Corazoncito ---------------- */
   var speechTimer = null;
-  function mascotSay(html, ms){
+  function mascotSay(html, ms, speakerId){
     var sp = $("speech");
-    sp.innerHTML = html;
+    var m = mascotById(speakerId || "corazoncito");
+    sp.style.borderColor = m.color;
+    sp.innerHTML = '<span class="speech-who" style="color:' + m.color + '">' + m.icon + '</span> ' + html;
     sp.classList.add("show");
     if(speechTimer) clearTimeout(speechTimer);
     speechTimer = setTimeout(function(){ sp.classList.remove("show"); }, ms || 4200);
   }
-  var lastPiropo = -1;
-  $("mascot").addEventListener("click", function(ev){
-    var i;
-    do{ i = Math.floor(Math.random()*PIROPOS.length); }while(i === lastPiropo);
-    lastPiropo = i;
-    mascotSay(PIROPOS[i], 5200);
-    tone(880, 0.18); setTimeout(function(){ tone(1175, 0.22); }, 110);
-    vibrate(18);
-    burst(ev.clientX || window.innerWidth - 50, ev.clientY || window.innerHeight - 90, 12);
-  });
+  $("mascot").addEventListener("click", function(ev){ tapMascot("corazoncito", ev); });
 
   /* ---------------- sobre de bienvenida ---------------- */
   var envelopeOpened = false;
@@ -1443,7 +2016,9 @@
     setTimeout(function(){
       $("envelope-overlay").classList.add("gone");
       setTimeout(function(){ $("envelope-overlay").remove(); }, 700);
-      mascotSay("¡Hola, <b>Verónica</b>! Soy Corazoncito. Sergio me ha dejado aquí para cuidarte… y para soltarte piropos. Tócame cuando quieras ♥", 6000);
+      state.counters.opened = true;
+      checkAchievements();
+      mascotSay("¡Hola, <b>Verónica</b>! Soy Corazoncito, y he traído a mi pandilla: <b>Estrellita</b> y <b>Lunita</b> ya están aquí abajo conmigo. Tócanos cuando quieras ♥", 6400);
     }, 1250);
   });
 
@@ -1474,6 +2049,8 @@
           burst(ev.clientX, ev.clientY, 16);
           btn.textContent = "medir otra vez (sigue subiendo) ♥";
           lmCount++;
+          state.counters.measured = true;
+          checkAchievements();
           if(lmCount === 2) mascotSay("Te lo dije: <b>infinito</b>. Y eso que el medidor se queda corto.", 4600);
           lmBusy = false;
         }
@@ -1546,13 +2123,16 @@
           return;
         }
         state.redeemed[parseInt(btn.getAttribute("data-redeem"), 10)] = true;
+        state.counters.redeemedAny = true;
         tone(659, 0.25); setTimeout(function(){ tone(880, 0.3); }, 130);
         confetti(22); vibrate(35);
         burst(ev.clientX, ev.clientY, 14);
         mascotSay("¡Vale canjeado! Sergio ya está avisado y <b>encantado</b> de cumplirlo ♥", 5000);
         renderHome();
+        checkAchievements();
       });
     });
+    renderExtras();
   }
 
   function show(id){
@@ -1563,6 +2143,7 @@
   /* ---------------- flujo de niveles ---------------- */
   var cleanup = null;
   function leaveGame(){
+    clearCollectible();
     if(cleanup){ cleanup(); cleanup = null; }
     state.current = null;
   }
@@ -1604,7 +2185,14 @@
     $("game-status").textContent = "";
     $("game-zone").innerHTML = "";
     show("game");
-    mascotSay(LEVEL_GREETINGS[n-1], 4600);
+    state.counters.starts++;
+    state.counters.levelsStarted[n] = true;
+    if(state.done[n]) state.counters.replayed = true;
+    updateCollectLine(n);
+    scheduleCollectible(n);
+    var greeters = unlockedMascots();
+    mascotSay(LEVEL_GREETINGS[n-1], 4600, greeters[(n-1) % greeters.length].id);
+    checkAchievements();
     [null, gameBasket, gameRps, gamePhrase, gameMaze, gameReaction, gameMemory, gameSimon, gameQuiz, gameOdd, gameTiming, gameWhack, gameWordSearch, gameHangman, gameCups, gameCount, gamePaint, gameSliding, gameStory, gameWouldYou, gameDifferences, gameSizeSort, gameRebus, gameDress, gameStars][n]();
   }
 
@@ -1623,6 +2211,10 @@
       : "Otra vez superado. Tu vale sigue en la cartera:";
     $("vale-overlay-line").textContent = "«" + LEVELS[n-1].winLine + "»";
     $("vale-overlay-ticket").innerHTML = ticketHTML(n, false);
+    $("vale-overlay-mascots").innerHTML = unlockedMascots().map(function(m){
+      return '<span style="color:' + m.color + '">' + m.icon + '</span>';
+    }).join("");
+    setTimeout(function(){ checkMascotUnlocks(); checkAchievements(); }, 1100);
     $("vale-overlay-btn").textContent = n === LEVELS.length ? "y ahora… la carta" : (firstTime && (n === 8 || n === 16)) ? "al siguiente capítulo ♥" : "guardarlo en mi cartera";
     $("vale-overlay").classList.remove("hidden");
     $("vale-overlay-btn").onclick = function(){

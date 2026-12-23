@@ -13,8 +13,9 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root{
     --ink:#22304a; --red:#c93a4b; --pink:#e2547a; --soft:#f4b8c9;
-    --gold:#e8b13c; --paper:#fdfdf7; --cream:#fff8e6;
+    --gold:#e8b13c; --paper:#fdfdf7; --cream:#fff8e6; --teal:#2b8a8f;
   }
+  html{ scroll-behavior:smooth; }
   body{
     margin:0; color:var(--ink);
     font-family:"Patrick Hand","Comic Sans MS",cursive,system-ui,sans-serif;
@@ -25,9 +26,77 @@
     overflow-x:hidden;
   }
   button{ font-family:inherit; cursor:pointer; min-height:2.75rem; }
-  main{ max-width:640px; margin:0 auto; padding:20px 18px 56px 48px; }
+  main{ max-width:640px; margin:0 auto; padding:20px 18px 120px 48px; position:relative; z-index:1; }
   @media (max-width:480px){ main{ padding-left:44px; padding-right:14px; } }
   .hidden{ display:none !important; }
+
+  /* corazones flotando de fondo */
+  .ambient{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .ambient span{ position:absolute; bottom:-40px; color:var(--soft); opacity:.35; animation:floatUp linear infinite; }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) rotate(-8deg); opacity:0; }
+    12%{ opacity:.35; } 88%{ opacity:.3; }
+    100%{ transform:translateY(-108dvh) rotate(14deg); opacity:0; }
+  }
+  .trail-heart{ position:fixed; z-index:65; pointer-events:none; color:var(--pink); line-height:1;
+    animation:trailUp .9s ease-out forwards; }
+  @keyframes trailUp{ to{ transform:translateY(-38px) rotate(16deg) scale(.6); opacity:0; } }
+  .burst-heart{ position:fixed; z-index:66; pointer-events:none; line-height:1;
+    animation:burstOut .85s cubic-bezier(.2,.8,.4,1) forwards; }
+  @keyframes burstOut{ to{ transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.5); opacity:0; } }
+
+  /* ---------- sobre de bienvenida ---------- */
+  .envelope-overlay{
+    position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:20px;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(244,184,201,.55), transparent 65%),
+      linear-gradient(90deg, transparent 0 34px, rgba(201,58,75,.3) 34px 36px, transparent 36px),
+      repeating-linear-gradient(var(--paper) 0 31px, #dbe7f5 31px 32px);
+    transition:opacity .6s ease;
+  }
+  .envelope-overlay.gone{ opacity:0; pointer-events:none; }
+  .envelope-wrap{ text-align:center; max-width:440px; width:100%; }
+  .envelope-to{ font-family:"Caveat",cursive; font-size:clamp(30px,8vw,40px); color:var(--ink); margin:0 0 18px; transform:rotate(-1.5deg); }
+  .envelope-to b{ color:var(--red); font-size:1.25em; }
+  .envelope{
+    position:relative; width:min(400px,88vw); aspect-ratio:1.55; margin:0 auto;
+    background:linear-gradient(160deg,#fff,#ffeef3);
+    border:3px solid var(--ink); border-radius:14px;
+    box-shadow:5px 7px 0 rgba(34,48,74,.25); transform:rotate(-1.2deg);
+  }
+  .envelope .letter-peek{
+    position:absolute; left:6%; right:6%; top:8%; height:78%;
+    background:var(--cream); border:2px dashed var(--gold); border-radius:8px;
+    display:grid; place-items:center; font-family:"Caveat",cursive;
+    font-size:30px; font-weight:700; color:var(--red);
+    transition:transform .8s cubic-bezier(.2,1.2,.4,1);
+  }
+  .envelope .pocket{
+    position:absolute; inset:0; border-radius:14px; z-index:2;
+    background:linear-gradient(200deg, rgba(244,184,201,.0) 40%, rgba(244,184,201,.55));
+    clip-path:polygon(0 32%, 50% 68%, 100% 32%, 100% 100%, 0 100%);
+    border-top:2px dashed rgba(201,58,75,.35);
+  }
+  .envelope .flap{
+    position:absolute; left:0; right:0; top:0; height:52%; z-index:3;
+    background:linear-gradient(180deg,#f9d3de,#f4b8c9);
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    transform-origin:top center; transition:transform .7s ease;
+    border-radius:14px 14px 0 0;
+  }
+  .envelope.open .flap{ transform:rotateX(180deg); z-index:1; }
+  .envelope.open .letter-peek{ transform:translateY(-46%) rotate(1.5deg); z-index:2; }
+  .seal{
+    position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); z-index:4;
+    width:78px; height:78px; min-height:0; border-radius:50% 46% 52% 48%;
+    background:radial-gradient(circle at 35% 30%, #e2547a, var(--red) 70%);
+    border:3px solid #a52a3a; color:#fff; font-size:36px; line-height:1;
+    box-shadow:0 4px 10px rgba(201,58,75,.45); animation:sealPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes sealPulse{ 50%{ transform:translate(-50%,-50%) scale(1.09) rotate(-4deg); } }
+  .envelope.open .seal{ animation:none; opacity:0; transition:opacity .3s ease; pointer-events:none; }
+  .envelope-hint{ font-family:"Caveat",cursive; font-size:27px; margin:22px 0 0; color:var(--ink); }
+  .envelope-hint b{ color:var(--red); }
 
   /* ---------- cabecera ---------- */
   .doodles{ display:flex; gap:10px; align-items:center; font-size:20px; color:var(--pink); }
@@ -38,38 +107,78 @@
   .intro b{ color:var(--red); }
   .progress-row{ display:flex; align-items:center; gap:12px; margin:18px 0 6px; flex-wrap:wrap; }
   .progress-hearts{ font-size:26px; letter-spacing:4px; color:#e5d9c8; }
-  .progress-hearts .on{ color:var(--pink); }
+  .progress-hearts .on{ color:var(--pink); animation:heartBeat 1.4s ease-in-out infinite; display:inline-block; }
+  @keyframes heartBeat{ 0%,100%{ transform:scale(1); } 18%{ transform:scale(1.22); } 36%{ transform:scale(1); } 54%{ transform:scale(1.14); } }
   .progress-label{ font-family:"Caveat",cursive; font-size:24px; color:var(--ink); }
-  .sound-btn{ margin-left:auto; background:none; border:2px dashed var(--soft); border-radius:999px; padding:4px 14px; font-size:15px; color:var(--ink); }
+  .toggle-btns{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+  .sound-btn{ background:rgba(255,255,255,.8); border:2px dashed var(--soft); border-radius:999px; padding:4px 14px; font-size:15px; color:var(--ink); }
 
   h2{ font-family:"Caveat",cursive; font-size:38px; margin:34px 0 12px; color:var(--ink); transform:rotate(-.6deg); }
   h2 .hl{ color:var(--red); }
 
+  /* ---------- medidor de amor ---------- */
+  .love-meter{
+    position:relative; background:rgba(255,255,255,.85); border:2.5px solid var(--ink);
+    border-radius:18px 22px 16px 24px; box-shadow:3px 4px 0 rgba(34,48,74,.18);
+    padding:18px 18px 16px; margin-top:20px; transform:rotate(.4deg); overflow:hidden;
+  }
+  .love-meter::before{
+    content:""; position:absolute; top:-8px; left:38px; width:110px; height:24px;
+    background:rgba(244,184,201,.75); transform:rotate(-4deg); border-left:2px dashed rgba(255,255,255,.8);
+    border-right:2px dashed rgba(255,255,255,.8);
+  }
+  .love-meter .lm-title{ font-family:"Caveat",cursive; font-size:30px; font-weight:700; margin:2px 0 8px; }
+  .love-meter .lm-title span{ color:var(--red); }
+  .lm-track{ height:26px; border:2.5px solid var(--ink); border-radius:999px; background:#fff; overflow:hidden; position:relative; }
+  .lm-fill{
+    height:100%; width:0%; border-radius:999px;
+    background:repeating-linear-gradient(45deg,var(--pink) 0 14px,var(--red) 14px 28px);
+    transition:width 1.5s cubic-bezier(.3,.7,.3,1);
+  }
+  .lm-row{ display:flex; align-items:center; gap:14px; margin-top:12px; flex-wrap:wrap; }
+  .lm-value{ font-family:"Caveat",cursive; font-size:34px; font-weight:700; color:var(--red); min-width:96px; }
+  .lm-phrase{ font-size:16.5px; flex:1; min-width:160px; }
+  .lm-btn{
+    background:var(--pink); color:#fff; border:2.5px solid var(--ink); border-radius:999px;
+    padding:8px 22px; font-family:"Caveat",cursive; font-size:25px; font-weight:700;
+    box-shadow:2px 3px 0 rgba(34,48,74,.35);
+  }
+  .lm-btn:active{ transform:scale(.95); }
+
   /* ---------- mapa de niveles ---------- */
   .levels{ display:flex; flex-direction:column; gap:14px; position:relative; }
+  .levels::before{
+    content:""; position:absolute; top:18px; bottom:18px; left:50%; width:0;
+    border-left:3px dashed rgba(226,84,122,.4); z-index:0;
+  }
   .level{
+    position:relative; z-index:1;
     display:flex; align-items:center; gap:14px; text-align:left;
-    background:rgba(255,255,255,.82); border:2.5px solid var(--ink); border-radius:18px 22px 16px 24px;
+    background:rgba(255,255,255,.9); border:2.5px solid var(--ink); border-radius:18px 22px 16px 24px;
     padding:14px 16px; box-shadow:3px 4px 0 rgba(34,48,74,.18); color:var(--ink);
     transition:transform .15s ease;
   }
   .level:nth-child(odd){ transform:rotate(-.5deg); margin-right:26px; }
   .level:nth-child(even){ transform:rotate(.5deg); margin-left:26px; }
+  .level:not(:disabled):hover{ transform:rotate(0) translateY(-2px); }
   .level:not(:disabled):active{ transform:scale(.98) rotate(0); }
-  .level:disabled{ opacity:.55; cursor:not-allowed; }
+  .level:disabled{ opacity:.6; cursor:not-allowed; }
   .level .num{
     flex:0 0 auto; width:52px; height:52px; border-radius:50% 46% 52% 48%;
     display:grid; place-items:center; font-family:"Caveat",cursive; font-size:30px; font-weight:700;
     background:var(--soft); color:var(--red); border:2.5px solid var(--red);
   }
+  .level.next-up .num{ animation:heartBeat 1.5s ease-in-out infinite; background:var(--cream); border-color:var(--gold); color:#b57f14; }
   .level.done .num{ background:var(--pink); color:#fff; border-color:var(--red); }
-  .level.locked .num{ background:#eee7da; color:#9a8f7a; border-color:#c9bda6; }
+  .level.locked .num{ background:#eee7da; color:#9a8f7a; border-color:#c9bda6; font-size:22px; }
   .level .info{ flex:1; min-width:0; }
   .level .name{ font-family:"Caveat",cursive; font-size:27px; font-weight:700; line-height:1.05; }
+  .level .name .lvl-ico{ color:var(--pink); font-size:22px; }
   .level .desc{ font-size:15.5px; opacity:.85; line-height:1.3; }
+  .level .prize{ font-size:14px; color:#b57f14; }
   .level .state{ flex:0 0 auto; font-family:"Caveat",cursive; font-size:23px; font-weight:700; color:var(--red); }
   .level.locked .state{ color:#9a8f7a; }
-  .level.done .state{ color:#2b8a8f; }
+  .level.done .state{ color:var(--teal); }
 
   /* ---------- cartera de vales ---------- */
   .wallet-empty{ font-size:18px; opacity:.8; }
@@ -85,6 +194,8 @@
   .ticket .vale-tag{ font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#b57f14; }
   .ticket .vale-title{ font-family:"Caveat",cursive; font-size:31px; font-weight:700; line-height:1.05; color:var(--red); }
   .ticket .vale-desc{ font-size:15.5px; line-height:1.35; }
+  .ticket .vale-fine{ font-size:13px; opacity:.65; margin-top:5px; }
+  .ticket .vale-fine .firma{ font-family:"Caveat",cursive; font-size:19px; color:var(--red); opacity:1; }
   .ticket .stub{
     flex:0 0 92px; border-left:3px dashed var(--gold); display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:6px; padding:10px 6px; text-align:center;
@@ -95,15 +206,53 @@
     background:var(--red); color:#fff; border:none; border-radius:999px; padding:6px 12px;
     font-size:15px; min-height:2.4rem;
   }
+  .ticket .stub button.sure{ background:var(--pink); animation:heartBeat .8s ease-in-out infinite; }
   .ticket.redeemed .vale-title,.ticket.redeemed .vale-desc{ opacity:.45; }
   .stamp{
     position:absolute; top:50%; left:38%; transform:translate(-50%,-50%) rotate(-12deg);
     font-family:"Caveat",cursive; font-size:40px; font-weight:700; color:var(--red);
     border:4px solid var(--red); border-radius:10px; padding:0 16px; opacity:.85; pointer-events:none;
-    animation:stampIn .35s cubic-bezier(.2,2.2,.4,1);
+    animation:stampIn .35s cubic-bezier(.2,2.2,.4,1); background:rgba(255,248,230,.55);
   }
   @keyframes stampIn{ from{ transform:translate(-50%,-50%) rotate(-12deg) scale(2.4); opacity:0; } }
   .wallet-note{ font-size:15.5px; opacity:.75; margin-top:12px; }
+
+  /* ---------- mascota ---------- */
+  .mascot{
+    position:fixed; right:14px; z-index:45; width:70px; min-height:0; padding:0;
+    bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
+    background:none; border:none; text-align:center;
+  }
+  .mascot .m-heart{
+    position:relative; display:block; font-size:62px; line-height:.95; color:var(--pink);
+    text-shadow:2px 3px 0 rgba(201,58,75,.35); animation:mascotBob 2.2s ease-in-out infinite;
+  }
+  @keyframes mascotBob{ 50%{ transform:translateY(-6px) rotate(-4deg); } }
+  .mascot .m-eyes{
+    position:absolute; left:50%; top:34%; transform:translateX(-50%);
+    display:flex; gap:13px;
+  }
+  .mascot .m-eyes i{ width:6px; height:9px; border-radius:50%; background:#fff; display:block;
+    animation:blink 3.8s infinite; }
+  @keyframes blink{ 0%,92%,100%{ transform:scaleY(1); } 95%{ transform:scaleY(.12); } }
+  .mascot .m-mouth{
+    position:absolute; left:50%; top:47%; width:15px; height:9px;
+    border:3px solid #fff; border-top:none; border-left-color:transparent; border-right-color:transparent;
+    border-radius:0 0 15px 15px; transform:translateX(-50%);
+  }
+  .mascot .m-label{ display:block; font-family:"Caveat",cursive; font-size:17px; font-weight:700; color:var(--red);
+    background:rgba(255,255,255,.85); border:2px dashed var(--soft); border-radius:999px; padding:0 8px; margin-top:1px; }
+  .mascot:active .m-heart{ transform:scale(.9); }
+  .speech{
+    position:fixed; right:16px; z-index:46; max-width:min(260px,72vw);
+    bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 104px);
+    background:#fff; border:2.5px solid var(--ink); border-radius:16px 18px 4px 18px;
+    padding:10px 14px; font-size:16.5px; line-height:1.35; transform:rotate(-1.5deg) scale(.8);
+    box-shadow:3px 4px 0 rgba(34,48,74,.2); opacity:0; pointer-events:none;
+    transition:opacity .25s ease, transform .25s cubic-bezier(.2,1.6,.4,1);
+  }
+  .speech.show{ opacity:1; transform:rotate(-1.5deg) scale(1); }
+  .speech b{ color:var(--red); }
 
   /* ---------- pantalla de juego ---------- */
   .back-btn{ background:none; border:none; font-size:18px; color:var(--red); padding:8px 4px; }
@@ -125,18 +274,28 @@
   }
   .big-btn:active{ transform:scale(.96); }
   .center{ text-align:center; margin-top:20px; }
-  .pop{ position:absolute; font-family:"Caveat",cursive; font-size:28px; font-weight:700; color:var(--red); pointer-events:none; animation:popUp .7s ease-out forwards; z-index:5; }
+  .pop{ position:absolute; font-family:"Caveat",cursive; font-size:28px; font-weight:700; color:var(--red); pointer-events:none; animation:popUp .7s ease-out forwards; z-index:5; white-space:nowrap; }
   @keyframes popUp{ to{ transform:translateY(-46px) rotate(-6deg); opacity:0; } }
   @keyframes shakeX{ 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
   .shaking{ animation:shakeX .35s ease; }
+  .mini-btn{
+    background:rgba(255,255,255,.9); border:2px dashed var(--soft); border-radius:999px;
+    padding:6px 18px; font-size:16px; color:var(--ink);
+  }
+  .mini-btn:active{ transform:scale(.95); }
+  .game-tools{ display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
 
   /* nivel 1: la cesta */
-  .basket-arena{ height:420px; touch-action:none; cursor:pointer;
-    background:linear-gradient(rgba(244,184,201,.28), rgba(255,255,255,.65) 55%); }
+  .basket-arena{ height:440px; touch-action:none; cursor:pointer;
+    background:linear-gradient(rgba(244,184,201,.35), rgba(255,255,255,.65) 55%); }
+  .cloud{ position:absolute; color:#fff; font-size:44px; line-height:1; opacity:.85; pointer-events:none;
+    animation:cloudDrift linear infinite; text-shadow:0 2px 0 rgba(219,231,245,.9); }
+  @keyframes cloudDrift{ from{ transform:translateX(-90px); } to{ transform:translateX(560px); } }
   .fall-heart{ position:absolute; top:0; left:0; font-size:44px; line-height:1; pointer-events:none; will-change:transform; }
+  .fall-heart.golden{ text-shadow:0 0 16px rgba(232,177,60,.95); }
   .basket{
-    position:absolute; bottom:14px; left:0; width:96px; height:56px; pointer-events:none;
-    will-change:transform; z-index:4;
+    position:absolute; bottom:14px; left:0; width:100px; height:58px; pointer-events:none;
+    will-change:transform; z-index:4; transform-origin:50% 90%;
   }
   .basket .rim{
     position:absolute; top:0; left:-4px; right:-4px; height:14px; border-radius:8px;
@@ -149,9 +308,14 @@
     border-bottom:3px solid var(--ink);
   }
   .basket .b-heart{
-    position:absolute; top:-24px; left:50%; transform:translateX(-50%);
-    font-size:26px; color:var(--pink); line-height:1;
+    position:absolute; top:-26px; left:50%; transform:translateX(-50%);
+    font-size:27px; color:var(--pink); line-height:1; animation:heartBeat 1.3s ease-in-out infinite;
   }
+  .love-bar{ position:absolute; top:10px; left:14px; right:14px; height:16px; z-index:6;
+    border:2px solid var(--ink); border-radius:999px; background:rgba(255,255,255,.8); overflow:hidden; }
+  .love-bar i{ display:block; height:100%; width:0%; border-radius:999px;
+    background:repeating-linear-gradient(45deg,var(--pink) 0 10px,var(--red) 10px 20px);
+    transition:width .35s ease; }
 
   /* nivel 2: piedra, papel o beso */
   .versus{ display:flex; align-items:center; justify-content:space-around; padding:26px 10px 8px; }
@@ -167,8 +331,14 @@
   .fighter .score .on{ color:var(--pink); }
   .fighter.me .score .on{ color:var(--gold); }
   .vs-word{ font-family:"Caveat",cursive; font-size:36px; font-weight:700; color:var(--red); transform:rotate(-6deg); }
-  .hand.shake-hands{ animation:handShake .16s ease-in-out 4 alternate; }
+  .hand.shake-hands{ animation:handShake .16s ease-in-out 5 alternate; }
   @keyframes handShake{ from{ transform:translateY(0) rotate(-5deg); } to{ transform:translateY(-14px) rotate(5deg); } }
+  .hand.winner{ animation:heartBeat .7s ease-in-out 2; border-color:var(--pink); box-shadow:0 0 0 5px rgba(244,184,201,.7); }
+  .sergio-says{
+    margin:4px 16px 0; text-align:center; font-family:"Caveat",cursive; font-size:25px;
+    color:var(--ink); min-height:32px;
+  }
+  .sergio-says b{ color:var(--red); }
   .rps-msg{ text-align:center; font-family:"Caveat",cursive; font-size:28px; font-weight:700; min-height:36px; padding:4px 14px 18px; }
   .rps-choices{ display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
   .rps-btn{
@@ -177,17 +347,21 @@
     transition:transform .15s ease;
   }
   .rps-btn .ico{ display:block; font-size:44px; line-height:1.15; }
+  .rps-btn .beats{ display:block; font-size:13.5px; opacity:.65; }
   .rps-btn:active{ transform:scale(.94) rotate(-2deg); }
   .rps-btn:disabled{ opacity:.5; }
 
   /* nivel 3: ordena la frase */
   .sentence{
-    min-height:96px; padding:20px 16px 14px; display:flex; flex-wrap:wrap; gap:8px 12px;
+    min-height:104px; padding:22px 16px 14px; display:flex; flex-wrap:wrap; gap:8px 12px;
     align-content:flex-start; justify-content:center;
     border-bottom:3px dashed var(--soft); margin:0 14px;
   }
   .sentence .word{ font-family:"Caveat",cursive; font-size:clamp(32px,8vw,42px); font-weight:700; color:var(--red); line-height:1.1; }
   .sentence .word.ghost{ color:#d8cdb8; }
+  .sentence .word.landed{ animation:wordLand .35s cubic-bezier(.2,1.8,.4,1); }
+  @keyframes wordLand{ from{ transform:translateY(-16px) rotate(-6deg) scale(1.3); opacity:0; } }
+  .sentence.complete .word{ text-shadow:0 0 12px rgba(244,184,201,.9); }
   .chips{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; padding:24px 16px 28px; }
   .chip{
     background:var(--cream); border:2.5px dashed var(--gold); border-radius:999px;
@@ -199,16 +373,27 @@
   .chip:active{ transform:scale(.93); }
   .chip.used{ opacity:0; pointer-events:none; }
   .chip.wrong{ animation:shakeX .35s ease; border-color:var(--red); color:var(--red); }
+  .chip.hinted{ border-color:var(--pink); border-style:solid; animation:heartBeat .8s ease-in-out infinite; }
+  .phrase-dots{ text-align:center; font-size:20px; letter-spacing:6px; color:#e5d9c8; margin-top:14px; }
+  .phrase-dots .on{ color:var(--pink); }
 
   /* nivel 4: laberinto */
-  .maze{ display:grid; padding:12px; }
+  .maze-wrap{ position:relative; }
+  .maze{ display:grid; padding:12px; position:relative; }
   .maze-cell{
-    aspect-ratio:1; display:grid; place-items:center; font-size:clamp(24px,7vw,36px); line-height:1;
+    aspect-ratio:1; display:grid; place-items:center; font-size:clamp(22px,6.4vw,34px); line-height:1;
     border:1px dashed rgba(34,48,74,.14);
   }
-  .maze-cell.trail{ background:rgba(244,184,201,.4); }
-  .maze-cell .player{ color:var(--pink); }
-  .maze-cell .goal{ color:var(--gold); text-shadow:0 0 10px rgba(232,177,60,.7); }
+  .maze-cell.trail{ background:rgba(244,184,201,.35); }
+  .maze-cell .mini-heart{ color:var(--pink); animation:heartBeat 1.4s ease-in-out infinite; display:inline-block; }
+  .maze-cell .goal{ color:#cfc4ab; transition:color .4s ease; }
+  .maze-cell .goal.awake{ color:var(--gold); text-shadow:0 0 14px rgba(232,177,60,.9); animation:heartBeat 1.1s ease-in-out infinite; display:inline-block; }
+  .maze-player{
+    position:absolute; display:grid; place-items:center; pointer-events:none; z-index:3;
+    font-size:clamp(28px,8vw,42px); color:var(--pink); line-height:1;
+    text-shadow:1px 2px 0 rgba(201,58,75,.4);
+    transition:transform .18s ease;
+  }
   .dpad{
     display:grid; grid-template-columns:repeat(3,64px); grid-template-rows:repeat(3,56px);
     gap:8px; justify-content:center; margin-top:18px;
@@ -224,18 +409,19 @@
 
   /* nivel 5: reflejos */
   .reaction{
-    display:block; width:100%; height:350px; border:none; background:transparent; color:var(--ink);
-    padding:20px; transition:background .12s ease;
+    display:block; width:100%; height:360px; border:none; background:transparent; color:var(--ink);
+    padding:20px; transition:background .12s ease; position:relative;
   }
-  .reaction .r-heart{ display:block; font-size:110px; line-height:1.1; color:#e5d9c8; transition:color .12s ease, transform .12s ease; }
+  .reaction .r-heart{ display:block; font-size:118px; line-height:1.1; color:#e5d9c8; transition:color .12s ease, transform .12s ease; }
   .reaction .r-text{ display:block; font-family:"Caveat",cursive; font-size:32px; font-weight:700; margin-top:8px; }
+  .reaction .r-sub{ display:block; font-size:16px; opacity:.75; margin-top:2px; }
   .reaction.waiting{ background:rgba(244,184,201,.35); }
-  .reaction.waiting .r-heart{ color:var(--soft); }
-  .reaction.ready{ background:rgba(232,177,60,.45); }
-  .reaction.ready .r-heart{ color:var(--gold); transform:scale(1.18) rotate(-6deg); text-shadow:0 0 26px rgba(232,177,60,.9); }
+  .reaction.waiting .r-heart{ color:var(--soft); animation:heartBeat 1s ease-in-out infinite; }
+  .reaction.ready{ background:rgba(232,177,60,.5); }
+  .reaction.ready .r-heart{ color:var(--gold); transform:scale(1.22) rotate(-6deg); text-shadow:0 0 30px rgba(232,177,60,.95); }
   .reaction.toosoon{ background:rgba(201,58,75,.16); }
   .reaction.toosoon .r-heart{ color:var(--red); }
-  .reaction.result .r-heart{ color:var(--pink); }
+  .reaction.result .r-heart{ color:var(--pink); animation:heartBeat .8s ease-in-out 2; }
 
   /* nivel 6: une las estrellas */
   .sky{
@@ -243,11 +429,28 @@
     background:radial-gradient(ellipse at 70% 15%, #3b4a7a 0%, #22304a 55%, #182238 100%);
     border-color:#182238;
   }
-  .sky .bg-star{ position:absolute; color:#fff; line-height:1; pointer-events:none; }
+  .sky .bg-star{ position:absolute; color:#fff; line-height:1; pointer-events:none; animation:twinkleSoft 2.4s ease-in-out infinite alternate; }
+  @keyframes twinkleSoft{ from{ opacity:.25; } to{ opacity:.95; } }
   .sky .moon{ position:absolute; top:14px; right:20px; font-size:40px; color:var(--cream); pointer-events:none;
     text-shadow:0 0 18px rgba(255,248,230,.8); }
+  .sky .shooting{
+    position:absolute; width:74px; height:3px; border-radius:999px; pointer-events:none; z-index:2;
+    background:linear-gradient(90deg,#fff,transparent); transform:rotate(-32deg);
+    animation:shoot 1.1s ease-out forwards;
+  }
+  @keyframes shoot{ from{ opacity:1; translate:0 0; } to{ opacity:0; translate:-190px 118px; } }
   .sky svg{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-  .sky svg line{ stroke:var(--gold); stroke-width:.7; stroke-linecap:round; opacity:.9; }
+  .sky svg line{ stroke:var(--gold); stroke-width:.7; stroke-linecap:round; opacity:.95;
+    filter:drop-shadow(0 0 2px rgba(232,177,60,.9)); }
+  .sky svg polygon{ fill:rgba(226,84,122,.34); opacity:0; transition:opacity 1.4s ease; }
+  .sky.complete svg polygon{ opacity:1; }
+  .sky .sky-names{
+    position:absolute; left:0; right:0; bottom:5%; text-align:center; z-index:4; pointer-events:none;
+    font-family:"Caveat",cursive; font-size:clamp(34px,9vw,46px); font-weight:700; color:#ffe9a8;
+    text-shadow:0 0 18px rgba(232,177,60,.9); opacity:0; transform:translateY(12px);
+    transition:opacity 1.2s ease .4s, transform 1.2s ease .4s;
+  }
+  .sky.complete .sky-names{ opacity:1; transform:translateY(0) rotate(-1.5deg); }
   .star-btn{
     position:absolute; transform:translate(-50%,-50%); background:none; border:none; padding:0;
     width:52px; height:52px; min-height:0; color:#cfd9f2; z-index:3;
@@ -259,7 +462,7 @@
   }
   .star-btn.next .st{ color:#fff; animation:twinkle 1s ease-in-out infinite alternate; }
   .star-btn.next .n{ color:var(--gold); }
-  @keyframes twinkle{ from{ transform:scale(1); opacity:.75; } to{ transform:scale(1.3); opacity:1; } }
+  @keyframes twinkle{ from{ transform:scale(1); opacity:.75; } to{ transform:scale(1.32); opacity:1; } }
   .star-btn.lit .st{ color:var(--gold); transform:scale(1.25); text-shadow:0 0 14px rgba(232,177,60,.95); }
   .star-btn.lit .n{ color:var(--gold); }
   .star-btn.wrong .st{ animation:shakeX .35s ease; color:var(--soft); }
@@ -271,35 +474,102 @@
     display:grid; place-items:center; padding:20px;
   }
   .overlay-card{
+    position:relative; overflow:hidden;
     background:var(--paper); border:3px solid var(--ink); border-radius:22px 26px 20px 28px;
     max-width:460px; width:100%; padding:26px 22px 24px; text-align:center;
-    box-shadow:5px 7px 0 rgba(34,48,74,.35); animation:cardIn .4s cubic-bezier(.2,1.6,.4,1);
+    box-shadow:5px 7px 0 rgba(34,48,74,.35); animation:cardIn .45s cubic-bezier(.2,1.6,.4,1);
     max-height:92dvh; overflow-y:auto;
   }
+  .overlay-card::before{
+    content:""; position:absolute; inset:-60%;
+    background:repeating-conic-gradient(from 0deg, rgba(244,184,201,.28) 0 10deg, transparent 10deg 22deg);
+    animation:raysSpin 26s linear infinite; pointer-events:none;
+  }
+  @keyframes raysSpin{ to{ transform:rotate(360deg); } }
+  .overlay-card > *{ position:relative; z-index:1; }
   @keyframes cardIn{ from{ transform:scale(.7) rotate(-4deg); opacity:0; } }
-  .overlay-card h3{ font-family:"Caveat",cursive; font-size:42px; margin:0 0 4px; color:var(--red); }
+  .overlay-card h3{ font-family:"Caveat",cursive; font-size:44px; margin:0 0 4px; color:var(--red); }
   .overlay-card p{ font-size:18px; margin:6px 0 18px; }
+  .overlay-card .win-line{ font-family:"Caveat",cursive; font-size:27px; font-weight:700; margin:0 0 14px; }
   .overlay-card .ticket{ text-align:left; margin-bottom:20px; }
 
   /* ---------- carta final ---------- */
   .letter{
-    background:rgba(255,255,255,.85); border:2.5px solid var(--ink); border-radius:8px 22px 10px 24px;
-    box-shadow:4px 5px 0 rgba(34,48,74,.2); padding:28px 24px; transform:rotate(-.6deg); margin-top:16px;
+    position:relative;
+    background:rgba(255,255,255,.9); border:2.5px solid var(--ink); border-radius:8px 22px 10px 24px;
+    box-shadow:4px 5px 0 rgba(34,48,74,.2); padding:30px 24px; transform:rotate(-.6deg); margin-top:16px;
+  }
+  .letter::before{
+    content:""; position:absolute; top:-10px; right:44px; width:110px; height:26px;
+    background:rgba(232,177,60,.55); transform:rotate(5deg);
+    border-left:2px dashed rgba(255,255,255,.85); border-right:2px dashed rgba(255,255,255,.85);
   }
   .letter p{ font-family:"Caveat",cursive; font-size:clamp(26px,6.4vw,31px); line-height:1.35; margin:0 0 16px; }
-  .letter .sign{ text-align:right; color:var(--red); font-size:36px; margin-bottom:0; }
+  .letter p b{ color:var(--red); }
+  .letter .sign{ text-align:right; color:var(--red); font-size:38px; margin-bottom:0; }
   .letter .pd{ font-size:23px; opacity:.85; margin-top:14px; }
+  .wax-seal{
+    width:64px; height:64px; margin:6px 0 0 auto; border-radius:50% 46% 52% 48%;
+    background:radial-gradient(circle at 35% 30%, #e2547a, var(--red) 70%);
+    border:3px solid #a52a3a; color:#fff; display:grid; place-items:center; font-size:30px;
+    transform:rotate(-8deg); box-shadow:0 3px 8px rgba(201,58,75,.4);
+  }
   .final-hearts{ text-align:center; font-size:26px; letter-spacing:8px; color:var(--pink); margin:22px 0 4px; }
+  .final-question{ text-align:center; margin-top:26px; }
+  .final-question .q{
+    font-family:"Caveat",cursive; font-size:clamp(32px,8vw,42px); font-weight:700; margin:0 0 16px;
+    transform:rotate(-1deg);
+  }
+  .final-question .q span{ color:var(--red); }
+  .final-answers{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .answer-btn{
+    background:var(--pink); color:#fff; border:2.5px solid var(--ink); border-radius:999px;
+    padding:12px 30px; font-family:"Caveat",cursive; font-size:29px; font-weight:700;
+    box-shadow:3px 4px 0 rgba(34,48,74,.35); transition:transform .15s ease;
+  }
+  .answer-btn.alt{ background:var(--red); }
+  .answer-btn:active{ transform:scale(.94) rotate(-2deg); }
+  .final-answer-msg{
+    font-family:"Caveat",cursive; font-size:32px; font-weight:700; color:var(--red);
+    min-height:42px; margin:16px 0 0;
+  }
 
-  .confetti-heart{ position:fixed; top:-40px; z-index:60; pointer-events:none; animation:fall linear forwards; }
+  /* sacudida sin pisar el transform de posición */
+  .basket.shaking, .maze-player.shaking{ animation:shakeTranslate .35s ease; }
+  @keyframes shakeTranslate{ 25%{ translate:-5px 0; } 75%{ translate:5px 0; } }
+  @media (max-width:480px){
+    .mascot{ width:58px; right:8px; }
+    .mascot .m-heart{ font-size:50px; }
+    .mascot .m-label{ font-size:15px; }
+  }
+
+  .confetti-heart{ position:fixed; top:-40px; z-index:70; pointer-events:none; animation:fall linear forwards; }
   @keyframes fall{ to{ transform:translateY(110dvh) rotate(340deg); opacity:.15; } }
 
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    .ambient{ display:none; }
   }
 </style>
 </head>
 <body>
+
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<!-- ============ SOBRE ============ -->
+<div class="envelope-overlay" id="envelope-overlay">
+  <div class="envelope-wrap">
+    <p class="envelope-to">tienes correo, <b>Verónica</b>…</p>
+    <div class="envelope" id="envelope">
+      <div class="letter-peek">para ti ♥</div>
+      <div class="pocket"></div>
+      <div class="flap"></div>
+      <button class="seal" id="seal-btn" type="button" aria-label="abrir el sobre">♥</button>
+    </div>
+    <p class="envelope-hint">toca el sello para abrir <b>tu sorpresa</b></p>
+  </div>
+</div>
+
 <main>
 
   <!-- ============ INICIO / MAPA ============ -->
@@ -307,20 +577,35 @@
     <div class="doodles" aria-hidden="true"><span>♥</span><span class="g">★</span><span class="r">♥</span><span>☾</span><span class="g">♥</span></div>
     <h1>para Verónica</h1>
     <p class="subtitle">parte 2: juegos nuevos (con premios)</p>
-    <p class="intro">Los juegos de antes ya te los sabías de memoria… así que los he quitado todos y he metido <b>6 juegos nuevos</b>. En cada nivel se desbloquea un <b>vale de verdad</b> para hacer cosas juntos. Pásalos en orden y quédate con todos. Sin trampas, eh.</p>
+    <p class="intro">Los juegos de antes ya te los sabías de memoria… así que los he quitado todos y he metido <b>6 juegos nuevos</b>, más bonitos y más ñoños que nunca. En cada nivel se desbloquea un <b>vale de verdad</b> para hacer cosas juntos. Pásalos en orden y quédate con todos. Sin trampas, eh. Bueno… alguna trampita a tu favor sí que hay.</p>
 
     <div class="progress-row">
       <span class="progress-hearts" id="progress-hearts" aria-hidden="true"></span>
       <span class="progress-label" id="progress-label"></span>
-      <button class="sound-btn" id="sound-btn" type="button">sonido: sí</button>
+      <span class="toggle-btns">
+        <button class="sound-btn" id="music-btn" type="button">música: no</button>
+        <button class="sound-btn" id="sound-btn" type="button">sonido: sí</button>
+      </span>
     </div>
 
-    <h2>el <span class="hl">mapa</span></h2>
+    <div class="love-meter">
+      <p class="lm-title">medidor oficial de <span>nuestro amor</span></p>
+      <div class="lm-track"><div class="lm-fill" id="lm-fill"></div></div>
+      <div class="lm-row">
+        <span class="lm-value" id="lm-value">¿?</span>
+        <span class="lm-phrase" id="lm-phrase">Pulsa el botón y compruébalo tú misma. Avisada quedas: el aparato no está preparado para esto.</span>
+      </div>
+      <div class="lm-row">
+        <button class="lm-btn" id="lm-btn" type="button">medir nuestro amor ♥</button>
+      </div>
+    </div>
+
+    <h2>el <span class="hl">mapa</span> del tesoro</h2>
     <div class="levels" id="levels"></div>
 
     <h2>tu cartera de <span class="hl">vales</span></h2>
     <div id="wallet-zone"></div>
-    <p class="wallet-note">Consejo: cuando desbloquees un vale, hazle captura para guardarlo y canjéalo enseñándomelo. No caducan.</p>
+    <p class="wallet-note">Consejo: cuando desbloquees un vale, hazle captura para guardarlo y canjéalo enseñándomelo. No caducan, no tienen letra pequeña y no acepto devoluciones.</p>
   </section>
 
   <!-- ============ JUEGO ============ -->
@@ -329,7 +614,7 @@
     <p class="game-kicker" id="game-kicker"></p>
     <h2 class="game-title" id="game-title" style="margin-top:0"></h2>
     <p class="game-desc" id="game-desc"></p>
-    <p class="game-status" id="game-status"></p>
+    <p class="game-status" id="game-status" aria-live="polite"></p>
     <div id="game-zone"></div>
   </section>
 
@@ -340,11 +625,22 @@
     <p class="subtitle">y ahora, lo importante…</p>
     <div class="letter">
       <p>Verónica, la primera página era para decirte algo. Esta es para prometerte algo: que quiero llenar nuestros días de planes tontos, risas y momentos que se queden.</p>
-      <p>Llevamos poco tiempo, pero contigo hasta lo más simple se convierte en mi plan favorito. Un helado, una peli, un paseo… da igual el qué, lo bonito es el contigo.</p>
-      <p>Así que prepárate, porque pienso seguir desbloqueando niveles a tu lado, uno a uno, sin prisa y sin final. Y cuando se acaben los vales, inventamos más.</p>
+      <p>Llevamos poco tiempo, pero contigo hasta lo más simple se convierte en mi plan favorito. Un helado, una peli, un paseo… da igual el qué, lo bonito es el <b>contigo</b>. Eres mi notificación favorita, mi plan favorito y, sin buscarlo, mi persona favorita.</p>
+      <p>Así que prepárate, porque pienso seguir desbloqueando niveles a tu lado, uno a uno, sin prisa y sin final. Y cuando se acaben los vales, inventamos más. Y cuando se acaben las ideas, te miro y se me ocurren otras mil.</p>
       <p class="sign">— Sergio ♥</p>
-      <p class="pd">p.d. los vales no caducan. Y yo tampoco pienso caducar a tu lado. Toca la pantalla a ver qué pasa.</p>
+      <div class="wax-seal" aria-hidden="true">♥</div>
+      <p class="pd">p.d. los vales no caducan. Y yo tampoco pienso caducar a tu lado.</p>
     </div>
+
+    <div class="final-question">
+      <p class="q">¿Seguimos desbloqueando <span>niveles juntos</span>?</p>
+      <div class="final-answers">
+        <button class="answer-btn" type="button" data-answer="¡trato hecho! ♥ entonces esto solo acaba de empezar…">sí ♥</button>
+        <button class="answer-btn alt" type="button" data-answer="¡trato hecho y sellado con beso! 💋 esto solo acaba de empezar…">sí, con beso 💋</button>
+      </div>
+      <p class="final-answer-msg" id="final-answer-msg" aria-live="polite"></p>
+    </div>
+
     <p class="final-hearts" aria-hidden="true">♥ ♥ ♥ ♥ ♥</p>
     <div class="center">
       <button class="big-btn" id="final-map-btn" type="button">ver mis vales</button>
@@ -353,11 +649,19 @@
 
 </main>
 
+<!-- mascota -->
+<div class="speech" id="speech" aria-live="polite"></div>
+<button class="mascot" id="mascot" type="button" aria-label="Corazoncito, toca para un piropo">
+  <span class="m-heart">♥<span class="m-eyes"><i></i><i></i></span><span class="m-mouth"></span></span>
+  <span class="m-label">tócame</span>
+</button>
+
 <!-- ============ VALE DESBLOQUEADO ============ -->
 <div class="overlay hidden" id="vale-overlay" role="dialog" aria-modal="true" aria-labelledby="vale-overlay-title">
   <div class="overlay-card">
     <h3 id="vale-overlay-title">¡vale desbloqueado!</h3>
     <p id="vale-overlay-text"></p>
+    <p class="win-line" id="vale-overlay-line"></p>
     <div id="vale-overlay-ticket"></div>
     <button class="big-btn" id="vale-overlay-btn" type="button">guardarlo en mi cartera</button>
   </div>
@@ -367,61 +671,109 @@
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
+  var pick = function(arr){ return arr[Math.floor(Math.random()*arr.length)]; };
 
   /* ---------------- datos ---------------- */
   var LEVELS = [
-    { name:"La cesta de corazones", desc:"recoge 12 corazones que caen del cielo",
-      intro:"Están lloviendo corazones y hay que recogerlos todos. Mueve la cesta y junta <b>12</b>, pero ojo: si recoges un corazón roto 💔 pierdes uno.",
+    { icon:"♥", name:"La cesta de corazones", desc:"recoge corazones que caen del cielo",
+      intro:"Está lloviendo amor y hay que recogerlo todo. Junta <b>15 puntos</b>: corazón normal +1, beso 💋 +2, corazón dorado ★ +3… y esquiva los rotos 💔, que restan 2 y te cortan la racha.",
+      winLine:"¡cesta llena y corazón contento!",
       vale:{ title:"Un helado juntos", desc:"Vale por un helado para cada uno, el sabor que tú quieras. Yo invito, tú eliges el sitio." } },
-    { name:"Piedra, papel o beso", desc:"duelo contra Sergio, gana 3 rondas",
-      intro:"Duelo clásico con una variante: el <b>beso</b> 💋 gana al papel, la piedra gana al beso y el papel envuelve la piedra. Gana <b>3 rondas</b> antes que yo.",
+    { icon:"💋", name:"Piedra, papel o beso", desc:"duelo contra Sergio, gana 3 rondas",
+      intro:"Duelo clásico con una variante: el <b>beso</b> 💋 gana al papel, la piedra gana al beso y el papel envuelve la piedra. Gana <b>3 rondas</b> antes que yo. Y no, no pienso dejarme ganar. (Quizá un poquito.)",
+      winLine:"me has ganado… como siempre ♥",
       vale:{ title:"Noche de cine", desc:"Vale por una peli juntos: en el cine o en casa con palomitas. La película la eliges tú, sin protestar yo." } },
-    { name:"Ordena la frase", desc:"pon las palabras en su sitio",
-      intro:"Te he desordenado <b>3 frases</b> que quiero decirte. Toca las palabras en el orden correcto para reconstruirlas.",
+    { icon:"✎", name:"Ordena la frase", desc:"pon las palabras en su sitio",
+      intro:"Te he desordenado <b>4 frases</b> que quiero decirte. Toca las palabras en el orden correcto para reconstruirlas. Si te atascas, pide pista: me derrito y te la doy.",
+      winLine:"todas ordenadas, y todas verdad",
       vale:{ title:"Una cena juntos", desc:"Vale por salir a cenar tú y yo. El sitio lo eliges tú; yo pongo la compañía y pago la cuenta." } },
-    { name:"El laberinto", desc:"guía el corazón hasta la estrella",
-      intro:"El corazón se ha perdido en el laberinto y busca su estrella ★. Guíalo con las <b>flechas</b> o deslizando el dedo.",
+    { icon:"✦", name:"El laberinto", desc:"recoge 3 corazoncitos y llega a la estrella",
+      intro:"El corazón se ha perdido buscando su estrella ★. Antes hay que recoger los <b>3 corazoncitos</b> escondidos para despertarla. Guíalo con las <b>flechas</b> o deslizando el dedo.",
+      winLine:"corazón y estrella, juntos por fin",
       vale:{ title:"Paseo al atardecer", desc:"Vale por un paseo al atardecer, sin prisa y sin móvil, con foto juntos de recuerdo incluida." } },
-    { name:"Reflejos de cupido", desc:"toca en cuanto se ponga dorado",
-      intro:"Espera… espera… y en cuanto el corazón se ponga <b>dorado</b>, tócalo lo más rápido que puedas. Hay que acertar <b>3 veces</b> sin adelantarse.",
+    { icon:"⚡", name:"Reflejos de cupido", desc:"toca en cuanto se ponga dorado",
+      intro:"Espera… espera… y en cuanto el corazón se ponga <b>dorado</b>, tócalo lo más rápido que puedas. Hay que acertar <b>3 veces</b> sin adelantarse. Cupido está mirando.",
+      winLine:"ni cupido te gana a reflejos",
       vale:{ title:"Merienda (o desayuno)", desc:"Vale por una merienda rica juntos, o desayuno si eres más de mañanas. Tú mandas la hora." } },
-    { name:"Une las estrellas", desc:"dibuja algo en el cielo, punto a punto",
-      intro:"Último nivel. Une las estrellas <b>en orden, del 1 al 12</b>, y mira qué se dibuja en el cielo para ti.",
+    { icon:"★", name:"Une las estrellas", desc:"dibuja algo en el cielo, punto a punto",
+      intro:"Último nivel. Une las estrellas <b>en orden, del 1 al 12</b>, y mira qué se dibuja en el cielo para ti. Cada estrella suena un poquito más bonito que la anterior.",
+      winLine:"has dibujado un corazón en el cielo",
       vale:{ title:"Un día entero juntos", desc:"El vale gordo: un día entero de plan a tu manera, de principio a fin. Tú mandas, yo obedezco y lo organizo." } }
   ];
 
-  var state = {
-    unlocked: 1,
-    done: {},
-    redeemed: {},
-    current: null,
-    sound: true
-  };
+  var PIROPOS = [
+    "¿Te dolió? Cuando caíste del cielo… vale, ese es viejo. Pero contigo funciona.",
+    "Eres mi notificación favorita. Y eso que tengo el móvil en silencio.",
+    "Si fueras un nivel, serías el que repito solo por gusto.",
+    "Contigo, hasta hacer cola es un planazo.",
+    "Tienes la sonrisa que me desconfigura el corazón.",
+    "Eres el «contigo» de todos mis planes.",
+    "Mi lugar favorito no es un sitio: eres tú.",
+    "Si el amor fuera un juego, ya habría ganado solo por encontrarte.",
+    "Eres más bonita que un vale de helado. Y eso es decir mucho.",
+    "Contigo el «para siempre» se me queda corto.",
+    "Sergio me ha pedido que te diga que le gustas muchísimo. Yo solo soy el mensajero ♥",
+    "¿Sabes qué es lo mejor de esta página? Que la estás mirando tú."
+  ];
 
-  /* ---------------- sonido ---------------- */
+  var state = { unlocked:1, done:{}, redeemed:{}, current:null, sound:true, music:false };
+
+  /* ---------------- sonido y música ---------------- */
   var audioCtx = null;
-  function tone(freq, dur){
+  function ensureAudio(){
+    if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol){
     if(!state.sound) return;
+    var ctx = ensureAudio(); if(!ctx) return;
     try{
-      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if(audioCtx.state === "suspended") audioCtx.resume();
-      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = "sine"; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.18));
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start(); o.stop(audioCtx.currentTime + (dur || 0.18));
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol || 0.12, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.18));
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + (dur || 0.18));
     }catch(e){}
   }
-  function fanfare(){ [523,659,784,1047].forEach(function(f,i){ setTimeout(function(){ tone(f,0.3); }, i*130); }); }
+  function fanfare(){ [523,659,784,1047,1319].forEach(function(f,i){ setTimeout(function(){ tone(f,0.32,"sine",0.13); }, i*120); }); }
+  function vibrate(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 
+  var musicTimer = null, musicStep = 0;
+  var MELODY = [523,659,784,659,880,784,659,587,523,659,784,1047,880,784,659,587,
+                440,523,659,523,587,659,587,494,523,0,659,0,784,0,0,0];
+  function musicTick(){
+    var f = MELODY[musicStep % MELODY.length]; musicStep++;
+    if(f){ tone(f, 0.55, "triangle", 0.055); if(musicStep % 4 === 1) tone(f/2, 0.8, "sine", 0.035); }
+  }
+  $("music-btn").addEventListener("click", function(){
+    state.music = !state.music;
+    this.textContent = "música: " + (state.music ? "sí" : "no");
+    if(state.music){ ensureAudio(); musicTick(); musicTimer = setInterval(musicTick, 430); }
+    else if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+  });
   $("sound-btn").addEventListener("click", function(){
     state.sound = !state.sound;
     this.textContent = "sonido: " + (state.sound ? "sí" : "no");
     if(state.sound) tone(784);
   });
 
-  /* ---------------- confeti de corazones ---------------- */
+  /* ---------------- corazones por todas partes ---------------- */
+  (function ambient(){
+    var box = $("ambient"), glyphs = ["♥","♥","★","✦"];
+    for(var i=0;i<16;i++){
+      var s = document.createElement("span");
+      s.textContent = glyphs[i % glyphs.length];
+      s.style.left = (Math.random()*96) + "vw";
+      s.style.fontSize = (13 + Math.random()*22) + "px";
+      s.style.animationDuration = (13 + Math.random()*16) + "s";
+      s.style.animationDelay = (-Math.random()*20) + "s";
+      if(i % 4 === 3) s.style.color = "#e8b13c";
+      box.appendChild(s);
+    }
+  })();
+
   function confetti(n){
     var colors = ["#e2547a","#c93a4b","#e8b13c","#f4b8c9"];
     for(var i=0;i<(n||36);i++){
@@ -437,6 +789,109 @@
       (function(el){ setTimeout(function(){ el.remove(); }, 5600); })(s);
     }
   }
+  function burst(x, y, n){
+    var colors = ["#e2547a","#c93a4b","#e8b13c","#f4b8c9"];
+    for(var i=0;i<(n||10);i++){
+      var s = document.createElement("span");
+      s.className = "burst-heart";
+      s.textContent = Math.random() < 0.85 ? "♥" : "★";
+      var ang = Math.random()*Math.PI*2, dist = 34 + Math.random()*74;
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.fontSize = (13 + Math.random()*18) + "px";
+      s.style.color = colors[Math.floor(Math.random()*colors.length)];
+      s.style.setProperty("--dx", Math.cos(ang)*dist + "px");
+      s.style.setProperty("--dy", (Math.sin(ang)*dist - 34) + "px");
+      s.style.setProperty("--rot", (Math.random()*160-80) + "deg");
+      document.body.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 900); })(s);
+    }
+  }
+  var lastTrail = 0;
+  document.addEventListener("pointermove", function(ev){
+    var now = Date.now();
+    if(now - lastTrail < 130) return;
+    lastTrail = now;
+    var s = document.createElement("span");
+    s.className = "trail-heart";
+    s.textContent = "♥";
+    s.style.left = (ev.clientX - 6) + "px"; s.style.top = (ev.clientY - 8) + "px";
+    s.style.fontSize = (10 + Math.random()*8) + "px";
+    s.style.opacity = "0.55";
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 920);
+  }, { passive:true });
+
+  /* ---------------- mascota: Corazoncito ---------------- */
+  var speechTimer = null;
+  function mascotSay(html, ms){
+    var sp = $("speech");
+    sp.innerHTML = html;
+    sp.classList.add("show");
+    if(speechTimer) clearTimeout(speechTimer);
+    speechTimer = setTimeout(function(){ sp.classList.remove("show"); }, ms || 4200);
+  }
+  var lastPiropo = -1;
+  $("mascot").addEventListener("click", function(ev){
+    var i;
+    do{ i = Math.floor(Math.random()*PIROPOS.length); }while(i === lastPiropo);
+    lastPiropo = i;
+    mascotSay(PIROPOS[i], 5200);
+    tone(880, 0.18); setTimeout(function(){ tone(1175, 0.22); }, 110);
+    vibrate(18);
+    burst(ev.clientX || window.innerWidth - 50, ev.clientY || window.innerHeight - 90, 12);
+  });
+
+  /* ---------------- sobre de bienvenida ---------------- */
+  var envelopeOpened = false;
+  $("seal-btn").addEventListener("click", function(ev){
+    if(envelopeOpened) return;
+    envelopeOpened = true;
+    ensureAudio();
+    $("envelope").classList.add("open");
+    [659,784,1047].forEach(function(f,i){ setTimeout(function(){ tone(f,0.3,"triangle",0.12); }, i*130); });
+    vibrate(30);
+    burst(ev.clientX, ev.clientY, 22);
+    setTimeout(function(){ confetti(30); }, 350);
+    setTimeout(function(){
+      $("envelope-overlay").classList.add("gone");
+      setTimeout(function(){ $("envelope-overlay").remove(); }, 700);
+      mascotSay("¡Hola, <b>Verónica</b>! Soy Corazoncito. Sergio me ha dejado aquí para cuidarte… y para soltarte piropos. Tócame cuando quieras ♥", 6000);
+    }, 1250);
+  });
+
+  /* ---------------- medidor de amor ---------------- */
+  var lmBusy = false, lmCount = 0;
+  var LM_PHRASES = [
+    "¡100%! …espera, que sigue subiendo. Esto no es normal.",
+    "¡250%! El aparato está empezando a echar humo de amor.",
+    "¡999%! Sergio, ¿qué has hecho? Esto se sale de la escala.",
+    "∞% — infinito. Oficialmente inmedible. Como debe ser ♥"
+  ];
+  $("lm-btn").addEventListener("click", function(ev){
+    if(lmBusy) return;
+    lmBusy = true;
+    var fill = $("lm-fill"), value = $("lm-value"), phrase = $("lm-phrase"), btn = $("lm-btn");
+    fill.style.width = "0%"; value.textContent = "midiendo…";
+    phrase.textContent = "Calculando miradas, risas y planes juntos…";
+    tone(523, 0.2, "triangle", 0.1);
+    setTimeout(function(){ fill.style.width = "100%"; }, 60);
+    var steps = ["100%", "250%", "999%", "∞%"];
+    steps.forEach(function(txt, i){
+      setTimeout(function(){
+        value.textContent = txt;
+        phrase.textContent = LM_PHRASES[i];
+        tone(659 + i*160, 0.25, "triangle", 0.11);
+        if(i === steps.length - 1){
+          confetti(34); vibrate(40);
+          burst(ev.clientX, ev.clientY, 16);
+          btn.textContent = "medir otra vez (sigue subiendo) ♥";
+          lmCount++;
+          if(lmCount === 2) mascotSay("Te lo dije: <b>infinito</b>. Y eso que el medidor se queda corto.", 4600);
+          lmBusy = false;
+        }
+      }, 700 + i*650);
+    });
+  });
 
   /* ---------------- mapa y cartera ---------------- */
   function ticketHTML(n, withRedeem){
@@ -447,10 +902,11 @@
         (redeemed ? '<span>canjeado</span>' : '<button type="button" data-redeem="'+n+'">canjear</button>') + '</div>'
       : '<div class="stub"><span class="heart">♥</span><span>nivel '+n+'</span></div>';
     return '<div class="ticket' + (redeemed ? ' redeemed' : '') + '">' +
-      '<div class="body"><div class="vale-tag">vale · nivel ' + n + ' de 6</div>' +
+      '<div class="body"><div class="vale-tag">vale · nivel ' + n + ' de 6 · nº 00' + n + '-VERO</div>' +
       '<div class="vale-title">' + v.title + '</div>' +
-      '<div class="vale-desc">' + v.desc + '</div></div>' + stub +
-      (redeemed ? '<div class="stamp">¡canjeado!</div>' : '') + '</div>';
+      '<div class="vale-desc">' + v.desc + '</div>' +
+      '<div class="vale-fine">válido para siempre · sin letra pequeña · firmado: <span class="firma">Sergio ♥</span></div></div>' +
+      stub + (redeemed ? '<div class="stamp">¡canjeado!</div>' : '') + '</div>';
   }
 
   function renderHome(){
@@ -460,18 +916,20 @@
     $("progress-hearts").innerHTML = hearts;
     $("progress-label").textContent = doneCount === 6
       ? "¡los 6 niveles superados, campeona!"
-      : doneCount + " de 6 niveles superados";
+      : doneCount + " de 6 niveles · amor desbloqueado: " + Math.round(doneCount/6*100) + "%";
 
     var html = "";
     LEVELS.forEach(function(lv, idx){
       var n = idx + 1;
       var locked = n > state.unlocked;
       var done = !!state.done[n];
-      html += '<button type="button" class="level' + (locked ? " locked" : "") + (done ? " done" : "") + '"' +
+      var nextUp = !locked && !done;
+      html += '<button type="button" class="level' + (locked ? " locked" : "") + (done ? " done" : "") + (nextUp ? " next-up" : "") + '"' +
         (locked ? " disabled" : "") + ' data-level="' + n + '">' +
         '<span class="num">' + (done ? "♥" : locked ? "🔒" : n) + '</span>' +
-        '<span class="info"><span class="name">' + lv.name + '</span><br>' +
-        '<span class="desc">' + (locked ? "supera el nivel anterior para abrirlo" : lv.desc) + '</span></span>' +
+        '<span class="info"><span class="name"><span class="lvl-ico">' + lv.icon + '</span> ' + lv.name + '</span><br>' +
+        '<span class="desc">' + (locked ? "supera el nivel anterior para abrirlo" : lv.desc) + '</span><br>' +
+        '<span class="prize">' + (done ? "premio ganado: " + lv.vale.title + " ♥" : locked ? "premio: ??? sorpresa" : "premio: un vale sorpresa ★") + '</span></span>' +
         '<span class="state">' + (locked ? "cerrado" : done ? "otra vez" : "¡jugar!") + '</span></button>';
     });
     $("levels").innerHTML = html;
@@ -484,9 +942,22 @@
       ? '<div class="wallet">' + won.map(function(n){ return ticketHTML(n, true); }).join("") + '</div>'
       : '<p class="wallet-empty">Todavía está vacía… supera el nivel 1 y empieza la colección.</p>';
     Array.prototype.forEach.call(document.querySelectorAll("[data-redeem]"), function(btn){
-      btn.addEventListener("click", function(){
+      btn.addEventListener("click", function(ev){
+        if(!btn.classList.contains("sure")){
+          btn.classList.add("sure");
+          btn.textContent = "¿segura? toca otra vez";
+          tone(659, 0.15);
+          setTimeout(function(){
+            if(btn.isConnected){ btn.classList.remove("sure"); btn.textContent = "canjear"; }
+          }, 3500);
+          return;
+        }
         state.redeemed[parseInt(btn.getAttribute("data-redeem"), 10)] = true;
-        tone(659, 0.25); confetti(18); renderHome();
+        tone(659, 0.25); setTimeout(function(){ tone(880, 0.3); }, 130);
+        confetti(22); vibrate(35);
+        burst(ev.clientX, ev.clientY, 14);
+        mascotSay("¡Vale canjeado! Sergio ya está avisado y <b>encantado</b> de cumplirlo ♥", 5000);
+        renderHome();
       });
     });
   }
@@ -504,6 +975,14 @@
   }
   $("back-btn").addEventListener("click", function(){ leaveGame(); renderHome(); show("home"); });
 
+  var LEVEL_GREETINGS = [
+    "¡A recoger corazones! Los dorados valen triple, guiño guiño ★",
+    "Sergio dice que no se deja ganar. Yo no me lo creo ni un poquito.",
+    "Estas frases son de verdad, ¿eh? Las he leído y me he derretido.",
+    "Tres corazoncitos escondidos… tú puedes, exploradora ♥",
+    "Reflejos de cupido: respira, espera al dorado y ¡zas!",
+    "El último nivel. Prepara los ojos, que el cielo te va a decir algo ★"
+  ];
   function startLevel(n){
     leaveGame();
     state.current = n;
@@ -514,6 +993,7 @@
     $("game-status").textContent = "";
     $("game-zone").innerHTML = "";
     show("game");
+    mascotSay(LEVEL_GREETINGS[n-1], 4600);
     [null, gameBasket, gameRps, gamePhrase, gameMaze, gameReaction, gameStars][n]();
   }
 
@@ -523,19 +1003,25 @@
     var firstTime = !state.done[n];
     state.done[n] = true;
     if(n === state.unlocked && state.unlocked < 6) state.unlocked++;
-    fanfare(); confetti(44);
+    fanfare(); confetti(48); vibrate([40,60,40]);
     $("vale-overlay-text").textContent = firstTime
       ? (n === 6 ? "¡Lo has conseguido! Y este es el vale más gordo de todos:"
                  : "Nivel " + n + " superado. Esto es lo que has ganado:")
       : "Otra vez superado. Tu vale sigue en la cartera:";
+    $("vale-overlay-line").textContent = "«" + LEVELS[n-1].winLine + "»";
     $("vale-overlay-ticket").innerHTML = ticketHTML(n, false);
     $("vale-overlay-btn").textContent = n === 6 ? "y ahora… la carta" : "guardarlo en mi cartera";
     $("vale-overlay").classList.remove("hidden");
     $("vale-overlay-btn").onclick = function(){
       $("vale-overlay").classList.add("hidden");
       renderHome();
-      if(n === 6){ show("final"); confetti(60); }
-      else show("home");
+      if(n === 6){
+        show("final"); confetti(70);
+        mascotSay("Lee la carta despacito, <b>Verónica</b>. Esta parte es la buena ♥", 5600);
+      } else {
+        show("home");
+        mascotSay("¡Vale guardado! El siguiente nivel ya está abierto, campeona ♥", 4200);
+      }
     };
   }
 
@@ -544,18 +1030,29 @@
     var zone = $("game-zone"), status = $("game-status");
     zone.innerHTML =
       '<div class="arena basket-arena" id="basket-arena">' +
+      '<div class="love-bar"><i id="love-fill"></i></div>' +
+      '<span class="cloud" style="top:34px;animation-duration:26s">☁</span>' +
+      '<span class="cloud" style="top:74px;animation-duration:38s;animation-delay:-14s;font-size:34px">☁</span>' +
       '<div class="basket" id="basket"><span class="b-heart">♥</span><div class="body-b"></div><div class="rim"></div></div></div>' +
-      '<p class="game-hint">arrastra el dedo (o el ratón) para mover la cesta</p>';
-    var arena = $("basket-arena"), basket = $("basket");
-    var caught = 0, goal = 12, finished = false;
-    var colors = ["#e2547a","#c93a4b","#f4b8c9","#e8b13c"];
-    var basketX = arena.clientWidth / 2;
-    var hearts = [], raf = null, last = null;
-    status.textContent = "♥ 0 / " + goal;
+      '<p class="game-hint">arrastra el dedo (o el ratón) para mover la cesta · ♥ +1 · 💋 +2 · ★ +3 · 💔 −2</p>';
+    var arena = $("basket-arena"), basket = $("basket"), fill = $("love-fill");
+    var score = 0, streak = 0, goal = 15, finished = false;
+    var colors = ["#e2547a","#c93a4b","#f4b8c9","#e2547a"];
+    var basketX = arena.clientWidth / 2, lastBasketX = basketX, tilt = 0;
+    var items = [], raf = null, last = null, spawnTimer = null;
+    var said5 = false, said10 = false;
+
+    function drawStatus(extra){
+      status.textContent = extra || ("♥ " + score + " / " + goal + (streak >= 3 ? " · racha de " + streak + " 🔥" : ""));
+      fill.style.width = Math.max(0, Math.min(100, score/goal*100)) + "%";
+    }
+    drawStatus();
 
     function placeBasket(){
-      basketX = Math.max(50, Math.min(arena.clientWidth - 50, basketX));
-      basket.style.transform = "translateX(" + (basketX - 48) + "px)";
+      basketX = Math.max(52, Math.min(arena.clientWidth - 52, basketX));
+      tilt = Math.max(-16, Math.min(16, (basketX - lastBasketX) * 0.55));
+      lastBasketX = basketX;
+      basket.style.transform = "translateX(" + (basketX - 50) + "px) rotate(" + tilt + "deg)";
     }
     placeBasket();
 
@@ -569,73 +1066,106 @@
       if(ev.pointerType === "mouse" || ev.buttons > 0) moveTo(ev.clientX);
     });
     function onKey(ev){
-      if(ev.key === "ArrowLeft"){ basketX -= 38; placeBasket(); ev.preventDefault(); }
-      if(ev.key === "ArrowRight"){ basketX += 38; placeBasket(); ev.preventDefault(); }
+      if(ev.key === "ArrowLeft"){ basketX -= 42; placeBasket(); ev.preventDefault(); }
+      if(ev.key === "ArrowRight"){ basketX += 42; placeBasket(); ev.preventDefault(); }
     }
     document.addEventListener("keydown", onKey);
 
     function spawn(){
       if(finished) return;
-      var broken = Math.random() < 0.18;
+      var r = Math.random();
+      var type = r < 0.15 ? "broken" : r < 0.24 ? "golden" : r < 0.35 ? "kiss" : "heart";
       var h = document.createElement("span");
-      h.className = "fall-heart";
-      h.textContent = broken ? "💔" : "♥";
-      if(!broken) h.style.color = colors[Math.floor(Math.random()*colors.length)];
-      if(broken) h.style.fontSize = "38px";
+      h.className = "fall-heart" + (type === "golden" ? " golden" : "");
+      h.textContent = type === "broken" ? "💔" : type === "kiss" ? "💋" : "♥";
+      if(type === "heart") h.style.color = pick(colors);
+      if(type === "golden"){ h.style.color = "#e8b13c"; h.style.fontSize = "50px"; }
+      if(type === "broken" || type === "kiss") h.style.fontSize = "38px";
       arena.appendChild(h);
-      hearts.push({
-        el: h, broken: broken,
-        x: 8 + Math.random() * Math.max(arena.clientWidth - 60, 40),
-        y: -50,
-        speed: 0.15 + Math.random()*0.07 + caught*0.006,
-        rot: Math.random()*36 - 18
+      items.push({
+        el:h, type:type,
+        value: type === "broken" ? -2 : type === "golden" ? 3 : type === "kiss" ? 2 : 1,
+        x: 8 + Math.random() * Math.max(arena.clientWidth - 64, 40),
+        y: -54, renderX: 0,
+        speed: 0.145 + Math.random()*0.07 + Math.max(score,0)*0.004,
+        rot: Math.random()*30 - 15,
+        phase: Math.random()*Math.PI*2
       });
+      spawnTimer = setTimeout(spawn, Math.max(470, 720 - Math.max(score,0)*13));
     }
-    var spawnTimer = setInterval(spawn, 700);
     spawn();
+
+    function pop(text, x, y, color){
+      var p = document.createElement("span");
+      p.className = "pop"; p.textContent = text;
+      if(color) p.style.color = color;
+      p.style.left = x + "px"; p.style.top = y + "px";
+      arena.appendChild(p);
+      setTimeout(function(){ p.remove(); }, 750);
+    }
 
     function frame(t){
       if(finished) return;
       if(last === null) last = t;
       var dt = Math.min(t - last, 50); last = t;
-      var basketTop = arena.clientHeight - 14 - 56;
-      hearts = hearts.filter(function(item){
+      var basketTop = arena.clientHeight - 14 - 58;
+      items = items.filter(function(item){
         item.y += item.speed * dt;
-        item.el.style.transform = "translate(" + item.x + "px," + item.y + "px) rotate(" + item.rot + "deg)";
-        var heartCenter = item.x + 22;
-        if(item.y + 38 >= basketTop && item.y < basketTop + 34 && Math.abs(heartCenter - basketX) < 54){
+        item.renderX = item.x + Math.sin(t/320 + item.phase) * 11;
+        item.el.style.transform = "translate(" + item.renderX + "px," + item.y + "px) rotate(" + item.rot + "deg)";
+        var center = item.renderX + 22;
+        if(item.y + 38 >= basketTop && item.y < basketTop + 36 && Math.abs(center - basketX) < 56){
           item.el.remove();
-          if(item.broken){
-            caught = Math.max(0, caught - 1);
-            tone(240, 0.25);
+          var rect = arena.getBoundingClientRect();
+          if(item.type === "broken"){
+            score = Math.max(0, score - 2); streak = 0;
+            tone(220, 0.28, "sine", 0.13); vibrate(45);
             basket.classList.remove("shaking"); void basket.offsetWidth; basket.classList.add("shaking");
-            status.textContent = "¡ese estaba roto! ♥ " + caught + " / " + goal;
+            pop("¡ese estaba roto! −2", basketX - 70, basketTop - 40, "#c93a4b");
+            drawStatus();
           } else {
-            caught++;
-            tone(600 + caught*35, 0.15);
-            var pop = document.createElement("span");
-            pop.className = "pop"; pop.textContent = "+1";
-            pop.style.left = (basketX - 12) + "px"; pop.style.top = (basketTop - 34) + "px";
-            arena.appendChild(pop);
-            setTimeout(function(){ pop.remove(); }, 750);
-            status.textContent = "♥ " + caught + " / " + goal + (caught === goal - 3 ? " · ¡casi!" : "");
-            if(caught >= goal){
-              finished = true; clearInterval(spawnTimer);
-              status.textContent = "¡cesta llena! 12 corazones para ti ♥";
-              confetti(20);
-              setTimeout(winLevel, 850);
+            score += item.value; streak++;
+            tone(580 + Math.min(streak,10)*45, 0.16);
+            pop("+" + item.value + (item.type === "kiss" ? " 💋" : item.type === "golden" ? " ★" : ""),
+                basketX - 16, basketTop - 42, item.type === "golden" ? "#b57f14" : null);
+            burst(rect.left + basketX, rect.top + basketTop, item.type === "golden" ? 12 : 5);
+            if(streak > 0 && streak % 6 === 0){
+              score += 2;
+              pop("¡racha de " + streak + "! bonus +2", basketX - 84, basketTop - 78, "#e2547a");
+              mascotSay(pick(["¡Qué racha! Sergio está <b>aplaudiendo</b> desde aquí ♥",
+                              "¡Imparable! Ni un corazón se te escapa. Como el de Sergio, vaya."]), 3800);
+            }
+            if(score >= 5 && !said5){ said5 = true; mascotSay("Ya llevas un tercio… la cesta se está llenando de <b>amor</b> ♥", 3600); }
+            if(score >= 10 && !said10){ said10 = true; mascotSay("¡Casi! Cinco puntitos más y el vale es tuyo ★", 3600); }
+            drawStatus();
+            if(score >= goal){
+              finished = true;
+              if(spawnTimer) clearTimeout(spawnTimer);
+              drawStatus("¡cesta llena! " + score + " puntos de amor ♥");
+              confetti(26);
+              setTimeout(winLevel, 900);
             }
           }
           return false;
         }
-        if(item.y > arena.clientHeight + 10){ item.el.remove(); return false; }
+        if(item.y > arena.clientHeight + 12){
+          item.el.remove();
+          if(item.type !== "broken" && streak >= 3){
+            streak = 0; drawStatus();
+            pop("se escapó uno…", Math.max(8, center - 60), arena.clientHeight - 46, "#9a8f7a");
+          } else if(item.type === "broken"){
+            pop("¡esquivado! ♥", Math.max(8, center - 52), arena.clientHeight - 46, "#2b8a8f");
+          }
+          return false;
+        }
         return true;
       });
       if(!finished) raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
     cleanup = function(){
-      finished = true; clearInterval(spawnTimer);
+      finished = true;
+      if(spawnTimer) clearTimeout(spawnTimer);
       if(raf) cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
     };
@@ -645,9 +1175,9 @@
   function gameRps(){
     var zone = $("game-zone"), status = $("game-status");
     var choices = [
-      { id:"piedra", icon:"✊", label:"piedra" },
-      { id:"papel",  icon:"✋", label:"papel" },
-      { id:"beso",   icon:"💋", label:"beso" }
+      { id:"piedra", icon:"✊", label:"piedra", beatsLabel:"gana al beso" },
+      { id:"papel",  icon:"✋", label:"papel",  beatsLabel:"gana a la piedra" },
+      { id:"beso",   icon:"💋", label:"beso",   beatsLabel:"gana al papel" }
     ];
     var beats = { piedra:"beso", beso:"papel", papel:"piedra" };
     var winText = {
@@ -655,17 +1185,30 @@
       "piedra-beso": "la piedra ni se inmuta con un beso…",
       "beso-papel": "un beso en un papelito lo gana todo"
     };
+    var sergioLines = {
+      lose: ["«Vale, me has ganado. Otra vez. Qué raro.»",
+             "«Esto estaba amañado… a tu favor, claro.»",
+             "«Perder contra ti es mi deporte favorito.»",
+             "«¿Segura que no lees mi mente? Porque mi mente solo piensa en ti.»"],
+      win:  ["«¡Punto para mí! Guárdame el momento, que dura poco.»",
+             "«He ganado una. Una. Que conste en acta.»",
+             "«Perdón, perdón… ¿un beso de consolación?»"],
+      draw: ["«Empate. Ni tú ni yo: ganamos los dos.»",
+             "«Misma jugada… estamos sincronizados ♥»"]
+    };
     zone.innerHTML =
       '<div class="arena"><div class="versus">' +
       '<div class="fighter"><div class="hand" id="hand-you">♥</div><div class="who">tú</div><div class="score" id="score-you"></div></div>' +
       '<div class="vs-word">contra</div>' +
       '<div class="fighter me"><div class="hand" id="hand-me">★</div><div class="who">Sergio</div><div class="score" id="score-me"></div></div>' +
-      '</div><p class="rps-msg" id="rps-msg">elige tu jugada…</p></div>' +
+      '</div><p class="sergio-says" id="sergio-says">Sergio dice: <b>«a ver si me ganas…»</b></p>' +
+      '<p class="rps-msg" id="rps-msg">elige tu jugada…</p></div>' +
       '<div class="rps-choices">' +
       choices.map(function(c){
-        return '<button type="button" class="rps-btn" data-choice="' + c.id + '"><span class="ico">' + c.icon + '</span>' + c.label + '</button>';
+        return '<button type="button" class="rps-btn" data-choice="' + c.id + '"><span class="ico">' + c.icon + '</span>' + c.label +
+               '<span class="beats">' + c.beatsLabel + '</span></button>';
       }).join("") + '</div>';
-    var handYou = $("hand-you"), handMe = $("hand-me"), msg = $("rps-msg");
+    var handYou = $("hand-you"), handMe = $("hand-me"), msg = $("rps-msg"), says = $("sergio-says");
     var buttons = Array.prototype.slice.call(zone.querySelectorAll(".rps-btn"));
     var scoreYou = 0, scoreMe = 0, busy = false, timers = [];
     status.textContent = "gana 3 rondas para llevarte el vale";
@@ -679,52 +1222,67 @@
     function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
 
     buttons.forEach(function(btn){
-      btn.addEventListener("click", function(){
+      btn.addEventListener("click", function(ev){
         if(busy) return;
         busy = true;
         buttons.forEach(function(b){ b.disabled = true; });
         var yours = btn.getAttribute("data-choice");
         /* Sergio se deja ganar un poquito, pero que no se note */
         var r = Math.random(), mine;
-        if(r < 0.5) mine = beats[yours];
-        else if(r < 0.7) mine = yours;
+        if(r < 0.52) mine = beats[yours];
+        else if(r < 0.72) mine = yours;
         else mine = Object.keys(beats).filter(function(k){ return beats[k] === yours; })[0];
 
-        handYou.textContent = "✊"; handMe.textContent = "✊";
+        handYou.classList.remove("winner"); handMe.classList.remove("winner");
         handYou.classList.add("shake-hands"); handMe.classList.add("shake-hands");
-        msg.textContent = "piedra, papel o beso…";
-        tone(440, 0.12);
+        var chant = ["piedra…", "papel…", "¡o beso!"];
+        chant.forEach(function(word, i){
+          later(function(){ msg.textContent = word; handYou.textContent = "✊"; handMe.textContent = "✊"; tone(440 + i*90, 0.11); }, i*260);
+        });
         later(function(){
           handYou.classList.remove("shake-hands"); handMe.classList.remove("shake-hands");
           handYou.textContent = iconOf(yours); handMe.textContent = iconOf(mine);
           if(yours === mine){
             msg.textContent = "¡empate! otra vez…";
+            says.textContent = "Sergio dice: " + pick(sergioLines.draw);
             tone(520, 0.18);
           } else if(beats[yours] === mine){
-            scoreYou++; drawScores(); tone(880, 0.25); confetti(10);
+            scoreYou++; drawScores(); tone(880, 0.25); confetti(12); vibrate(25);
+            handYou.classList.add("winner");
             msg.textContent = "¡punto para ti! " + winText[yours + "-" + mine];
+            says.textContent = "Sergio dice: " + pick(sergioLines.lose);
+            if(yours === "beso"){
+              burst(ev.clientX, ev.clientY, 16);
+              says.textContent = "Sergio dice: «me has dejado sin defensas 💋»";
+            }
           } else {
             scoreMe++; drawScores(); tone(280, 0.25);
+            handMe.classList.add("winner");
             msg.textContent = "punto para Sergio: " + winText[mine + "-" + yours];
+            says.textContent = "Sergio dice: " + pick(sergioLines.win);
           }
           if(scoreYou >= 3){
             status.textContent = "¡me has ganado! como siempre ♥";
-            later(winLevel, 1100);
+            says.textContent = "Sergio dice: «enhorabuena, campeona. El vale es tuyo ♥»";
+            later(winLevel, 1200);
           } else if(scoreMe >= 3){
             msg.textContent = "¡Sergio gana esta vez! revancha automática…";
+            says.textContent = "Sergio dice: «ni yo me lo creo. Otra vez, que quiero perder bien.»";
             status.textContent = "no me lo creo ni yo, otra vez";
             later(function(){
               scoreYou = 0; scoreMe = 0; drawScores();
               handYou.textContent = "♥"; handMe.textContent = "★";
+              handYou.classList.remove("winner"); handMe.classList.remove("winner");
               msg.textContent = "elige tu jugada…";
+              status.textContent = "gana 3 rondas para llevarte el vale";
               busy = false;
               buttons.forEach(function(b){ b.disabled = false; });
-            }, 1600);
+            }, 1900);
           } else {
             busy = false;
             buttons.forEach(function(b){ b.disabled = false; });
           }
-        }, 720);
+        }, 820);
       });
     });
     cleanup = function(){ timers.forEach(clearTimeout); };
@@ -735,15 +1293,27 @@
     var zone = $("game-zone"), status = $("game-status");
     var phrases = [
       ["contigo", "todo", "sabe", "mejor"],
+      ["eres", "mi", "notificación", "favorita"],
       ["quiero", "mil", "momentos", "más", "contigo"],
-      ["eres", "mi", "plan", "favorito", "de", "siempre"]
+      ["mi", "lugar", "favorito", "es", "a", "tu", "lado"]
     ];
-    var praises = ["¡esa es la primera! ♥", "¡perfecta! una más…", "¡todas! y todas son verdad ♥"];
-    var phraseAt = 0, pos = 0, timers = [];
+    var praises = [
+      "¡esa es la primera! y es verdad ♥",
+      "¡perfecta! y eso que tengo el móvil en silencio",
+      "¡eso! mil como mínimo, ¿eh?",
+      "¡todas! y todas son verdad ♥"
+    ];
+    var wrongLines = [
+      "uy, esa palabra no va ahí todavía",
+      "casi… esa va un poquito después",
+      "nooo, pero me encanta cómo lo intentas",
+      "esa no, mi vida. Prueba otra"
+    ];
+    var phraseAt = 0, pos = 0, timers = [], stack = [];
 
     function shuffled(words){
       var arr = words.slice();
-      for(var tries = 0; tries < 12; tries++){
+      for(var tries = 0; tries < 14; tries++){
         for(var i = arr.length - 1; i > 0; i--){
           var j = Math.floor(Math.random() * (i + 1));
           var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
@@ -755,39 +1325,75 @@
 
     function renderPhrase(){
       var words = phrases[phraseAt];
-      pos = 0;
-      status.textContent = "frase " + (phraseAt + 1) + " de 3";
+      pos = 0; stack = [];
+      status.textContent = "frase " + (phraseAt + 1) + " de " + phrases.length;
       zone.innerHTML =
         '<div class="arena"><div class="sentence" id="sentence">' +
         words.map(function(){ return '<span class="word ghost">· · ·</span>'; }).join("") +
         '</div><div class="chips">' +
         shuffled(words).map(function(w){
           return '<button type="button" class="chip" data-word="' + w + '">' + w + '</button>';
-        }).join("") + '</div></div>';
+        }).join("") + '</div></div>' +
+        '<div class="phrase-dots" aria-hidden="true">' +
+        phrases.map(function(_, i){ return '<span class="' + (i < phraseAt ? "on" : "") + '">♥</span>'; }).join("") +
+        '</div>' +
+        '<div class="game-tools">' +
+        '<button type="button" class="mini-btn" id="phrase-hint">pista, porfa ♥</button>' +
+        '<button type="button" class="mini-btn" id="phrase-undo">deshacer</button></div>';
       var slots = zone.querySelectorAll("#sentence .word");
-      Array.prototype.forEach.call(zone.querySelectorAll(".chip"), function(chip){
-        chip.addEventListener("click", function(){
+      var chips = Array.prototype.slice.call(zone.querySelectorAll(".chip"));
+
+      $("phrase-hint").addEventListener("click", function(){
+        if(pos >= words.length) return;
+        var target = chips.filter(function(c){
+          return !c.classList.contains("used") && c.getAttribute("data-word") === words[pos];
+        })[0];
+        if(target){
+          target.classList.add("hinted");
+          tone(1047, 0.2, "triangle", 0.1);
+          mascotSay("Pista porque me derrites: la siguiente es <b>«" + words[pos] + "»</b> ♥", 3600);
+          setTimeout(function(){ target.classList.remove("hinted"); }, 2400);
+        }
+      });
+      $("phrase-undo").addEventListener("click", function(){
+        if(!stack.length || pos >= words.length) return;
+        var chip = stack.pop();
+        pos--;
+        chip.classList.remove("used");
+        slots[pos].textContent = "· · ·";
+        slots[pos].classList.add("ghost");
+        slots[pos].classList.remove("landed");
+        tone(440, 0.14);
+      });
+
+      chips.forEach(function(chip){
+        chip.addEventListener("click", function(ev){
           if(chip.classList.contains("used")) return;
           var w = chip.getAttribute("data-word");
           if(w === words[pos]){
             chip.classList.add("used");
+            chip.classList.remove("hinted");
+            stack.push(chip);
             slots[pos].textContent = w;
             slots[pos].classList.remove("ghost");
+            slots[pos].classList.add("landed");
             pos++;
-            tone(560 + pos*70, 0.16);
+            tone(560 + pos*65, 0.16);
             if(pos === words.length){
+              $("sentence").classList.add("complete");
               status.textContent = praises[phraseAt];
-              confetti(14);
+              confetti(16); vibrate(30);
+              burst(ev.clientX, ev.clientY, 14);
               timers.push(setTimeout(function(){
                 phraseAt++;
                 if(phraseAt >= phrases.length) winLevel();
                 else renderPhrase();
-              }, 1300));
+              }, 1450));
             }
           } else {
             chip.classList.remove("wrong"); void chip.offsetWidth; chip.classList.add("wrong");
             tone(260, 0.15);
-            status.textContent = "uy, esa palabra no va ahí todavía";
+            status.textContent = pick(wrongLines);
           }
         });
       });
@@ -799,9 +1405,8 @@
   /* ---------------- nivel 4: el laberinto ---------------- */
   function gameMaze(){
     var zone = $("game-zone"), status = $("game-status");
-    var SIZE = 7;
+    var SIZE = 7, x, y;
     var cells = [];
-    var x, y;
     for(y = 0; y < SIZE; y++){
       cells.push([]);
       for(x = 0; x < SIZE; x++){
@@ -831,11 +1436,41 @@
 
     var player = { x:0, y:SIZE-1 };
     var goal = { x:SIZE-1, y:0 };
-    var moves = 0, finished = false;
+    var moves = 0, finished = false, collected = 0;
     var trail = {};
     trail[player.x + "," + player.y] = true;
 
-    var html = '<div class="arena"><div class="maze" id="maze" style="grid-template-columns:repeat(' + SIZE + ',1fr)">';
+    /* esconder 3 corazoncitos lejos de la salida */
+    var dist = {};
+    var queue = [{ x:player.x, y:player.y, d:0 }];
+    dist[player.x + "," + player.y] = 0;
+    while(queue.length){
+      var node = queue.shift();
+      dirs.forEach(function(dd){
+        if(cells[node.y][node.x].walls[dd.wall]) return;
+        var ax = node.x + dd.dx, ay = node.y + dd.dy, key = ax + "," + ay;
+        if(dist[key] === undefined){ dist[key] = node.d + 1; queue.push({ x:ax, y:ay, d:node.d + 1 }); }
+      });
+    }
+    var candidates = [];
+    for(y = 0; y < SIZE; y++) for(x = 0; x < SIZE; x++){
+      if((x !== goal.x || y !== goal.y) && dist[x + "," + y] >= 6) candidates.push({ x:x, y:y });
+    }
+    candidates.sort(function(){ return Math.random() - 0.5; });
+    var minis = {};
+    candidates.forEach(function(c){
+      if(Object.keys(minis).length >= 3) return;
+      var far = Object.keys(minis).every(function(k){
+        var p = k.split(",");
+        return Math.abs(p[0] - c.x) + Math.abs(p[1] - c.y) >= 3;
+      });
+      if(far) minis[c.x + "," + c.y] = true;
+    });
+    candidates.forEach(function(c){
+      if(Object.keys(minis).length < 3) minis[c.x + "," + c.y] = true;
+    });
+
+    var html = '<div class="arena"><div class="maze-wrap"><div class="maze" id="maze" style="grid-template-columns:repeat(' + SIZE + ',1fr)">';
     for(y = 0; y < SIZE; y++){
       for(x = 0; x < SIZE; x++){
         var w = cells[y][x].walls;
@@ -847,7 +1482,7 @@
         html += '<div class="maze-cell" style="' + style + '"></div>';
       }
     }
-    html += '</div></div>' +
+    html += '</div><div class="maze-player" id="maze-player">♥</div></div></div>' +
       '<div class="dpad">' +
       '<button type="button" class="up" data-dir="0,-1" aria-label="arriba">↑</button>' +
       '<button type="button" class="left" data-dir="-1,0" aria-label="izquierda">←</button>' +
@@ -857,39 +1492,84 @@
       '<p class="game-hint">también puedes deslizar el dedo sobre el laberinto</p>';
     zone.innerHTML = html;
     var cellEls = zone.querySelectorAll(".maze-cell");
+    var playerEl = $("maze-player");
+    var mazeEl = $("maze");
+
+    function placePlayer(){
+      var cellW = (mazeEl.clientWidth - 24) / SIZE;
+      var cellH = (mazeEl.clientHeight - 24) / SIZE;
+      playerEl.style.width = cellW + "px";
+      playerEl.style.height = cellH + "px";
+      playerEl.style.left = "12px";
+      playerEl.style.top = "12px";
+      playerEl.style.transform = "translate(" + (player.x * cellW) + "px," + (player.y * cellH) + "px)";
+    }
 
     function render(){
       for(var yy = 0; yy < SIZE; yy++){
         for(var xx = 0; xx < SIZE; xx++){
           var el = cellEls[yy * SIZE + xx];
           el.classList.toggle("trail", !!trail[xx + "," + yy]);
-          if(xx === player.x && yy === player.y) el.innerHTML = '<span class="player">♥</span>';
-          else if(xx === goal.x && yy === goal.y) el.innerHTML = '<span class="goal">★</span>';
-          else el.innerHTML = "";
+          if(xx === goal.x && yy === goal.y){
+            el.innerHTML = '<span class="goal' + (collected >= 3 ? " awake" : "") + '">★</span>';
+          } else if(minis[xx + "," + yy]){
+            el.innerHTML = '<span class="mini-heart">♥</span>';
+          } else {
+            el.innerHTML = "";
+          }
         }
       }
-      status.textContent = "pasos: " + moves + " · llega hasta la estrella ★";
+      placePlayer();
+      var heartsLeft = 3 - collected;
+      status.textContent = collected >= 3
+        ? "¡estrella despierta! corre a por ella ★ · pasos: " + moves
+        : "corazoncitos: " + collected + " / 3 · pasos: " + moves + (heartsLeft === 1 ? " · ¡solo queda uno!" : "");
     }
     render();
+    requestAnimationFrame(placePlayer);
+    window.addEventListener("resize", placePlayer);
 
     function move(dx, dy){
       if(finished) return;
-      var dir = dirs.filter(function(d){ return d.dx === dx && d.dy === dy; })[0];
+      var dir = dirs.filter(function(dd){ return dd.dx === dx && dd.dy === dy; })[0];
       if(cells[player.y][player.x].walls[dir.wall]){
-        tone(240, 0.12);
-        var el = cellEls[player.y * SIZE + player.x];
-        el.classList.remove("shaking"); void el.offsetWidth; el.classList.add("shaking");
+        tone(240, 0.12); vibrate(20);
+        playerEl.classList.remove("shaking"); void playerEl.offsetWidth; playerEl.classList.add("shaking");
+        status.textContent = pick(["¡ay! por ahí no, mi vida", "pared. El corazón rebota, pero sigue ♥", "por ahí no… prueba otro camino"]);
         return;
       }
       player.x += dx; player.y += dy; moves++;
       trail[player.x + "," + player.y] = true;
       tone(520 + (moves % 5) * 40, 0.1);
+
+      var key = player.x + "," + player.y;
+      if(minis[key]){
+        delete minis[key];
+        collected++;
+        tone(880 + collected*110, 0.25); vibrate(30);
+        var rect = mazeEl.getBoundingClientRect();
+        burst(rect.left + rect.width*(player.x+0.5)/SIZE, rect.top + rect.height*(player.y+0.5)/SIZE, 12);
+        if(collected >= 3){
+          mascotSay("¡Los tres! La estrella se ha despertado… <b>corre a por ella</b> ★", 4200);
+          fanfare();
+        } else {
+          mascotSay(pick(["¡Un corazoncito! Te quedan " + (3-collected) + " ♥",
+                          "¡Ahí estaba escondido! " + collected + " de 3, exploradora."]), 3400);
+        }
+      }
       render();
+
       if(player.x === goal.x && player.y === goal.y){
-        finished = true;
-        status.textContent = "¡corazón y estrella juntos en " + moves + " pasos! ♥";
-        confetti(22);
-        setTimeout(winLevel, 950);
+        if(collected >= 3){
+          finished = true;
+          var rating = moves <= 26 ? "¡directa a mi corazón!" : moves <= 40 ? "¡qué bien te orientas!" : "con rodeos, pero llegaste ♥";
+          status.textContent = "¡corazón y estrella juntos en " + moves + " pasos! " + rating;
+          confetti(26); vibrate([40,60,40]);
+          setTimeout(winLevel, 1100);
+        } else {
+          status.textContent = "la estrella aún duerme… recoge los " + (3-collected) + " corazoncitos que faltan ♥";
+          tone(392, 0.25);
+        }
       }
     }
 
@@ -905,11 +1585,11 @@
     }
     document.addEventListener("keydown", onKey);
 
-    var maze = $("maze"), touchStart = null;
-    maze.addEventListener("touchstart", function(ev){
+    var touchStart = null;
+    mazeEl.addEventListener("touchstart", function(ev){
       touchStart = { x:ev.touches[0].clientX, y:ev.touches[0].clientY };
     }, { passive:true });
-    maze.addEventListener("touchend", function(ev){
+    mazeEl.addEventListener("touchend", function(ev){
       if(!touchStart) return;
       var dx = ev.changedTouches[0].clientX - touchStart.x;
       var dy = ev.changedTouches[0].clientY - touchStart.y;
@@ -919,7 +1599,10 @@
       else move(0, dy > 0 ? 1 : -1);
     }, { passive:true });
 
-    cleanup = function(){ document.removeEventListener("keydown", onKey); };
+    cleanup = function(){
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", placePlayer);
+    };
   }
 
   /* ---------------- nivel 5: reflejos de cupido ---------------- */
@@ -927,42 +1610,56 @@
     var zone = $("game-zone"), status = $("game-status");
     zone.innerHTML =
       '<div class="arena"><button type="button" class="reaction" id="reaction">' +
-      '<span class="r-heart">♥</span><span class="r-text" id="r-text">toca para empezar</span></button></div>';
-    var btn = $("reaction"), text = $("r-text");
+      '<span class="r-heart">♥</span><span class="r-text" id="r-text">toca para empezar</span>' +
+      '<span class="r-sub" id="r-sub">cuando se ponga dorado, toca lo más rápido que puedas</span></button></div>';
+    var btn = $("reaction"), text = $("r-text"), sub = $("r-sub");
     var phase = "idle", hits = 0, times = [], timer = null, readyAt = 0, finished = false;
+    var waitLines = ["espera…", "espera un poquito más…", "no te adelantes, eh…", "cupido está cargando la flecha…"];
     status.textContent = "aciertos: 0 / 3";
 
-    function setPhase(p, heartText){
+    function setPhase(p, main, subText){
       phase = p;
       btn.className = "reaction" + (p === "idle" ? "" : " " + p);
-      if(heartText) text.textContent = heartText;
+      if(main) text.textContent = main;
+      if(subText !== undefined) sub.textContent = subText;
     }
-    btn.addEventListener("click", function(){
+    btn.addEventListener("click", function(ev){
       if(finished) return;
       if(phase === "idle" || phase === "result" || phase === "toosoon"){
-        setPhase("waiting", "espera a que se ponga dorado…");
+        setPhase("waiting", pick(waitLines), "en cuanto se ponga dorado… ¡zas!");
+        tone(392, 0.18, "sine", 0.08);
         timer = setTimeout(function(){
           readyAt = performance.now();
-          setPhase("ready", "¡AHORA!");
-        }, 1200 + Math.random() * 2300);
+          setPhase("ready", "¡AHORA!", "");
+          tone(1175, 0.2, "triangle", 0.12);
+          vibrate(15);
+        }, 1200 + Math.random() * 2400);
       } else if(phase === "waiting"){
         clearTimeout(timer);
-        tone(240, 0.25);
-        setPhase("toosoon", "¡demasiado pronto! toca para reintentar");
+        tone(240, 0.25); vibrate(35);
+        setPhase("toosoon", "¡demasiado pronto!", pick([
+          "las ganas te pueden… toca para reintentar",
+          "cupido dice que paciencia, mi vida. Toca para reintentar",
+          "casi. Respira y toca para reintentar"
+        ]));
       } else if(phase === "ready"){
         var ms = Math.round(performance.now() - readyAt);
         hits++; times.push(ms);
-        tone(880 + hits*100, 0.25); confetti(10);
-        var praise = ms < 300 ? "¡reflejos de cupido!" : ms < 450 ? "¡muy rápida!" : "¡dentro!";
+        tone(880 + hits*110, 0.25); confetti(12); vibrate(25);
+        burst(ev.clientX, ev.clientY, 14);
+        var praise = ms < 280 ? "¡reflejos de diosa!" : ms < 380 ? "¡flecha certera!" : ms < 500 ? "¡muy rápida!" : "¡dentro!";
         status.textContent = "aciertos: " + hits + " / 3";
         if(hits >= 3){
           finished = true;
           var best = Math.min.apply(null, times);
-          setPhase("result", praise + " " + ms + " ms · tu mejor: " + best + " ms");
+          var avg = Math.round(times.reduce(function(a,b){ return a+b; }, 0) / times.length);
+          var rank = avg < 320 ? "Cupido nivel: diosa" : avg < 450 ? "Cupido nivel: flecha certera" : "Cupido nivel: corazón veloz";
+          setPhase("result", praise + " " + ms + " ms", rank + " · tu mejor: " + best + " ms · media: " + avg + " ms");
           status.textContent = "¡los 3! ni cupido te gana ♥";
-          setTimeout(winLevel, 1250);
+          mascotSay("Rango oficial: <b>" + rank + "</b>. Sergio está impresionado (y un poco enamorado).", 5200);
+          setTimeout(winLevel, 1600);
         } else {
-          setPhase("result", praise + " " + ms + " ms · toca para otra ronda");
+          setPhase("result", praise + " " + ms + " ms", "toca para la siguiente ronda, campeona");
         }
       }
     });
@@ -984,22 +1681,37 @@
       });
     }
     var bg = "";
-    for(var s = 0; s < 46; s++){
+    for(var s = 0; s < 52; s++){
       bg += '<span class="bg-star" style="left:' + (Math.random()*97) + '%;top:' + (Math.random()*97) +
-        '%;font-size:' + (5 + Math.random()*8) + 'px;opacity:' + (0.3 + Math.random()*0.7) + '">✦</span>';
+        '%;font-size:' + (5 + Math.random()*8) + 'px;animation-delay:' + (-Math.random()*2.4) + 's">✦</span>';
     }
+    var polygonPoints = points.map(function(p){ return p.x + "," + p.y; }).join(" ");
     zone.innerHTML =
       '<div class="arena sky" id="sky">' + bg + '<span class="moon">☾</span>' +
-      '<svg id="sky-lines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>' +
+      '<svg id="sky-lines" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+      '<polygon points="' + polygonPoints + '"></polygon></svg>' +
       points.map(function(p, idx){
         return '<button type="button" class="star-btn' + (idx === 0 ? " next" : "") + '" data-i="' + idx +
           '" aria-label="estrella ' + (idx+1) + '" style="left:' + p.x + '%;top:' + p.y + '%">' +
           '<span class="st">★</span><span class="n">' + (idx+1) + '</span></button>';
-      }).join("") + '</div>';
+      }).join("") +
+      '<div class="sky-names">Verónica ♥ Sergio</div></div>' +
+      '<p class="game-hint">sigue los números y escucha cómo suena el cielo</p>';
     var sky = $("sky"), svg = $("sky-lines");
     var buttons = Array.prototype.slice.call(zone.querySelectorAll(".star-btn"));
     var next = 0, finished = false;
+    var scale = [523,587,659,784,880,1047,880,784,659,784,880,1047];
     status.textContent = "empieza por la estrella 1 ★";
+
+    var shootTimer = setInterval(function(){
+      if(finished || !sky.isConnected) return;
+      var sh = document.createElement("span");
+      sh.className = "shooting";
+      sh.style.left = (45 + Math.random()*50) + "%";
+      sh.style.top = (4 + Math.random()*26) + "%";
+      sky.appendChild(sh);
+      setTimeout(function(){ sh.remove(); }, 1200);
+    }, 3400);
 
     function drawLine(a, b){
       var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
@@ -1008,22 +1720,26 @@
       svg.appendChild(line);
     }
 
+    var skyPhrases = { 4:"¿Ves? Ya se intuye algo…", 8:"Ya casi se ve. Es para ti, ¿eh?", 11:"Una más y el cielo habla…" };
     buttons.forEach(function(btn, idx){
-      btn.addEventListener("click", function(){
+      btn.addEventListener("click", function(ev){
         if(finished) return;
         if(idx === next){
           btn.classList.remove("next");
           btn.classList.add("lit");
-          tone(500 + next*55, 0.22);
+          tone(scale[next], 0.34, "triangle", 0.12);
+          burst(ev.clientX, ev.clientY, 6);
           if(next > 0) drawLine(next - 1, next);
           next++;
+          if(skyPhrases[next]) mascotSay(skyPhrases[next], 3600);
           if(next >= COUNT){
             finished = true;
             drawLine(COUNT - 1, 0);
             sky.classList.add("complete");
             status.textContent = "has dibujado un corazón en el cielo ♥";
-            confetti(40); fanfare();
-            setTimeout(winLevel, 1600);
+            confetti(46); fanfare(); vibrate([40,60,40,60,80]);
+            mascotSay("<b>Verónica ♥ Sergio</b>, escrito en las estrellas. Oficial ya.", 5600);
+            setTimeout(winLevel, 2400);
           } else {
             buttons[next].classList.add("next");
             status.textContent = "eso es… ahora la " + (next + 1) + " ★";
@@ -1035,13 +1751,23 @@
         }
       });
     });
+    cleanup = function(){ finished = true; clearInterval(shootTimer); };
   }
 
   /* ---------------- final ---------------- */
   $("final-map-btn").addEventListener("click", function(){ renderHome(); show("home"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-answer]"), function(btn){
+    btn.addEventListener("click", function(ev){
+      $("final-answer-msg").textContent = btn.getAttribute("data-answer");
+      confetti(60); fanfare(); vibrate([50,70,50]);
+      burst(ev.clientX, ev.clientY, 24);
+      mascotSay("¡Ha dicho que <b>sí</b>! Sergio, prepara el siguiente nivel ♥", 5600);
+    });
+  });
   $("final").addEventListener("click", function(ev){
-    if(ev.target.id === "final-map-btn") return;
-    confetti(26); tone(784, 0.2);
+    if(ev.target.closest("button")) return;
+    confetti(24); tone(784, 0.2);
+    burst(ev.clientX, ev.clientY, 10);
   });
 
   renderHome();

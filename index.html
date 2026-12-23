@@ -1,1138 +1,753 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:," />
-    <title>para Verónica</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --paper: #fdfdf7;
-        --ink: #22304a;
-        --ink-soft: #4a5872;
-        --pen-red: #c93a4b;
-        --pen-pink: #e2547a;
-        --marker: #ffe08a;
-        --line-blue: rgba(110, 150, 205, 0.35);
-        --bottom-safe: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-      }
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>para Verónica · parte 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --ink:#22304a; --red:#c93a4b; --pink:#e2547a; --soft:#f4b8c9;
+    --gold:#e8b13c; --paper:#fdfdf7; --cream:#fff8e6;
+  }
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Patrick Hand","Comic Sans MS",cursive,system-ui,sans-serif;
+    background:
+      linear-gradient(90deg, transparent 0 34px, rgba(201,58,75,.35) 34px 36px, transparent 36px),
+      repeating-linear-gradient(var(--paper) 0 31px, #dbe7f5 31px 32px);
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    overflow-x:hidden;
+  }
+  button{ font-family:inherit; cursor:pointer; min-height:2.75rem; }
+  main{ max-width:640px; margin:0 auto; padding:20px 18px 56px 48px; }
+  @media (max-width:480px){ main{ padding-left:44px; padding-right:14px; } }
+  .hidden{ display:none !important; }
 
-      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* ---------- cabecera ---------- */
+  .doodles{ display:flex; gap:10px; align-items:center; font-size:20px; color:var(--pink); }
+  .doodles .g{ color:var(--gold); } .doodles .r{ color:var(--red); }
+  h1{ font-family:"Caveat",cursive; font-size:clamp(52px,13vw,76px); line-height:.95; margin:6px 0 0; color:var(--red); transform:rotate(-1.5deg); }
+  .subtitle{ font-family:"Caveat",cursive; font-size:clamp(26px,6.5vw,34px); color:var(--ink); margin:2px 0 10px; transform:rotate(-.5deg); }
+  .intro{ font-size:19px; line-height:1.45; max-width:46ch; }
+  .intro b{ color:var(--red); }
+  .progress-row{ display:flex; align-items:center; gap:12px; margin:18px 0 6px; flex-wrap:wrap; }
+  .progress-hearts{ font-size:26px; letter-spacing:4px; color:#e5d9c8; }
+  .progress-hearts .on{ color:var(--pink); }
+  .progress-label{ font-family:"Caveat",cursive; font-size:24px; color:var(--ink); }
+  .sound-btn{ margin-left:auto; background:none; border:2px dashed var(--soft); border-radius:999px; padding:4px 14px; font-size:15px; color:var(--ink); }
 
-      html, body { height: 100%; }
+  h2{ font-family:"Caveat",cursive; font-size:38px; margin:34px 0 12px; color:var(--ink); transform:rotate(-.6deg); }
+  h2 .hl{ color:var(--red); }
 
-      body {
-        margin: 0;
-        overflow: hidden;
-        color: var(--ink);
-        font-family: "Patrick Hand", "Comic Sans MS", cursive, system-ui, sans-serif;
-        background-color: var(--paper);
-        /* Hoja de libreta: renglones y margen rojo */
-        background-image:
-          linear-gradient(90deg, transparent 0 44px, rgba(217, 92, 102, 0.45) 44px 46px, transparent 46px),
-          repeating-linear-gradient(180deg, transparent 0 31px, var(--line-blue) 31px 32px);
-      }
-      @media (max-width: 560px) {
-        body {
-          background-image:
-            linear-gradient(90deg, transparent 0 26px, rgba(217, 92, 102, 0.4) 26px 28px, transparent 28px),
-            repeating-linear-gradient(180deg, transparent 0 31px, var(--line-blue) 31px 32px);
+  /* ---------- mapa de niveles ---------- */
+  .levels{ display:flex; flex-direction:column; gap:14px; position:relative; }
+  .level{
+    display:flex; align-items:center; gap:14px; text-align:left;
+    background:rgba(255,255,255,.82); border:2.5px solid var(--ink); border-radius:18px 22px 16px 24px;
+    padding:14px 16px; box-shadow:3px 4px 0 rgba(34,48,74,.18); color:var(--ink);
+    transition:transform .15s ease;
+  }
+  .level:nth-child(odd){ transform:rotate(-.5deg); margin-right:26px; }
+  .level:nth-child(even){ transform:rotate(.5deg); margin-left:26px; }
+  .level:not(:disabled):active{ transform:scale(.98) rotate(0); }
+  .level:disabled{ opacity:.55; cursor:not-allowed; }
+  .level .num{
+    flex:0 0 auto; width:52px; height:52px; border-radius:50% 46% 52% 48%;
+    display:grid; place-items:center; font-family:"Caveat",cursive; font-size:30px; font-weight:700;
+    background:var(--soft); color:var(--red); border:2.5px solid var(--red);
+  }
+  .level.done .num{ background:var(--pink); color:#fff; border-color:var(--red); }
+  .level.locked .num{ background:#eee7da; color:#9a8f7a; border-color:#c9bda6; }
+  .level .info{ flex:1; min-width:0; }
+  .level .name{ font-family:"Caveat",cursive; font-size:27px; font-weight:700; line-height:1.05; }
+  .level .desc{ font-size:15.5px; opacity:.85; line-height:1.3; }
+  .level .state{ flex:0 0 auto; font-family:"Caveat",cursive; font-size:23px; font-weight:700; color:var(--red); }
+  .level.locked .state{ color:#9a8f7a; }
+  .level.done .state{ color:#2b8a8f; }
+
+  /* ---------- cartera de vales ---------- */
+  .wallet-empty{ font-size:18px; opacity:.8; }
+  .wallet{ display:flex; flex-direction:column; gap:14px; }
+  .ticket{
+    position:relative; display:flex; background:var(--cream);
+    border:2.5px solid var(--gold); border-radius:14px; overflow:hidden;
+    box-shadow:3px 4px 0 rgba(232,177,60,.35);
+  }
+  .ticket:nth-child(odd){ transform:rotate(-.7deg); }
+  .ticket:nth-child(even){ transform:rotate(.7deg); }
+  .ticket .body{ flex:1; padding:12px 14px; min-width:0; }
+  .ticket .vale-tag{ font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#b57f14; }
+  .ticket .vale-title{ font-family:"Caveat",cursive; font-size:31px; font-weight:700; line-height:1.05; color:var(--red); }
+  .ticket .vale-desc{ font-size:15.5px; line-height:1.35; }
+  .ticket .stub{
+    flex:0 0 92px; border-left:3px dashed var(--gold); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:6px; padding:10px 6px; text-align:center;
+    background:rgba(232,177,60,.14);
+  }
+  .ticket .stub .heart{ font-size:30px; color:var(--pink); line-height:1; }
+  .ticket .stub button{
+    background:var(--red); color:#fff; border:none; border-radius:999px; padding:6px 12px;
+    font-size:15px; min-height:2.4rem;
+  }
+  .ticket.redeemed .vale-title,.ticket.redeemed .vale-desc{ opacity:.45; }
+  .stamp{
+    position:absolute; top:50%; left:38%; transform:translate(-50%,-50%) rotate(-12deg);
+    font-family:"Caveat",cursive; font-size:40px; font-weight:700; color:var(--red);
+    border:4px solid var(--red); border-radius:10px; padding:0 16px; opacity:.85; pointer-events:none;
+    animation:stampIn .35s cubic-bezier(.2,2.2,.4,1);
+  }
+  @keyframes stampIn{ from{ transform:translate(-50%,-50%) rotate(-12deg) scale(2.4); opacity:0; } }
+  .wallet-note{ font-size:15.5px; opacity:.75; margin-top:12px; }
+
+  /* ---------- pantalla de juego ---------- */
+  .back-btn{ background:none; border:none; font-size:18px; color:var(--red); padding:8px 4px; }
+  .game-kicker{ font-family:"Caveat",cursive; font-size:24px; color:var(--pink); margin-top:6px; }
+  .game-title{ font-family:"Caveat",cursive; font-size:clamp(40px,10vw,54px); font-weight:700; color:var(--red); margin:0; line-height:1; transform:rotate(-1deg); }
+  .game-desc{ font-size:19px; line-height:1.45; margin:10px 0 16px; max-width:46ch; }
+  .game-desc b{ color:var(--red); }
+  .game-status{ font-family:"Caveat",cursive; font-size:30px; font-weight:700; margin:0 0 10px; min-height:38px; }
+  .arena{
+    position:relative; background:rgba(255,255,255,.65); border:2.5px solid var(--ink);
+    border-radius:20px 24px 18px 26px; box-shadow:3px 4px 0 rgba(34,48,74,.18);
+    overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none;
+  }
+  .big-btn{
+    display:inline-block; background:var(--red); color:#fff; border:2.5px solid var(--ink);
+    border-radius:999px; padding:12px 34px; font-family:"Caveat",cursive; font-size:30px; font-weight:700;
+    box-shadow:3px 4px 0 rgba(34,48,74,.35); transition:transform .15s ease;
+  }
+  .big-btn:active{ transform:scale(.96); }
+  .center{ text-align:center; margin-top:20px; }
+
+  /* nivel 1: atrapar */
+  #catch-arena{ height:420px; }
+  .float-heart{
+    position:absolute; top:0; background:none; border:none; padding:6px;
+    font-size:52px; line-height:1; min-height:0; will-change:transform;
+  }
+  .pop{ position:absolute; font-family:"Caveat",cursive; font-size:28px; font-weight:700; color:var(--red); pointer-events:none; animation:popUp .7s ease-out forwards; }
+  @keyframes popUp{ to{ transform:translateY(-46px) rotate(-6deg); opacity:0; } }
+
+  /* nivel 2: memoria */
+  .memory-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:14px; }
+  .mem-card{
+    aspect-ratio:3/4; border:2.5px solid var(--ink); border-radius:12px 14px 11px 15px;
+    background:var(--soft); font-size:clamp(30px,9vw,44px); display:grid; place-items:center;
+    box-shadow:2px 3px 0 rgba(34,48,74,.2); transition:transform .18s ease, background .18s ease; padding:0;
+  }
+  .mem-card .face{ visibility:hidden; }
+  .mem-card.open{ background:#fff; transform:rotate(-2deg) scale(1.04); }
+  .mem-card.open .face{ visibility:visible; }
+  .mem-card.matched{ background:var(--cream); border-color:var(--gold); transform:rotate(2deg); }
+  .mem-card.matched .face{ visibility:visible; }
+  .mem-card .back-heart{ color:var(--red); font-size:30px; }
+  .mem-card.open .back-heart,.mem-card.matched .back-heart{ display:none; }
+
+  /* nivel 3: dorado */
+  .gold-grid{ display:grid; gap:6px; padding:14px; }
+  .gold-heart{ background:none; border:none; font-size:clamp(30px,8.5vw,42px); line-height:1.15; padding:4px 0; min-height:44px; color:var(--pink); transition:transform .15s ease; }
+  .gold-heart:active{ transform:scale(1.25); }
+  .gold-heart.wrong{ animation:shake .35s ease; opacity:.35; }
+  .gold-heart.found{ color:var(--gold); transform:scale(1.45) rotate(-8deg); text-shadow:0 0 14px rgba(232,177,60,.8); }
+  @keyframes shake{ 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);} }
+
+  /* nivel 4: secuencia */
+  .seq-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:18px; }
+  .seq-heart{
+    border:2.5px solid var(--ink); border-radius:20px; background:rgba(255,255,255,.8);
+    font-size:74px; line-height:1.25; padding:10px 0; box-shadow:3px 4px 0 rgba(34,48,74,.18);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .seq-heart.lit{ transform:scale(1.09) rotate(-2deg); background:var(--cream); }
+  .seq-heart:disabled{ opacity:1; }
+
+  /* nivel 5: puntería */
+  .timing-wrap{ padding:34px 18px 26px; }
+  .timing-track{ position:relative; height:54px; background:#fff; border:2.5px solid var(--ink); border-radius:999px; overflow:hidden; }
+  .timing-zone{ position:absolute; top:0; bottom:0; background:rgba(232,177,60,.55); border-left:3px dashed #b57f14; border-right:3px dashed #b57f14; }
+  .timing-heart{ position:absolute; top:50%; transform:translate(-50%,-50%); font-size:40px; color:var(--red); line-height:1; pointer-events:none; }
+  .timing-hits{ font-size:30px; letter-spacing:6px; color:#e5d9c8; text-align:center; margin-top:14px; }
+  .timing-hits .on{ color:var(--gold); }
+
+  /* nivel 6: la pregunta */
+  #question-arena{ height:300px; }
+  .yes-btn{ position:absolute; left:12%; top:110px; transition:transform .2s ease; z-index:2; }
+  .no-btn{
+    position:absolute; right:12%; top:118px; background:#fff; color:var(--ink);
+    border:2.5px solid var(--ink); border-radius:999px; padding:10px 26px;
+    font-family:"Caveat",cursive; font-size:26px; font-weight:700; transition:left .18s ease, top .18s ease;
+  }
+
+  /* ---------- vale desbloqueado ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(34,48,74,.55); z-index:50;
+    display:grid; place-items:center; padding:20px;
+  }
+  .overlay-card{
+    background:var(--paper); border:3px solid var(--ink); border-radius:22px 26px 20px 28px;
+    max-width:460px; width:100%; padding:26px 22px 24px; text-align:center;
+    box-shadow:5px 7px 0 rgba(34,48,74,.35); animation:cardIn .4s cubic-bezier(.2,1.6,.4,1);
+    max-height:92dvh; overflow-y:auto;
+  }
+  @keyframes cardIn{ from{ transform:scale(.7) rotate(-4deg); opacity:0; } }
+  .overlay-card h3{ font-family:"Caveat",cursive; font-size:42px; margin:0 0 4px; color:var(--red); }
+  .overlay-card p{ font-size:18px; margin:6px 0 18px; }
+  .overlay-card .ticket{ text-align:left; margin-bottom:20px; }
+
+  /* ---------- carta final ---------- */
+  .letter{
+    background:rgba(255,255,255,.85); border:2.5px solid var(--ink); border-radius:8px 22px 10px 24px;
+    box-shadow:4px 5px 0 rgba(34,48,74,.2); padding:28px 24px; transform:rotate(-.6deg); margin-top:16px;
+  }
+  .letter p{ font-family:"Caveat",cursive; font-size:clamp(26px,6.4vw,31px); line-height:1.35; margin:0 0 16px; }
+  .letter .sign{ text-align:right; color:var(--red); font-size:36px; margin-bottom:0; }
+  .letter .pd{ font-size:23px; opacity:.85; margin-top:14px; }
+  .final-hearts{ text-align:center; font-size:26px; letter-spacing:8px; color:var(--pink); margin:22px 0 4px; }
+
+  .confetti-heart{ position:fixed; top:-40px; z-index:60; pointer-events:none; animation:fall linear forwards; }
+  @keyframes fall{ to{ transform:translateY(110dvh) rotate(340deg); opacity:.15; } }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ============ INICIO / MAPA ============ -->
+  <section id="home">
+    <div class="doodles" aria-hidden="true"><span>♥</span><span class="g">★</span><span class="r">♥</span><span>☾</span><span class="g">♥</span></div>
+    <h1>para Verónica</h1>
+    <p class="subtitle">parte 2: los niveles (con premios)</p>
+    <p class="intro">Vale, la primera página te encantó… así que he hecho la segunda parte. Esta vez hay <b>6 niveles</b> y en cada uno se desbloquea un <b>vale de verdad</b> para hacer cosas juntos. Pásalos en orden y quédate con todos. Sin trampas, eh.</p>
+
+    <div class="progress-row">
+      <span class="progress-hearts" id="progress-hearts" aria-hidden="true"></span>
+      <span class="progress-label" id="progress-label"></span>
+      <button class="sound-btn" id="sound-btn" type="button">sonido: sí</button>
+    </div>
+
+    <h2>el <span class="hl">mapa</span></h2>
+    <div class="levels" id="levels"></div>
+
+    <h2>tu cartera de <span class="hl">vales</span></h2>
+    <div id="wallet-zone"></div>
+    <p class="wallet-note">Consejo: cuando desbloquees un vale, hazle captura para guardarlo y canjéalo enseñándomelo. No caducan.</p>
+  </section>
+
+  <!-- ============ JUEGO ============ -->
+  <section id="game" class="hidden">
+    <button class="back-btn" id="back-btn" type="button">← volver al mapa</button>
+    <p class="game-kicker" id="game-kicker"></p>
+    <h2 class="game-title" id="game-title" style="margin-top:0"></h2>
+    <p class="game-desc" id="game-desc"></p>
+    <p class="game-status" id="game-status"></p>
+    <div id="game-zone"></div>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section id="final" class="hidden">
+    <div class="doodles" aria-hidden="true"><span>♥</span><span class="g">★</span><span class="r">♥</span><span>☾</span><span class="g">♥</span></div>
+    <h1>¡nivel final superado!</h1>
+    <p class="subtitle">y ahora, lo importante…</p>
+    <div class="letter">
+      <p>Verónica, la primera página era para decirte algo. Esta es para prometerte algo: que quiero llenar nuestros días de planes tontos, risas y momentos que se queden.</p>
+      <p>Llevamos poco tiempo, pero contigo hasta lo más simple se convierte en mi plan favorito. Un helado, una peli, un paseo… da igual el qué, lo bonito es el contigo.</p>
+      <p>Así que prepárate, porque pienso seguir desbloqueando niveles a tu lado, uno a uno, sin prisa y sin final. Y cuando se acaben los vales, inventamos más.</p>
+      <p class="sign">— Sergio ♥</p>
+      <p class="pd">p.d. los vales no caducan. Y yo tampoco pienso caducar a tu lado. Toca la pantalla a ver qué pasa.</p>
+    </div>
+    <p class="final-hearts" aria-hidden="true">♥ ♥ ♥ ♥ ♥</p>
+    <div class="center">
+      <button class="big-btn" id="final-map-btn" type="button">ver mis vales</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ VALE DESBLOQUEADO ============ -->
+<div class="overlay hidden" id="vale-overlay" role="dialog" aria-modal="true" aria-labelledby="vale-overlay-title">
+  <div class="overlay-card">
+    <h3 id="vale-overlay-title">¡vale desbloqueado!</h3>
+    <p id="vale-overlay-text"></p>
+    <div id="vale-overlay-ticket"></div>
+    <button class="big-btn" id="vale-overlay-btn" type="button">guardarlo en mi cartera</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------------- datos ---------------- */
+  var LEVELS = [
+    { name:"Atrapa los corazones", desc:"15 corazones, antes de que se escapen",
+      intro:"Cada corazón es un segundo contigo y se me escapan volando. Toca <b>15</b> antes de que lleguen arriba.",
+      vale:{ title:"Un helado juntos", desc:"Vale por un helado para cada uno, el sabor que tú quieras. Yo invito, tú eliges el sitio." } },
+    { name:"Encuentra las parejas", desc:"junta las 6 parejas de planes",
+      intro:"Cada carta tiene su otra mitad, como nosotros. Junta las <b>6 parejas</b> de planes.",
+      vale:{ title:"Noche de cine", desc:"Vale por una peli juntos: en el cine o en casa con palomitas. La película la eliges tú, sin protestar yo." } },
+    { name:"El corazón dorado", desc:"encuéntralo 3 veces entre la multitud",
+      intro:"Hay un montón de corazones, pero solo uno es dorado, como tú entre toda la gente. Encuéntralo <b>3 veces</b>.",
+      vale:{ title:"Una cena juntos", desc:"Vale por salir a cenar tú y yo. El sitio lo eliges tú; yo pongo la compañía y pago la cuenta." } },
+    { name:"Sigue la secuencia", desc:"repite el orden de los corazones",
+      intro:"Mira el orden en que se encienden los corazones y repítelo tocándolos. Son <b>3 rondas</b>, cada vez un poco más larga.",
+      vale:{ title:"Paseo al atardecer", desc:"Vale por un paseo al atardecer, sin prisa y sin móvil, con foto juntos de recuerdo incluida." } },
+    { name:"Para el corazón", desc:"detenlo justo en la zona dorada",
+      intro:"El corazón va y viene como yo cuando te veo. Toca el botón para pararlo dentro de la <b>zona dorada</b>. Hay que acertar <b>3 veces</b>.",
+      vale:{ title:"Merienda (o desayuno)", desc:"Vale por una merienda rica juntos, o desayuno si eres más de mañanas. Tú mandas la hora." } },
+    { name:"La pregunta final", desc:"la más fácil… o no",
+      intro:"Último nivel y el más importante. Solo tienes que responder a una pregunta. <b>Piensa bien tu respuesta.</b>",
+      vale:{ title:"Un día entero juntos", desc:"El vale gordo: un día entero de plan a tu manera, de principio a fin. Tú mandas, yo obedezco y lo organizo." } }
+  ];
+
+  var state = {
+    unlocked: 1,                 // niveles jugables (1..6)
+    done: {},                    // nivel -> true
+    redeemed: {},                // nivel -> true
+    current: null,
+    sound: true
+  };
+
+  /* ---------------- sonido ---------------- */
+  var audioCtx = null;
+  function tone(freq, dur){
+    if(!state.sound) return;
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.18));
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + (dur || 0.18));
+    }catch(e){}
+  }
+  function fanfare(){ [523,659,784,1047].forEach(function(f,i){ setTimeout(function(){ tone(f,0.3); }, i*130); }); }
+
+  $("sound-btn").addEventListener("click", function(){
+    state.sound = !state.sound;
+    this.textContent = "sonido: " + (state.sound ? "sí" : "no");
+    if(state.sound) tone(784);
+  });
+
+  /* ---------------- confeti de corazones ---------------- */
+  function confetti(n){
+    var colors = ["#e2547a","#c93a4b","#e8b13c","#f4b8c9"];
+    for(var i=0;i<(n||36);i++){
+      var s = document.createElement("span");
+      s.className = "confetti-heart";
+      s.textContent = Math.random() < 0.8 ? "♥" : "★";
+      s.style.left = (Math.random()*100) + "vw";
+      s.style.fontSize = (16 + Math.random()*26) + "px";
+      s.style.color = colors[Math.floor(Math.random()*colors.length)];
+      s.style.animationDuration = (2.2 + Math.random()*2.2) + "s";
+      s.style.animationDelay = (Math.random()*0.7) + "s";
+      document.body.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 5600); })(s);
+    }
+  }
+
+  /* ---------------- mapa y cartera ---------------- */
+  function ticketHTML(n, withRedeem){
+    var v = LEVELS[n-1].vale;
+    var redeemed = !!state.redeemed[n];
+    var stub = withRedeem
+      ? '<div class="stub"><span class="heart">♥</span>' +
+        (redeemed ? '<span>canjeado</span>' : '<button type="button" data-redeem="'+n+'">canjear</button>') + '</div>'
+      : '<div class="stub"><span class="heart">♥</span><span>nivel '+n+'</span></div>';
+    return '<div class="ticket' + (redeemed ? ' redeemed' : '') + '">' +
+      '<div class="body"><div class="vale-tag">vale · nivel ' + n + ' de 6</div>' +
+      '<div class="vale-title">' + v.title + '</div>' +
+      '<div class="vale-desc">' + v.desc + '</div></div>' + stub +
+      (redeemed ? '<div class="stamp">¡canjeado!</div>' : '') + '</div>';
+  }
+
+  function renderHome(){
+    var doneCount = Object.keys(state.done).length;
+    var hearts = "";
+    for(var i=1;i<=6;i++) hearts += '<span class="' + (state.done[i] ? "on" : "") + '">♥</span>';
+    $("progress-hearts").innerHTML = hearts;
+    $("progress-label").textContent = doneCount === 6
+      ? "¡los 6 niveles superados, campeona!"
+      : doneCount + " de 6 niveles superados";
+
+    var html = "";
+    LEVELS.forEach(function(lv, idx){
+      var n = idx + 1;
+      var locked = n > state.unlocked;
+      var done = !!state.done[n];
+      html += '<button type="button" class="level' + (locked ? " locked" : "") + (done ? " done" : "") + '"' +
+        (locked ? " disabled" : "") + ' data-level="' + n + '">' +
+        '<span class="num">' + (done ? "♥" : locked ? "🔒" : n) + '</span>' +
+        '<span class="info"><span class="name">' + lv.name + '</span><br>' +
+        '<span class="desc">' + (locked ? "supera el nivel anterior para abrirlo" : lv.desc) + '</span></span>' +
+        '<span class="state">' + (locked ? "cerrado" : done ? "otra vez" : "¡jugar!") + '</span></button>';
+    });
+    $("levels").innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function(btn){
+      btn.addEventListener("click", function(){ startLevel(parseInt(btn.getAttribute("data-level"), 10)); });
+    });
+
+    var won = LEVELS.map(function(_, i){ return i+1; }).filter(function(n){ return state.done[n]; });
+    $("wallet-zone").innerHTML = won.length
+      ? '<div class="wallet">' + won.map(function(n){ return ticketHTML(n, true); }).join("") + '</div>'
+      : '<p class="wallet-empty">Todavía está vacía… supera el nivel 1 y empieza la colección.</p>';
+    Array.prototype.forEach.call(document.querySelectorAll("[data-redeem]"), function(btn){
+      btn.addEventListener("click", function(){
+        state.redeemed[parseInt(btn.getAttribute("data-redeem"), 10)] = true;
+        tone(659, 0.25); confetti(18); renderHome();
+      });
+    });
+  }
+
+  function show(id){
+    ["home","game","final"].forEach(function(s){ $(s).classList.toggle("hidden", s !== id); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- flujo de niveles ---------------- */
+  var cleanup = null;
+  function leaveGame(){
+    if(cleanup){ cleanup(); cleanup = null; }
+    state.current = null;
+  }
+  $("back-btn").addEventListener("click", function(){ leaveGame(); renderHome(); show("home"); });
+
+  function startLevel(n){
+    leaveGame();
+    state.current = n;
+    var lv = LEVELS[n-1];
+    $("game-kicker").textContent = "nivel " + n + " de 6 · premio: un vale sorpresa";
+    $("game-title").textContent = lv.name;
+    $("game-desc").innerHTML = lv.intro;
+    $("game-status").textContent = "";
+    $("game-zone").innerHTML = "";
+    show("game");
+    [null, gameCatch, gameMemory, gameGolden, gameSequence, gameTiming, gameQuestion][n]();
+  }
+
+  function winLevel(){
+    var n = state.current;
+    leaveGame();
+    var firstTime = !state.done[n];
+    state.done[n] = true;
+    if(n === state.unlocked && state.unlocked < 6) state.unlocked++;
+    fanfare(); confetti(44);
+    $("vale-overlay-text").textContent = firstTime
+      ? (n === 6 ? "¡Lo has conseguido! Y este es el vale más gordo de todos:"
+                 : "Nivel " + n + " superado. Esto es lo que has ganado:")
+      : "Otra vez superado. Tu vale sigue en la cartera:";
+    $("vale-overlay-ticket").innerHTML = ticketHTML(n, false);
+    $("vale-overlay-btn").textContent = n === 6 ? "y ahora… la carta" : "guardarlo en mi cartera";
+    $("vale-overlay").classList.remove("hidden");
+    $("vale-overlay-btn").onclick = function(){
+      $("vale-overlay").classList.add("hidden");
+      renderHome();
+      if(n === 6){ show("final"); confetti(60); }
+      else show("home");
+    };
+  }
+
+  /* ---------------- nivel 1: atrapar corazones ---------------- */
+  function gameCatch(){
+    var zone = $("game-zone"), status = $("game-status");
+    zone.innerHTML = '<div class="arena" id="catch-arena"></div>';
+    var arena = $("catch-arena");
+    var caught = 0, goal = 15, finished = false;
+    var colors = ["#e2547a","#c93a4b","#f4b8c9","#e8b13c"];
+    status.textContent = "0 / " + goal;
+    var hearts = [], raf = null, last = null;
+    function frame(t){
+      if(finished) return;
+      if(last === null) last = t;
+      var dt = Math.min(t - last, 50); last = t;
+      hearts = hearts.filter(function(item){
+        item.y -= item.speed * dt;
+        item.x += Math.sin((t + item.phase) / 480) * 0.35;
+        item.el.style.transform = "translate(" + item.x + "px," + item.y + "px) rotate(" + item.rot + "deg)";
+        if(item.y < -80){ item.el.remove(); return false; }
+        return true;
+      });
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    var spawnTimer = setInterval(spawn, 620);
+    spawn();
+    function spawn(){
+      if(finished) return;
+      var h = document.createElement("button");
+      h.type = "button"; h.className = "float-heart"; h.textContent = "♥";
+      h.setAttribute("aria-label", "corazón");
+      h.style.color = colors[Math.floor(Math.random()*colors.length)];
+      h.style.left = (4 + Math.random()*80) + "%";
+      h.style.fontSize = (44 + Math.random()*22) + "px";
+      arena.appendChild(h);
+      var item = {
+        el: h, x: 0, y: arena.clientHeight + 10,
+        speed: 0.11 + Math.random()*0.07,
+        rot: Math.random()*40 - 20, phase: Math.random()*1000
+      };
+      h.style.transform = "translate(0px," + item.y + "px)";
+      hearts.push(item);
+      h.addEventListener("click", function(){
+        if(finished) return;
+        hearts = hearts.filter(function(x){ return x !== item; });
+        var pop = document.createElement("span");
+        pop.className = "pop"; pop.textContent = "+1";
+        pop.style.left = (h.offsetLeft + item.x) + "px"; pop.style.top = item.y + "px";
+        arena.appendChild(pop);
+        setTimeout(function(){ pop.remove(); }, 750);
+        h.remove();
+        caught++;
+        tone(600 + caught*35, 0.15);
+        status.textContent = caught + " / " + goal + (caught === goal - 3 ? " · ¡casi!" : "");
+        if(caught >= goal){
+          finished = true; clearInterval(spawnTimer);
+          status.textContent = "¡los 15! ni uno se me escapa contigo ♥";
+          setTimeout(winLevel, 800);
         }
-      }
+      });
+    }
+    cleanup = function(){ finished = true; clearInterval(spawnTimer); if(raf) cancelAnimationFrame(raf); };
+  }
 
-      /* Garabatos de las esquinas */
-      .doodle { position: fixed; z-index: 0; pointer-events: none; opacity: 0.85; }
-      .doodle-tl { top: 10px; left: 56px; transform: rotate(-8deg); }
-      .doodle-br { bottom: calc(14px + var(--bottom-safe)); right: 16px; transform: rotate(6deg); }
-      .doodle-tr { top: 64px; right: 18px; transform: rotate(10deg); }
-      @media (max-width: 560px) {
-        .doodle-tl { left: 36px; }
-        .doodle-tr { display: none; }
-      }
-
-      main {
-        position: relative;
-        z-index: 2;
-        height: 100dvh;
-        padding-bottom: var(--bottom-safe);
-      }
-
-      .stage {
-        position: absolute;
-        inset: 0;
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        justify-content: safe center;
-        text-align: center;
-        padding: 24px 20px calc(28px + var(--bottom-safe)) 52px;
-        overflow-y: auto;
-      }
-      @media (max-width: 560px) {
-        .stage { padding-left: 40px; padding-right: 16px; }
-      }
-      .stage.active { display: flex; animation: stage-in 0.35s ease both; }
-      @keyframes stage-in {
-        from { opacity: 0; transform: translateY(8px) rotate(-0.4deg); }
-        to { opacity: 1; transform: none; }
-      }
-
-      .hand { font-family: "Caveat", cursive; }
-
-      /* ---------- Intro ---------- */
-      .intro-oye {
-        font-family: "Caveat", cursive;
-        font-size: clamp(1.7rem, 6vw, 2.2rem);
-        font-weight: 600;
-        color: var(--ink-soft);
-        margin: 0;
-        transform: rotate(-2deg);
-        align-self: center;
-      }
-      h1 {
-        font-family: "Caveat", cursive;
-        font-weight: 700;
-        font-size: clamp(3.6rem, 16vw, 6.5rem);
-        line-height: 0.95;
-        margin: 2px 0 0;
-        color: var(--ink);
-        transform: rotate(-1.5deg);
-      }
-      h1 .name {
-        color: var(--pen-red);
-        background: linear-gradient(transparent 62%, rgba(255, 224, 138, 0.85) 62%, rgba(255, 224, 138, 0.85) 94%, transparent 94%);
-        padding: 0 6px;
-      }
-      .underline-scribble { display: block; margin: 2px auto 0; width: min(72vw, 340px); transform: rotate(-1deg); }
-
-      .intro-text {
-        max-width: 36ch;
-        font-size: clamp(1.12rem, 4.6vw, 1.3rem);
-        line-height: 1.5;
-        margin: 20px 0 0;
-        transform: rotate(-0.5deg);
-      }
-      .intro-text s { color: var(--ink-soft); text-decoration-color: var(--pen-red); text-decoration-thickness: 2px; }
-      .intro-text strong { color: var(--pen-red); font-weight: 400; }
-
-      /* Nota adhesiva con la lista de pruebas */
-      .sticky {
-        position: relative;
-        margin-top: 26px;
-        background: #fff3a6;
-        padding: 26px 22px 16px;
-        transform: rotate(1.6deg);
-        box-shadow: 3px 5px 0 rgba(34, 48, 74, 0.16);
-        max-width: min(88vw, 340px);
-        text-align: left;
-      }
-      .sticky::before {
-        content: "";
-        position: absolute;
-        top: -12px;
-        left: 50%;
-        width: 92px;
-        height: 24px;
-        transform: translateX(-50%) rotate(-3deg);
-        background: rgba(240, 230, 200, 0.75);
-        border-left: 1px dashed rgba(34,48,74,0.18);
-        border-right: 1px dashed rgba(34,48,74,0.18);
-      }
-      .sticky p {
-        margin: 0 0 6px;
-        font-family: "Caveat", cursive;
-        font-size: 1.55rem;
-        font-weight: 700;
-      }
-      .sticky ol { margin: 0; padding: 0; list-style: none; font-size: 1.08rem; line-height: 1.65; }
-      .sticky li b {
-        display: inline-grid;
-        place-items: center;
-        width: 24px; height: 24px;
-        margin-right: 8px;
-        font-family: "Caveat", cursive;
-        font-size: 1.15rem;
-        color: var(--pen-red);
-        border: 2px solid var(--pen-red);
-        border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
-        transform: rotate(-4deg);
-      }
-
-      /* Botones dibujados a boli */
-      .btn {
-        appearance: none;
-        cursor: pointer;
-        font-family: "Caveat", cursive;
-        font-size: 1.75rem;
-        font-weight: 700;
-        color: var(--ink);
-        background: #fff;
-        min-height: 56px;
-        padding: 8px 34px 12px;
-        border: 2.5px solid var(--ink);
-        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-        box-shadow: 3px 4px 0 rgba(34, 48, 74, 0.85);
-        transition: transform 0.12s ease, box-shadow 0.12s ease;
-      }
-      .btn:hover { transform: rotate(-1deg) translateY(-1px); }
-      .btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 rgba(34,48,74,0.85); }
-      .btn:focus-visible { outline: 3px dashed var(--pen-red); outline-offset: 4px; }
-      .btn-red { color: var(--pen-red); border-color: var(--pen-red); box-shadow: 3px 4px 0 rgba(201, 58, 75, 0.8); }
-      .btn-red:active { box-shadow: 1px 1px 0 rgba(201,58,75,0.8); }
-
-      .start-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: 32px;
-        transform: rotate(-1deg);
-      }
-      .start-note {
-        font-family: "Caveat", cursive;
-        font-size: 1.35rem;
-        font-weight: 600;
-        color: var(--pen-red);
-        transform: rotate(-4deg);
-      }
-      .intro-hint {
-        margin-top: 18px;
-        font-size: 1rem;
-        color: var(--ink-soft);
-        max-width: 34ch;
-        transform: rotate(0.6deg);
-      }
-
-      /* ---------- Pruebas (común) ---------- */
-      .trial-label {
-        margin: 0;
-        font-family: "Caveat", cursive;
-        font-size: 1.45rem;
-        font-weight: 700;
-        color: var(--pen-red);
-        border: 2px solid var(--pen-red);
-        border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
-        padding: 0 16px 3px;
-        transform: rotate(-2.5deg);
-        background: rgba(255,255,255,0.6);
-      }
-      .trial-title {
-        font-family: "Caveat", cursive;
-        font-weight: 700;
-        font-size: clamp(2.4rem, 9vw, 3.4rem);
-        line-height: 1.05;
-        margin: 10px 0 0;
-        transform: rotate(-1deg);
-        text-wrap: balance;
-      }
-      .trial-text {
-        margin: 10px 0 0;
-        max-width: 36ch;
-        font-size: 1.12rem;
-        line-height: 1.5;
-      }
-      .trial-text strong { color: var(--pen-red); font-weight: 400; }
-      .trial-status {
-        min-height: 1.7em;
-        margin: 18px 0 0;
-        font-family: "Caveat", cursive;
-        font-size: clamp(1.5rem, 5.5vw, 1.8rem);
-        font-weight: 600;
-        color: var(--ink-soft);
-        transform: rotate(-0.8deg);
-      }
-      .trial-count { color: var(--pen-red); font-weight: 700; }
-
-      /* ---------- Prueba 1: atrapar corazones ---------- */
-      #stage-game { justify-content: flex-start; padding: 0; overflow: hidden; }
-      .hud {
-        position: relative;
-        z-index: 5;
-        width: 100%;
-        padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 6px 52px;
-        pointer-events: none;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      @media (max-width: 560px) { .hud { padding-left: 40px; } }
-      .hud-count {
-        font-family: "Caveat", cursive;
-        font-size: clamp(3rem, 12vw, 4rem);
-        font-weight: 700;
-        line-height: 1;
-        margin-top: 6px;
-        transform: rotate(-1.5deg);
-      }
-      .hud-count small { font-size: 0.45em; color: var(--ink-soft); }
-      .hud-count.pop { animation: countpop 0.3s ease; }
-      @keyframes countpop { 40% { transform: rotate(-3deg) scale(1.18); } }
-      .progress {
-        display: flex;
-        justify-content: center;
-        gap: 4px;
-        margin-top: 6px;
-        flex-wrap: wrap;
-      }
-      .progress svg { width: 20px; height: 20px; color: rgba(34,48,74,0.22); transition: color 0.25s ease, transform 0.25s ease; }
-      .progress svg:nth-child(odd) { transform: rotate(-7deg); }
-      .progress svg:nth-child(even) { transform: rotate(6deg); }
-      .progress svg.on { color: var(--pen-pink); transform: rotate(-3deg) scale(1.22); }
-      .toast {
-        min-height: 1.6em;
-        margin-top: 8px;
-        font-family: "Caveat", cursive;
-        font-size: clamp(1.5rem, 5.5vw, 1.85rem);
-        font-weight: 600;
-        color: var(--pen-red);
-        opacity: 0;
-        transform: translateY(5px) rotate(-1.5deg);
-        transition: opacity 0.35s ease, transform 0.35s ease;
-      }
-      .toast.show { opacity: 1; transform: rotate(-1.5deg); }
-
-      #field { position: absolute; inset: 0; overflow: hidden; }
-      .heart-btn {
-        position: absolute;
-        bottom: -90px;
-        appearance: none;
-        border: 0;
-        background: none;
-        padding: 8px;
-        cursor: pointer;
-        min-width: 56px;
-        min-height: 56px;
-        will-change: transform;
-      }
-      .heart-btn svg { display: block; width: 100%; height: 100%; }
-      .heart-btn:focus-visible { outline: 3px dashed var(--pen-red); outline-offset: 2px; border-radius: 50%; }
-
-      #fx { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
-      .burst-particle { position: absolute; pointer-events: none; will-change: transform, opacity; }
-      .plus-one {
-        position: absolute;
-        z-index: 6;
-        pointer-events: none;
-        font-family: "Caveat", cursive;
-        font-weight: 700;
-        font-size: 1.45rem;
-        color: var(--pen-red);
-        animation: plusfloat 0.9s ease-out forwards;
-      }
-      @keyframes plusfloat {
-        from { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg); }
-        to { opacity: 0; transform: translate(-50%, -190%) rotate(3deg); }
-      }
-
-      /* ---------- Prueba 2: memoria ---------- */
-      .memory-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        width: min(86vw, 380px);
-        margin-top: 24px;
-      }
-      .mem-card {
-        appearance: none;
-        cursor: pointer;
-        aspect-ratio: 0.82;
-        background: #fff;
-        border: 2.5px solid var(--ink);
-        border-radius: 14px 4px 16px 5px / 5px 16px 4px 14px;
-        box-shadow: 2px 3px 0 rgba(34,48,74,0.55);
-        color: var(--pen-pink);
-        font-size: 1.6rem;
-        font-family: inherit;
-        transition: transform 0.18s ease, background 0.18s ease, opacity 0.25s ease;
-      }
-      .mem-card:nth-child(3n) { transform: rotate(1.6deg); }
-      .mem-card:nth-child(3n+1) { transform: rotate(-1.8deg); }
-      .mem-card:nth-child(4n) { transform: rotate(0.8deg); }
-      .mem-card:active { transform: scale(0.94); }
-      .mem-card.flipped { background: #fff8e6; }
-      .mem-card.matched { opacity: 0.85; cursor: default; border-color: var(--pen-red); box-shadow: 2px 3px 0 rgba(201,58,75,0.6); }
-      .mem-card:focus-visible, .gold-btn:focus-visible, .word-chip:focus-visible {
-        outline: 3px dashed var(--pen-red);
-        outline-offset: 2px;
-      }
-
-      /* ---------- Prueba 3: corazón dorado ---------- */
-      .gold-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 8px 14px;
-        width: min(86vw, 380px);
-        margin-top: 26px;
-        justify-items: center;
-      }
-      .gold-btn {
-        appearance: none;
-        border: 0;
-        background: none;
-        cursor: pointer;
-        padding: 6px;
-        min-width: 64px;
-        min-height: 64px;
-        border-radius: 50%;
-        transition: transform 0.15s ease, opacity 0.25s ease;
-      }
-      .gold-btn:nth-child(odd) { transform: rotate(-6deg); }
-      .gold-btn:nth-child(even) { transform: rotate(5deg); }
-      .gold-btn:hover { transform: scale(1.12) rotate(-4deg); }
-      .gold-btn:active { transform: scale(0.92); }
-      .gold-btn.miss { opacity: 0.22; transform: scale(0.8) rotate(9deg); pointer-events: none; }
-      .gold-btn.found { transform: scale(1.35) rotate(-6deg); }
-
-      /* ---------- Prueba 4: ordena la frase ---------- */
-      .phrase-line {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px 10px;
-        min-height: 58px;
-        width: min(90vw, 540px);
-        margin-top: 28px;
-        padding: 12px 14px;
-        align-items: center;
-        border-bottom: 3px dashed rgba(34,48,74,0.4);
-        transform: rotate(-0.6deg);
-      }
-      .phrase-slot { color: rgba(34,48,74,0.35); font-size: 1.1rem; }
-      .phrase-word {
-        font-family: "Caveat", cursive;
-        font-weight: 700;
-        font-size: 2rem;
-        color: var(--pen-red);
-        animation: stage-in 0.3s ease both;
-      }
-      .word-bank {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        width: min(90vw, 540px);
-        margin-top: 26px;
-      }
-      .word-chip {
-        appearance: none;
-        cursor: pointer;
-        font-family: "Caveat", cursive;
-        font-size: 1.7rem;
-        font-weight: 700;
-        color: var(--ink);
-        background: #fff;
-        min-height: 52px;
-        padding: 4px 24px 8px;
-        border: 2.5px solid var(--ink);
-        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-        box-shadow: 2px 3px 0 rgba(34,48,74,0.8);
-        transition: transform 0.12s ease, opacity 0.25s ease;
-      }
-      .word-chip:nth-child(odd) { transform: rotate(-2deg); }
-      .word-chip:nth-child(even) { transform: rotate(1.6deg); }
-      .word-chip:active { transform: translate(1px, 2px); box-shadow: 1px 1px 0 rgba(34,48,74,0.8); }
-      .word-chip.used { opacity: 0.2; pointer-events: none; transform: scale(0.88) rotate(4deg); }
-      .shake { animation: shake 0.4s ease; }
-      @keyframes shake {
-        20% { transform: translateX(-6px) rotate(-2deg); }
-        45% { transform: translateX(6px) rotate(2deg); }
-        70% { transform: translateX(-4px); }
-        90% { transform: translateX(3px); }
-      }
-
-      /* ---------- Final: la carta ---------- */
-      .letter {
-        position: relative;
-        max-width: 600px;
-        width: 100%;
-        background: #fff;
-        border: 2px solid rgba(34,48,74,0.55);
-        border-radius: 4px 18px 6px 20px / 18px 5px 20px 6px;
-        box-shadow: 4px 6px 0 rgba(34,48,74,0.18);
-        padding: clamp(30px, 6vw, 46px) clamp(22px, 6vw, 48px);
-        transform: rotate(-0.8deg);
-        text-align: left;
-      }
-      .letter::before {
-        content: "";
-        position: absolute;
-        top: -13px;
-        left: 34px;
-        width: 96px;
-        height: 26px;
-        transform: rotate(-5deg);
-        background: rgba(240, 230, 200, 0.8);
-        border-left: 1px dashed rgba(34,48,74,0.2);
-        border-right: 1px dashed rgba(34,48,74,0.2);
-      }
-      .final-dear {
-        font-family: "Caveat", cursive;
-        font-weight: 700;
-        font-size: clamp(2rem, 7vw, 2.6rem);
-        margin: 0 0 6px;
-        transform: rotate(-1deg);
-      }
-      .final-msg {
-        font-family: "Caveat", cursive;
-        font-weight: 600;
-        font-size: clamp(1.95rem, 7.4vw, 2.9rem);
-        line-height: 1.32;
-        margin: 0;
-      }
-      .final-msg .hl {
-        background: linear-gradient(transparent 60%, rgba(255,224,138,0.9) 60%, rgba(255,224,138,0.9) 95%, transparent 95%);
-        padding: 0 3px;
-      }
-      .final-sign {
-        margin: 20px 0 0;
-        font-family: "Caveat", cursive;
-        font-weight: 700;
-        font-size: clamp(1.9rem, 6.5vw, 2.4rem);
-        color: var(--pen-red);
-        transform: rotate(-2.5deg);
-        text-align: right;
-      }
-      .final-ps {
-        margin: 22px 0 0;
-        font-size: 1.05rem;
-        line-height: 1.55;
-        color: var(--ink-soft);
-        transform: rotate(0.4deg);
-      }
-      .final-actions {
-        display: flex;
-        gap: 14px;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin-top: 30px;
-      }
-      .final-actions .btn { font-size: 1.5rem; min-height: 52px; padding: 6px 28px 10px; }
-
-      .rain-heart {
-        position: fixed;
-        top: -60px;
-        z-index: 3;
-        pointer-events: none;
-        will-change: transform;
-        animation: rainfall linear forwards;
-      }
-      @keyframes rainfall {
-        to { transform: translateY(115dvh) rotate(300deg); }
-      }
-
-      /* Botón de sonido */
-      #btn-sound {
-        position: fixed;
-        top: calc(12px + env(safe-area-inset-top, 0px));
-        right: 14px;
-        z-index: 10;
-        width: 44px;
-        height: 44px;
-        border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
-        border: 2px solid var(--ink);
-        background: rgba(255,255,255,0.85);
-        color: var(--ink);
-        cursor: pointer;
-        display: grid;
-        place-items: center;
-        transform: rotate(3deg);
-      }
-      #btn-sound svg { width: 20px; height: 20px; fill: currentColor; }
-      #btn-sound .off { display: none; }
-      #btn-sound.muted .on { display: none; }
-      #btn-sound.muted .off { display: block; }
-      #btn-sound:focus-visible { outline: 3px dashed var(--pen-red); outline-offset: 2px; }
-
-      /* Móvil: que la intro entre entera sin recortes */
-      @media (max-width: 560px) {
-        .stage { padding-top: 18px; }
-        h1 { font-size: clamp(2.9rem, 13.5vw, 4rem); white-space: nowrap; }
-        .intro-oye { font-size: 1.5rem; }
-        .intro-text { margin-top: 14px; font-size: 1.05rem; line-height: 1.45; }
-        .sticky { margin-top: 20px; padding: 20px 18px 12px; }
-        .sticky ol { line-height: 1.55; }
-        .start-row { margin-top: 24px; gap: 8px; }
-        .start-row .btn { font-size: 1.45rem; padding: 6px 22px 10px; white-space: nowrap; }
-        .start-note { font-size: 1.15rem; }
-        .intro-hint { margin-top: 14px; font-size: 0.95rem; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .stage.active { animation: none; }
-        .rain-heart { display: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Garabatos -->
-    <svg class="doodle doodle-tl" width="74" height="46" viewBox="0 0 74 46" aria-hidden="true">
-      <path d="M6 38 C 18 12, 30 8, 40 20 C 48 29, 58 22, 66 8" fill="none" stroke="#c93a4b" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M58 6 L67 5 L65 15" fill="none" stroke="#c93a4b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <svg class="doodle doodle-tr" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
-      <path d="M26 4 L30 20 L47 17 L34 28 L40 45 L26 34 L12 45 L18 28 L5 17 L22 20 Z" fill="none" stroke="#22304a" stroke-width="2.2" stroke-linejoin="round"/>
-    </svg>
-    <svg class="doodle doodle-br" width="64" height="40" viewBox="0 0 64 40" aria-hidden="true">
-      <path d="M4 26 C 14 10, 24 34, 33 20 C 41 8, 50 26, 60 14" fill="none" stroke="#e2547a" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-
-    <div id="fx" aria-hidden="true"></div>
-
-    <button id="btn-sound" type="button" aria-label="Silenciar sonido" aria-pressed="false">
-      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
-      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>
-    </button>
-
-    <main>
-      <!-- Intro -->
-      <section class="stage active" id="stage-intro" aria-label="Presentación">
-        <p class="intro-oye">oye, tengo algo que decirte…</p>
-        <h1>para <span class="name">Verónica</span></h1>
-        <svg class="underline-scribble" viewBox="0 0 340 16" aria-hidden="true">
-          <path d="M4 10 C 70 3, 150 13, 220 7 C 270 3, 315 9, 336 6" fill="none" stroke="#c93a4b" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M14 14 C 90 8, 200 15, 320 11" fill="none" stroke="#c93a4b" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-        </svg>
-        <p class="intro-text">
-          Iba a escribirte <s>una carta normal</s> y al final te he hecho esto.
-          Pero no te lo doy así como así: primero tienes que pasar
-          <strong>cuatro pruebas</strong> y al final está lo que quiero decirte.
-        </p>
-        <div class="sticky">
-          <p>lo que te espera:</p>
-          <ol>
-            <li><b>1</b>atrapar 12 corazones</li>
-            <li><b>2</b>encontrar las parejas</li>
-            <li><b>3</b>el corazón dorado</li>
-            <li><b>4</b>ordenar la frase</li>
-          </ol>
-        </div>
-        <div class="start-row">
-          <button class="btn btn-red" id="btn-start" type="button">vale, empiezo</button>
-          <span class="start-note">← sin trampas, eh</span>
-        </div>
-        <p class="intro-hint">pista: cada corazón es un segundo contigo. Tócalos antes de que se escapen</p>
-      </section>
-
-      <!-- Prueba 1 -->
-      <section class="stage" id="stage-game" aria-label="Juego de atrapar corazones">
-        <div id="field"></div>
-        <div class="hud">
-          <p class="trial-label">prueba 1 de 4</p>
-          <p class="trial-title">atrapa los corazones</p>
-          <div class="hud-count" id="hud-count" aria-live="polite">0<small> / 12</small></div>
-          <div class="progress" id="progress" aria-hidden="true"></div>
-          <p class="toast" id="toast" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <!-- Prueba 2: memoria -->
-      <section class="stage" id="stage-memory" aria-label="Prueba 2: encuentra las parejas">
-        <p class="trial-label">prueba 2 de 4</p>
-        <h2 class="trial-title">encuentra las parejas</h2>
-        <p class="trial-text">Cada carta tiene su otra mitad, como nosotros. Junta las <strong>6 parejas</strong>.</p>
-        <div class="memory-grid" id="memory-grid"></div>
-        <p class="trial-status" id="memory-status" aria-live="polite"></p>
-      </section>
-
-      <!-- Prueba 3: corazón dorado -->
-      <section class="stage" id="stage-gold" aria-label="Prueba 3: el corazón dorado">
-        <p class="trial-label">prueba 3 de 4</p>
-        <h2 class="trial-title">el corazón dorado</h2>
-        <p class="trial-text">Hay un montón de corazones pero solo uno es dorado. Encuéntralo <strong>3 veces</strong>.</p>
-        <div class="gold-grid" id="gold-grid"></div>
-        <p class="trial-status" id="gold-status" aria-live="polite"></p>
-      </section>
-
-      <!-- Prueba 4: ordena la frase -->
-      <section class="stage" id="stage-phrase" aria-label="Prueba 4: ordena la frase">
-        <p class="trial-label">prueba 4 de 4</p>
-        <h2 class="trial-title">ordena la frase</h2>
-        <p class="trial-text">Última ya. Toca las palabras en orden y sale lo que te quiero decir.</p>
-        <div class="phrase-line" id="phrase-line" aria-live="polite"></div>
-        <div class="word-bank" id="word-bank"></div>
-        <p class="trial-status" id="phrase-status" aria-live="polite"></p>
-      </section>
-
-      <!-- Final -->
-      <section class="stage" id="stage-final" aria-label="Mensaje final">
-        <div class="letter">
-          <p class="final-dear">Verónica,</p>
-          <p class="final-msg">llevamos poco tiempo, pero <span class="hl">cada segundo contigo</span> se ha vuelto lo más bonito de mis días. Gracias por llegar a mi vida 💖</p>
-          <p class="final-sign">— Sergio</p>
-          <p class="final-ps">p.d. has pasado las cuatro pruebas y atrapado los 12 segundos… y yo quiero todos los que vienen. Toca la pantalla a ver qué pasa</p>
-        </div>
-        <div class="final-actions">
-          <button class="btn" id="btn-again" type="button">otra vez</button>
-          <button class="btn btn-red" id="btn-more" type="button">más corazones</button>
-        </div>
-      </section>
-    </main>
-
-    <script>
-      (function () {
-        "use strict";
-
-        var GOAL = 12;
-        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        var stageIntro = document.getElementById("stage-intro");
-        var stageGame = document.getElementById("stage-game");
-        var stageMemory = document.getElementById("stage-memory");
-        var stageGold = document.getElementById("stage-gold");
-        var stagePhrase = document.getElementById("stage-phrase");
-        var stageFinal = document.getElementById("stage-final");
-        var field = document.getElementById("field");
-        var hudCount = document.getElementById("hud-count");
-        var progress = document.getElementById("progress");
-        var toast = document.getElementById("toast");
-        var fx = document.getElementById("fx");
-
-        /* Corazón dibujado a mano: un poco torcido a propósito */
-        var HEART_PATH = "M12.3 20.6 C 6.1 15.8, 2.4 12.6, 2.7 8.9 C 3 5.9, 5.4 3.6, 8 4.1 C 9.7 4.4, 11.2 5.6, 12.1 7 C 13.2 5.4, 14.9 4.2, 16.6 4.4 C 19.3 4.7, 21.4 7.1, 21 10.1 C 20.5 13.9, 16.4 16.9, 12.3 20.6 Z";
-
-        function heartSVG(color, size) {
-          return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' +
-            '<path fill="' + color + '" fill-opacity="0.88" stroke="#22304a" stroke-width="1.1" stroke-linejoin="round" d="' + HEART_PATH + '"/></svg>';
-        }
-
-        /* ---------- Progreso ---------- */
-        var progressHearts = [];
-        for (var i = 0; i < GOAL; i++) {
-          var span = document.createElement("span");
-          span.innerHTML = heartSVG("currentColor", 20);
-          progress.appendChild(span.firstChild);
-          progressHearts.push(progress.lastChild);
-        }
-
-        /* ---------- Sonido ---------- */
-        var audioCtx = null;
-        var muted = false;
-        function ensureAudio() {
-          if (!audioCtx) {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) audioCtx = new AC();
+  /* ---------------- nivel 2: memoria ---------------- */
+  function gameMemory(){
+    var zone = $("game-zone"), status = $("game-status");
+    var faces = ["🍕","🎬","🍦","☕","🌅","🎡"];
+    var deck = faces.concat(faces).sort(function(){ return Math.random() - 0.5; });
+    var open = [], matched = 0, moves = 0, lock = false;
+    status.textContent = "parejas: 0 / 6";
+    zone.innerHTML = '<div class="arena"><div class="memory-grid">' +
+      deck.map(function(f, i){
+        return '<button type="button" class="mem-card" data-i="' + i + '" aria-label="carta"><span class="back-heart">♥</span><span class="face">' + f + '</span></button>';
+      }).join("") + '</div></div>';
+    Array.prototype.forEach.call(zone.querySelectorAll(".mem-card"), function(card){
+      card.addEventListener("click", function(){
+        if(lock || card.classList.contains("open") || card.classList.contains("matched")) return;
+        card.classList.add("open"); tone(520, 0.12);
+        open.push(card);
+        if(open.length === 2){
+          moves++;
+          var a = open[0], b = open[1]; open = [];
+          if(deck[+a.getAttribute("data-i")] === deck[+b.getAttribute("data-i")]){
+            a.classList.add("matched"); b.classList.add("matched");
+            matched++; tone(880, 0.25);
+            status.textContent = "parejas: " + matched + " / 6" + (matched === 6 ? " · ¡todas!" : "");
+            if(matched === 6) setTimeout(winLevel, 900);
+          } else {
+            lock = true; tone(300, 0.15);
+            setTimeout(function(){ a.classList.remove("open"); b.classList.remove("open"); lock = false; }, 750);
           }
-          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
         }
-        function chime(step) {
-          if (muted || !audioCtx) return;
-          var scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98, 1760.0, 2093.0, 2349.32];
-          var freq = scale[Math.min(step, scale.length - 1)];
-          var t = audioCtx.currentTime;
-          [freq, freq * 2].forEach(function (f, idx) {
-            var osc = audioCtx.createOscillator();
-            var gain = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.value = f;
-            var peak = idx === 0 ? 0.16 : 0.05;
-            gain.gain.setValueAtTime(0, t);
-            gain.gain.linearRampToValueAtTime(peak, t + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
-            osc.connect(gain).connect(audioCtx.destination);
-            osc.start(t);
-            osc.stop(t + 0.75);
-          });
-        }
-        function fanfare() {
-          if (muted || !audioCtx) return;
-          [0, 2, 4, 5, 7, 9, 11].forEach(function (step, idx) {
-            setTimeout(function () { chime(step); }, idx * 130);
-          });
-        }
+      });
+    });
+  }
 
-        var btnSound = document.getElementById("btn-sound");
-        btnSound.addEventListener("click", function () {
-          muted = !muted;
-          btnSound.classList.toggle("muted", muted);
-          btnSound.setAttribute("aria-pressed", String(muted));
-          btnSound.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar sonido");
-          if (!muted) { ensureAudio(); chime(4); }
+  /* ---------------- nivel 3: corazón dorado ---------------- */
+  function gameGolden(){
+    var zone = $("game-zone"), status = $("game-status");
+    var round = 0, sizes = [4, 5, 6];
+    var pinks = ["#e2547a","#d84f86","#ef7d9b","#e2547a","#f2a0b5"];
+    function newRound(){
+      var size = sizes[round], total = size * size;
+      var goldAt = Math.floor(Math.random() * total);
+      status.textContent = "encontrados: " + round + " / 3";
+      var html = '<div class="arena"><div class="gold-grid" style="grid-template-columns:repeat(' + size + ',1fr)">';
+      for(var i=0;i<total;i++){
+        html += '<button type="button" class="gold-heart" data-i="' + i + '" aria-label="corazón" style="color:' +
+          (i === goldAt ? "#e8b13c" : pinks[Math.floor(Math.random()*pinks.length)]) + '">♥</button>';
+      }
+      zone.innerHTML = html + '</div></div>';
+      Array.prototype.forEach.call(zone.querySelectorAll(".gold-heart"), function(h){
+        h.addEventListener("click", function(){
+          if(+h.getAttribute("data-i") === goldAt){
+            h.classList.add("found"); tone(1047, 0.3); confetti(14);
+            round++;
+            status.textContent = round === 3 ? "¡los 3! me encuentras siempre ♥" : "¡ese era! van " + round + " / 3";
+            Array.prototype.forEach.call(zone.querySelectorAll(".gold-heart"), function(x){ x.disabled = true; });
+            setTimeout(function(){ round === 3 ? winLevel() : newRound(); }, 950);
+          } else {
+            h.classList.add("wrong"); h.disabled = true; tone(260, 0.12);
+          }
         });
+      });
+    }
+    newRound();
+  }
 
-        /* ---------- Prueba 1: atrapar corazones ---------- */
-        var COLORS = ["#e2547a", "#ef7d6b", "#f2a0b5", "#c93a4b", "#f4b8c9"];
-        var MILESTONES = {
-          3: "eso es, sigue así",
-          6: "ya llevas la mitad, eh",
-          9: "casi casi…",
-          11: "¡uno más!"
-        };
+  /* ---------------- nivel 4: secuencia ---------------- */
+  function gameSequence(){
+    var zone = $("game-zone"), status = $("game-status");
+    var colors = [
+      { c:"#e2547a", f:523 }, { c:"#c93a4b", f:659 },
+      { c:"#e8b13c", f:784 }, { c:"#6a55b8", f:880 }
+    ];
+    zone.innerHTML = '<div class="arena"><div class="seq-grid">' +
+      colors.map(function(col, i){
+        return '<button type="button" class="seq-heart" data-i="' + i + '" aria-label="corazón ' + (i+1) + '" style="color:' + col.c + '">♥</button>';
+      }).join("") + '</div></div>' +
+      '<div class="center"><button type="button" class="big-btn" id="seq-start">empezar</button></div>';
+    var buttons = Array.prototype.slice.call(zone.querySelectorAll(".seq-heart"));
+    var round = 0, lengths = [3, 4, 5], sequence = [], inputAt = 0, accepting = false, timers = [];
+    status.textContent = "pulsa empezar cuando estés lista";
+    buttons.forEach(function(b){ b.disabled = true; });
 
-        var caught = 0;
-        var playing = false;
-        var spawnTimer = null;
-        var liveHearts = [];
-        var spawnCount = 0;
-
-        function showStage(stage) {
-          [stageIntro, stageGame, stageMemory, stageGold, stagePhrase, stageFinal].forEach(function (s) {
-            s.classList.toggle("active", s === stage);
-          });
-        }
-
-        function updateHUD() {
-          hudCount.innerHTML = caught + "<small> / " + GOAL + "</small>";
-          progressHearts.forEach(function (h, idx) {
-            h.classList.toggle("on", idx < caught);
-          });
-        }
-
-        function showToast(text) {
-          toast.textContent = text;
-          toast.classList.add("show");
-          clearTimeout(showToast._t);
-          showToast._t = setTimeout(function () { toast.classList.remove("show"); }, 1900);
-        }
-
-        function burst(x, y, color, count) {
-          for (var p = 0; p < (count || 10); p++) {
-            var el = document.createElement("div");
-            el.className = "burst-particle";
-            var size = 10 + Math.random() * 14;
-            el.innerHTML = heartSVG(Math.random() < 0.3 ? "#e8b13c" : color, size);
-            el.style.left = x + "px";
-            el.style.top = y + "px";
-            fx.appendChild(el);
-            var angle = Math.random() * Math.PI * 2;
-            var dist = 46 + Math.random() * 80;
-            var dx = Math.cos(angle) * dist;
-            var dy = Math.sin(angle) * dist - 34;
-            el.animate(
-              [
-                { transform: "translate(-50%,-50%) scale(0.4) rotate(0deg)", opacity: 1 },
-                { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(1.05) rotate(" + (Math.random() * 160 - 80) + "deg)", opacity: 0 }
-              ],
-              { duration: 750 + Math.random() * 350, easing: "cubic-bezier(.17,.67,.35,1)" }
-            ).onfinish = (function (node) { return function () { node.remove(); }; })(el);
+    function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+    function light(i){
+      buttons[i].classList.add("lit"); tone(colors[i].f, 0.28);
+      later(function(){ buttons[i].classList.remove("lit"); }, 420);
+    }
+    function playRound(){
+      accepting = false; inputAt = 0;
+      buttons.forEach(function(b){ b.disabled = true; });
+      sequence = [];
+      for(var i=0;i<lengths[round];i++) sequence.push(Math.floor(Math.random()*4));
+      status.textContent = "ronda " + (round+1) + " de 3 · mira bien…";
+      sequence.forEach(function(step, i){ later(function(){ light(step); }, 650 + i*640); });
+      later(function(){
+        status.textContent = "tu turno: repite los " + lengths[round] + " corazones";
+        accepting = true;
+        buttons.forEach(function(b){ b.disabled = false; });
+      }, 650 + sequence.length*640 + 150);
+    }
+    buttons.forEach(function(b, i){
+      b.addEventListener("click", function(){
+        if(!accepting) return;
+        light(i);
+        if(i === sequence[inputAt]){
+          inputAt++;
+          if(inputAt === sequence.length){
+            accepting = false;
+            buttons.forEach(function(x){ x.disabled = true; });
+            round++;
+            if(round === 3){ status.textContent = "¡memoria de elefanta! ♥"; later(winLevel, 900); }
+            else { status.textContent = "¡perfecto! siguiente ronda…"; later(playRound, 1100); }
           }
+        } else {
+          accepting = false; tone(220, 0.3);
+          status.textContent = "uy, ese no era. Lo repetimos, sin prisa ♥";
+          buttons.forEach(function(x){ x.disabled = true; });
+          later(playRound, 1400);
         }
+      });
+    });
+    $("seq-start").addEventListener("click", function(){
+      this.parentNode.remove(); playRound();
+    });
+    cleanup = function(){ timers.forEach(clearTimeout); };
+  }
 
-        function spawnHeart() {
-          if (!playing) return;
-          var isGold = Math.random() < 0.09;
-          var color = isGold ? "#e8b13c" : COLORS[Math.floor(Math.random() * COLORS.length)];
-          var size = 54 + Math.random() * 30;
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "heart-btn";
-          spawnCount += 1;
-          btn.setAttribute("aria-label", "Atrapar corazón " + spawnCount);
-          btn.style.width = size + "px";
-          btn.style.height = size + "px";
-          var maxX = Math.max(10, field.clientWidth - size - 10);
-          var startX = 6 + Math.random() * maxX;
-          btn.style.left = startX + "px";
-          btn.innerHTML = heartSVG(color, size - 16);
-          field.appendChild(btn);
-          liveHearts.push(btn);
+  /* ---------------- nivel 5: parar el corazón ---------------- */
+  function gameTiming(){
+    var zone = $("game-zone"), status = $("game-status");
+    zone.innerHTML =
+      '<div class="arena"><div class="timing-wrap">' +
+      '<div class="timing-track"><div class="timing-zone" id="timing-zone"></div>' +
+      '<div class="timing-heart" id="timing-heart">♥</div></div>' +
+      '<div class="timing-hits" id="timing-hits"></div></div></div>' +
+      '<div class="center"><button type="button" class="big-btn" id="timing-btn">¡ahora!</button></div>';
+    var heart = $("timing-heart"), zoneEl = $("timing-zone"), hitsEl = $("timing-hits");
+    var hits = 0, pos = 0, dir = 1, speed = 0.85, zoneWidth = 26, running = true, raf = null, last = null;
+    function drawZone(){
+      zoneEl.style.left = (50 - zoneWidth/2) + "%";
+      zoneEl.style.width = zoneWidth + "%";
+      hitsEl.innerHTML = [1,2,3].map(function(i){
+        return '<span class="' + (i <= hits ? "on" : "") + '">♥</span>';
+      }).join("");
+    }
+    function frame(t){
+      if(!running) return;
+      if(last === null) last = t;
+      var dt = Math.min(t - last, 50); last = t;
+      pos += dir * speed * dt * 0.06;
+      if(pos >= 100){ pos = 100; dir = -1; }
+      if(pos <= 0){ pos = 0; dir = 1; }
+      heart.style.left = pos + "%";
+      raf = requestAnimationFrame(frame);
+    }
+    status.textContent = "aciertos: 0 / 3";
+    drawZone();
+    raf = requestAnimationFrame(frame);
+    $("timing-btn").addEventListener("click", function(){
+      if(!running) return;
+      var inside = Math.abs(pos - 50) <= zoneWidth/2;
+      running = false; cancelAnimationFrame(raf); last = null;
+      if(inside){
+        hits++; tone(880 + hits*120, 0.3); confetti(12); drawZone();
+        status.textContent = hits === 3 ? "¡los 3! puntería de cupido ♥" : "¡dentro! van " + hits + " / 3";
+        if(hits === 3){ setTimeout(winLevel, 950); return; }
+        speed += 0.45; zoneWidth = Math.max(15, zoneWidth - 5);
+      } else {
+        tone(260, 0.25);
+        status.textContent = "por poquito… otra vez, tú puedes";
+      }
+      setTimeout(function(){
+        drawZone(); running = true;
+        raf = requestAnimationFrame(frame);
+      }, 850);
+    });
+    cleanup = function(){ running = false; if(raf) cancelAnimationFrame(raf); };
+  }
 
-          var rise = reducedMotion ? 9000 : 4600 + Math.random() * 2200;
-          var sway = reducedMotion ? 0 : 26 + Math.random() * 44;
-          var travel = field.clientHeight + 160;
-          var anim = btn.animate(
-            [
-              { transform: "translate(0, 0) rotate(-7deg)", opacity: 0 },
-              { opacity: 1, offset: 0.08 },
-              { transform: "translate(" + sway + "px, " + (-travel * 0.35) + "px) rotate(8deg)", offset: 0.35 },
-              { transform: "translate(" + (-sway) + "px, " + (-travel * 0.7) + "px) rotate(-8deg)", offset: 0.7 },
-              { transform: "translate(" + sway * 0.5 + "px, " + (-travel) + "px) rotate(6deg)", opacity: 0.9 }
-            ],
-            { duration: rise, easing: "linear" }
-          );
-          anim.onfinish = function () { removeHeart(btn); };
+  /* ---------------- nivel 6: la pregunta ---------------- */
+  function gameQuestion(){
+    var zone = $("game-zone"), status = $("game-status");
+    zone.innerHTML =
+      '<div class="arena" id="question-arena">' +
+      '<button type="button" class="big-btn yes-btn" id="yes-btn">sí ♥</button>' +
+      '<button type="button" class="no-btn" id="no-btn">no</button></div>';
+    status.textContent = "¿quieres seguir desbloqueando momentos conmigo?";
+    var yes = $("yes-btn"), no = $("no-btn"), arena = $("question-arena");
+    var dodges = 0;
+    var noTexts = ["no", "¿segura?", "piénsalo…", "ese botón no funciona", "vale, me rindo: sí"];
+    function dodge(){
+      if(dodges >= noTexts.length - 1) return;
+      dodges++;
+      no.textContent = noTexts[dodges];
+      tone(440 + dodges*60, 0.12);
+      var maxX = arena.clientWidth - no.offsetWidth - 16;
+      var maxY = arena.clientHeight - no.offsetHeight - 16;
+      no.style.right = "auto";
+      no.style.left = (8 + Math.random() * Math.max(maxX - 8, 0)) + "px";
+      no.style.top = (8 + Math.random() * Math.max(maxY - 8, 0)) + "px";
+      yes.style.transform = "scale(" + (1 + dodges * 0.22) + ")";
+      if(dodges === 2) status.textContent = "el botón del no está un poco tímido…";
+      if(dodges === noTexts.length - 1) status.textContent = "¿ves? hasta el botón del no dice que sí";
+    }
+    no.addEventListener("pointerenter", dodge);
+    no.addEventListener("pointerdown", function(ev){
+      if(dodges < noTexts.length - 1){ ev.preventDefault(); dodge(); }
+    });
+    function accept(){
+      status.textContent = "¡sabía que dirías que sí! ♥";
+      confetti(50); fanfare();
+      yes.disabled = true; no.disabled = true;
+      setTimeout(winLevel, 1100);
+    }
+    yes.addEventListener("click", accept);
+    no.addEventListener("click", function(){ if(dodges >= noTexts.length - 1) accept(); });
+  }
 
-          function onCatch(ev) {
-            ev.preventDefault();
-            if (!playing || btn.dataset.caught) return;
-            btn.dataset.caught = "1";
-            var rect = btn.getBoundingClientRect();
-            var cx = rect.left + rect.width / 2;
-            var cy = rect.top + rect.height / 2;
-            anim.cancel();
-            removeHeart(btn);
-            catchHeart(cx, cy, color);
-          }
-          btn.addEventListener("pointerdown", onCatch);
-          btn.addEventListener("click", onCatch);
-        }
+  /* ---------------- final ---------------- */
+  $("final-map-btn").addEventListener("click", function(){ renderHome(); show("home"); });
+  $("final").addEventListener("click", function(ev){
+    if(ev.target.id === "final-map-btn") return;
+    confetti(26); tone(784, 0.2);
+  });
 
-        function removeHeart(btn) {
-          var idx = liveHearts.indexOf(btn);
-          if (idx >= 0) liveHearts.splice(idx, 1);
-          btn.remove();
-        }
-
-        function catchHeart(x, y, color) {
-          caught = Math.min(GOAL, caught + 1);
-          updateHUD();
-          hudCount.classList.remove("pop");
-          void hudCount.offsetWidth;
-          hudCount.classList.add("pop");
-          burst(x, y, color, 11);
-          var plus = document.createElement("div");
-          plus.className = "plus-one";
-          plus.textContent = "+1 segundo";
-          plus.style.left = x + "px";
-          plus.style.top = y + "px";
-          fx.appendChild(plus);
-          setTimeout(function () { plus.remove(); }, 950);
-          chime(caught - 1);
-          if (navigator.vibrate) navigator.vibrate(18);
-          if (MILESTONES[caught]) showToast(MILESTONES[caught]);
-          if (caught >= GOAL) {
-            playing = false;
-            clearInterval(spawnTimer);
-            showToast("¡hecho! a por la siguiente…");
-            setTimeout(function () {
-              liveHearts.slice().forEach(removeHeart);
-              startMemory();
-            }, 1100);
-          }
-        }
-
-        function startGame() {
-          ensureAudio();
-          caught = 0;
-          spawnCount = 0;
-          playing = true;
-          updateHUD();
-          toast.classList.remove("show");
-          liveHearts.slice().forEach(removeHeart);
-          showStage(stageGame);
-          spawnHeart();
-          setTimeout(spawnHeart, 320);
-          clearInterval(spawnTimer);
-          spawnTimer = setInterval(spawnHeart, 680);
-        }
-
-        function win() {
-          playing = false;
-          clearInterval(spawnTimer);
-          liveHearts.slice().forEach(removeHeart);
-          showStage(stageFinal);
-          fanfare();
-          if (navigator.vibrate) navigator.vibrate([40, 60, 40, 60, 90]);
-          heartRain(46);
-        }
-
-        /* ---------- Pruebas 2 a 4 ---------- */
-        function shuffle(arr) {
-          for (var i = arr.length - 1; i > 0; i--) {
-            var j = Math.floor(Math.random() * (i + 1));
-            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
-          }
-          return arr;
-        }
-        function burstAt(el, color, count) {
-          var r = el.getBoundingClientRect();
-          burst(r.left + r.width / 2, r.top + r.height / 2, color, count || 10);
-        }
-
-        /* Prueba 2: memoria de parejas */
-        var memoryGrid = document.getElementById("memory-grid");
-        var memoryStatus = document.getElementById("memory-status");
-        function startMemory() {
-          showStage(stageMemory);
-          var symbols = [
-            { glyph: "♥", name: "corazón", color: "#c93a4b" },
-            { glyph: "★", name: "estrella", color: "#d99a2b" },
-            { glyph: "☾", name: "luna", color: "#6a55b8" },
-            { glyph: "✿", name: "flor", color: "#d84f86" },
-            { glyph: "♪", name: "música", color: "#2b8a8f" },
-            { glyph: "☀", name: "sol", color: "#e07b2b" }
-          ];
-          var deck = shuffle(symbols.concat(symbols).slice());
-          var first = null, lock = false, pairs = 0;
-          var cheers = ["¡pareja! como nosotros", "esa es… sigue", "una más, vas bien", "ya casi lo tienes", "una más y pasas de prueba"];
-          memoryGrid.innerHTML = "";
-          memoryStatus.innerHTML = 'parejas: <span class="trial-count">0 / 6</span>';
-          deck.forEach(function (sym, idx) {
-            var card = document.createElement("button");
-            card.type = "button";
-            card.className = "mem-card";
-            card.setAttribute("aria-label", "Carta " + (idx + 1) + ", boca abajo");
-            card.innerHTML = '<span class="glyph">♥</span>';
-            card.addEventListener("click", function () {
-              if (lock || card.classList.contains("flipped")) return;
-              ensureAudio();
-              card.classList.add("flipped");
-              card.innerHTML = '<span class="glyph" style="color:' + sym.color + '">' + sym.glyph + "</span>";
-              card.setAttribute("aria-label", "Carta: " + sym.name);
-              chime(2 + pairs);
-              if (!first) { first = { card: card, sym: sym }; return; }
-              if (first.sym.name === sym.name) {
-                first.card.classList.add("matched");
-                card.classList.add("matched");
-                pairs += 1;
-                first = null;
-                burstAt(card, "#e2547a", 9);
-                if (navigator.vibrate) navigator.vibrate(18);
-                if (pairs >= 6) {
-                  memoryStatus.textContent = "¡todas! ahora a por el dorado…";
-                  fanfare();
-                  setTimeout(startGold, 1300);
-                } else {
-                  memoryStatus.innerHTML = cheers[pairs - 1] + ' &nbsp;<span class="trial-count">' + pairs + " / 6</span>";
-                }
-              } else {
-                lock = true;
-                var prev = first.card;
-                first = null;
-                memoryStatus.innerHTML = 'esa no es su mitad… otra vez &nbsp;<span class="trial-count">' + pairs + " / 6</span>";
-                setTimeout(function () {
-                  [prev, card].forEach(function (c) {
-                    c.classList.remove("flipped");
-                    c.innerHTML = '<span class="glyph">♥</span>';
-                    c.setAttribute("aria-label", "Carta boca abajo");
-                  });
-                  lock = false;
-                }, 800);
-              }
-            });
-            memoryGrid.appendChild(card);
-          });
-        }
-
-        /* Prueba 3: encuentra el corazón dorado */
-        var goldGrid = document.getElementById("gold-grid");
-        var goldStatus = document.getElementById("gold-status");
-        var goldRound = 0;
-        function startGold() {
-          goldRound = 0;
-          showStage(stageGold);
-          renderGoldRound();
-        }
-        function renderGoldRound() {
-          goldGrid.innerHTML = "";
-          goldStatus.innerHTML = 'dorados: <span class="trial-count">' + goldRound + " / 3</span>";
-          var goldAt = Math.floor(Math.random() * 12);
-          for (var i = 0; i < 12; i++) {
-            (function (idx) {
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "gold-btn";
-              btn.setAttribute("aria-label", "Corazón " + (idx + 1));
-              var isGold = idx === goldAt;
-              var color = isGold ? "#e8b13c" : COLORS[Math.floor(Math.random() * COLORS.length)];
-              btn.innerHTML = heartSVG(color, 46 + Math.random() * 10);
-              btn.addEventListener("click", function () {
-                ensureAudio();
-                if (isGold) {
-                  btn.classList.add("found");
-                  goldRound += 1;
-                  chime(4 + goldRound * 2);
-                  burstAt(btn, "#e8b13c", 14);
-                  if (navigator.vibrate) navigator.vibrate(24);
-                  if (goldRound >= 3) {
-                    goldStatus.textContent = "¡las 3 veces! última prueba…";
-                    fanfare();
-                    setTimeout(startPhrase, 1300);
-                  } else {
-                    goldStatus.innerHTML = '¡ese era! otra vez… <span class="trial-count">' + goldRound + " / 3</span>";
-                    setTimeout(renderGoldRound, 750);
-                  }
-                } else {
-                  btn.classList.add("miss");
-                  chime(0);
-                  goldStatus.innerHTML = 'ese no es… busca el dorado <span class="trial-count">' + goldRound + " / 3</span>";
-                }
-              });
-              goldGrid.appendChild(btn);
-            })(i);
-          }
-        }
-
-        /* Prueba 4: ordena la frase */
-        var phraseLine = document.getElementById("phrase-line");
-        var wordBank = document.getElementById("word-bank");
-        var phraseStatus = document.getElementById("phrase-status");
-        function startPhrase() {
-          showStage(stagePhrase);
-          var target = ["Cada", "segundo", "contigo", "es", "lo", "más", "bonito"];
-          var bank = ["contigo", "bonito", "Cada", "más", "es", "segundo", "lo"];
-          var idx = 0;
-          phraseLine.innerHTML = target.map(function () { return '<span class="phrase-slot">· · ·</span>'; }).join("");
-          phraseStatus.textContent = "empieza por la primera…";
-          wordBank.innerHTML = "";
-          bank.forEach(function (word) {
-            var chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "word-chip";
-            chip.textContent = word;
-            chip.addEventListener("click", function () {
-              ensureAudio();
-              if (word === target[idx]) {
-                chip.classList.add("used");
-                chip.disabled = true;
-                var slot = phraseLine.children[idx];
-                slot.className = "phrase-word";
-                slot.textContent = word;
-                idx += 1;
-                chime(idx + 1);
-                burstAt(chip, "#e2547a", 7);
-                if (idx >= target.length) {
-                  phraseStatus.textContent = "«Cada segundo contigo es lo más bonito»";
-                  fanfare();
-                  if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
-                  setTimeout(win, 1600);
-                } else {
-                  phraseStatus.textContent = ["eso es…", "sigue, sigue…", "vas muy bien", "ya casi está", "un poco más…", "¡la última!"][idx - 1] || "";
-                }
-              } else {
-                chip.classList.remove("shake");
-                void chip.offsetWidth;
-                chip.classList.add("shake");
-                chime(0);
-                phraseStatus.textContent = "esa va más adelante, piensa…";
-              }
-            });
-            wordBank.appendChild(chip);
-          });
-        }
-
-        function heartRain(count) {
-          if (reducedMotion) return;
-          for (var r = 0; r < count; r++) {
-            (function (delay) {
-              setTimeout(function () {
-                var el = document.createElement("div");
-                el.className = "rain-heart";
-                var size = 16 + Math.random() * 30;
-                var color = Math.random() < 0.22 ? "#e8b13c" : COLORS[Math.floor(Math.random() * COLORS.length)];
-                el.innerHTML = heartSVG(color, size);
-                el.style.left = Math.random() * 96 + "vw";
-                el.style.opacity = String(0.6 + Math.random() * 0.4);
-                el.style.animationDuration = 3.4 + Math.random() * 2.8 + "s";
-                document.body.appendChild(el);
-                setTimeout(function () { el.remove(); }, 7000);
-              }, delay);
-            })(r * 90 + Math.random() * 160);
-          }
-        }
-
-        document.getElementById("btn-start").addEventListener("click", startGame);
-        document.getElementById("btn-again").addEventListener("click", startGame);
-        document.getElementById("btn-more").addEventListener("click", function (ev) {
-          ensureAudio();
-          chime(7);
-          heartRain(30);
-          burst(ev.clientX, ev.clientY, "#e2547a", 14);
-        });
-
-        /* En la pantalla final, tocar en cualquier sitio suelta corazones */
-        stageFinal.addEventListener("pointerdown", function (ev) {
-          if (ev.target.closest("button")) return;
-          ensureAudio();
-          chime(3 + Math.floor(Math.random() * 6));
-          burst(ev.clientX, ev.clientY, COLORS[Math.floor(Math.random() * COLORS.length)], 13);
-        });
-      })();
-    </script>
-  </body>
+  renderHome();
+})();
+</script>
+</body>
 </html>

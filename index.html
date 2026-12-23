@@ -627,15 +627,162 @@
   .confetti-heart{ position:fixed; top:-40px; z-index:70; pointer-events:none; animation:fall linear forwards; }
   @keyframes fall{ to{ transform:translateY(110dvh) rotate(340deg); opacity:.15; } }
 
+
+  /* ---------- fondos a elegir ---------- */
+  :root{
+    --page-bg:
+      linear-gradient(90deg, transparent 0 34px, rgba(201,58,75,.35) 34px 36px, transparent 36px),
+      repeating-linear-gradient(var(--paper) 0 31px, #dbe7f5 31px 32px);
+  }
+  body{ background:var(--page-bg); background-attachment:fixed; transition:background .5s ease; }
+  .envelope-overlay{
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(244,184,201,.55), transparent 65%),
+      var(--page-bg);
+    background-attachment:fixed;
+  }
+  main{ padding-top:40px; transition:padding .4s ease; }
+  body:not([data-theme="libreta"]) main{ padding-left:18px; }
+  @media (max-width:480px){ body:not([data-theme="libreta"]) main{ padding-left:14px; } }
+  .love-meter,.level,.ticket,.letter,.overlay-card,.speech,.arena,.theme-picker{ color:var(--ink); }
+
+  body[data-theme="atardecer"]{
+    --red:#bf3a5f; --pink:#e86a92; --soft:#f6c39a; --cream:#fff3e0;
+    --page-bg:
+      radial-gradient(circle at 86% 6%, rgba(255,214,140,.95) 0 52px, rgba(255,183,140,.45) 78px, transparent 130px),
+      radial-gradient(rgba(255,255,255,.55) 2.2px, transparent 2.8px),
+      linear-gradient(180deg,#ffe7c4 0%,#ffd3dc 46%,#e7d6ff 100%);
+    background-size:auto, 34px 34px, auto;
+  }
+  body[data-theme="algodon"]{
+    --red:#b83a6e; --pink:#e58ac0; --soft:#bfe3f5; --cream:#fff0f8;
+    --page-bg:
+      radial-gradient(ellipse 46% 30% at 12% 8%, rgba(249,194,224,.85), transparent 70%),
+      radial-gradient(ellipse 52% 34% at 92% 22%, rgba(191,227,245,.9), transparent 70%),
+      radial-gradient(ellipse 56% 36% at 18% 88%, rgba(216,199,250,.8), transparent 70%),
+      radial-gradient(rgba(255,255,255,.8) 2.4px, transparent 3px),
+      linear-gradient(180deg,#fff5fa,#f3ecff);
+    background-size:auto,auto,auto,30px 30px,auto;
+  }
+  body[data-theme="jardin"]{
+    --soft:#bfe3c0; --teal:#3d9970; --cream:#f4fbe9;
+    --page-bg:
+      radial-gradient(rgba(244,184,201,.65) 3px, transparent 3.8px),
+      radial-gradient(rgba(140,205,150,.55) 2.4px, transparent 3px),
+      linear-gradient(180deg,#eaf7e3 0%,#fff9e8 58%,#ffeef3 100%);
+    background-size:46px 46px, 34px 34px, auto;
+    background-position:0 0, 17px 20px, 0 0;
+  }
+  body[data-theme="cielo"]{
+    --soft:#bcdcf7; --cream:#f2f9ff;
+    --page-bg:
+      radial-gradient(ellipse 42% 20% at 16% 10%, rgba(255,255,255,.95), transparent 70%),
+      radial-gradient(ellipse 48% 22% at 88% 30%, rgba(255,255,255,.9), transparent 70%),
+      radial-gradient(ellipse 52% 24% at 24% 82%, rgba(255,255,255,.85), transparent 70%),
+      linear-gradient(180deg,#bfe6fb 0%,#e8f6ff 55%,#fff3f7 100%);
+  }
+  body[data-theme="noche"]{
+    --pink:#f08bb4; --soft:#8ea2d8; --cream:#fff3d6; color:#eef2ff;
+    --page-bg:
+      radial-gradient(rgba(255,255,255,.95) 1.6px, transparent 2.2px),
+      radial-gradient(rgba(255,233,168,.9) 1.3px, transparent 1.9px),
+      radial-gradient(ellipse at 78% 4%, rgba(255,248,230,.35), transparent 34%),
+      linear-gradient(180deg,#1b2748 0%,#2b3560 52%,#463a6b 100%);
+    background-size:74px 74px, 118px 118px, auto, auto;
+    background-position:0 0, 34px 52px, 0 0, 0 0;
+  }
+  body[data-theme="noche"] h1, body[data-theme="noche"] .game-title{ color:#ffb3c9; }
+  body[data-theme="noche"] .subtitle, body[data-theme="noche"] .intro,
+  body[data-theme="noche"] h2, body[data-theme="noche"] .progress-label,
+  body[data-theme="noche"] .game-desc, body[data-theme="noche"] .game-status,
+  body[data-theme="noche"] .wallet-empty, body[data-theme="noche"] .wallet-note,
+  body[data-theme="noche"] .game-hint, body[data-theme="noche"] .final-question .q,
+  body[data-theme="noche"] .envelope-to, body[data-theme="noche"] .envelope-hint{ color:#eef2ff; }
+  body[data-theme="noche"] h2 .hl, body[data-theme="noche"] .intro b,
+  body[data-theme="noche"] .game-desc b, body[data-theme="noche"] .envelope-to b,
+  body[data-theme="noche"] .envelope-hint b, body[data-theme="noche"] .final-question .q span,
+  body[data-theme="noche"] .back-btn{ color:#ffb3c9; }
+  body[data-theme="noche"] .progress-hearts{ color:rgba(255,255,255,.35); }
+  body[data-theme="noche"] .levels::before{ border-left-color:rgba(255,179,201,.55); }
+  body[data-theme="noche"] .ambient span{ opacity:.55; }
+
+  body[data-theme="atardecer"] .arena:not(.sky):not(.basket-arena){ background:rgba(255,248,238,.86); }
+  body[data-theme="algodon"] .arena:not(.sky):not(.basket-arena){ background:rgba(255,245,252,.88); }
+  body[data-theme="jardin"] .arena:not(.sky):not(.basket-arena){ background:rgba(248,255,244,.88); }
+  body[data-theme="cielo"] .arena:not(.sky):not(.basket-arena){ background:rgba(245,251,255,.9); }
+  body[data-theme="noche"] .arena:not(.sky):not(.basket-arena){ background:rgba(255,255,255,.95); }
+
+  /* guirnalda de arriba */
+  .garland{
+    position:fixed; top:0; left:0; right:0; z-index:44; pointer-events:none;
+    display:flex; justify-content:space-between; padding:3px 8px 0;
+    font-size:17px; line-height:1; text-shadow:0 1px 0 rgba(255,255,255,.75);
+  }
+  .garland span{ display:inline-block; animation:garlandSway 2.6s ease-in-out infinite alternate; transform-origin:top center; }
+  @keyframes garlandSway{ from{ transform:rotate(-9deg) translateY(0); } to{ transform:rotate(9deg) translateY(3px); } }
+
+  /* selector de fondo */
+  .theme-picker{
+    position:relative; background:rgba(255,255,255,.9); border:2.5px solid var(--ink);
+    border-radius:22px 18px 24px 16px; box-shadow:3px 4px 0 rgba(34,48,74,.18);
+    padding:18px; margin-top:20px; transform:rotate(-.4deg);
+  }
+  .theme-picker::before{
+    content:""; position:absolute; top:-9px; right:40px; width:104px; height:24px;
+    background:rgba(191,227,245,.8); transform:rotate(4deg);
+    border-left:2px dashed rgba(255,255,255,.85); border-right:2px dashed rgba(255,255,255,.85);
+  }
+  .tp-title{ font-family:"Caveat",cursive; font-size:31px; font-weight:700; margin:2px 0 2px; }
+  .tp-title span{ color:var(--red); }
+  .tp-sub{ font-size:15.5px; line-height:1.4; margin:0 0 14px; opacity:.88; }
+  .theme-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:11px; }
+  @media (max-width:480px){ .theme-grid{ grid-template-columns:repeat(2,1fr); } }
+  .theme-btn{
+    position:relative; background:#fff; border:2.5px solid var(--ink); border-radius:16px 18px 14px 20px;
+    padding:7px 7px 9px; color:var(--ink); box-shadow:2px 3px 0 rgba(34,48,74,.16);
+    transition:transform .15s ease;
+  }
+  .theme-btn:nth-child(odd){ transform:rotate(-1deg); }
+  .theme-btn:nth-child(even){ transform:rotate(1deg); }
+  .theme-btn:active{ transform:scale(.94) rotate(0); }
+  .theme-btn .tp-prev{
+    display:grid; place-items:center; height:56px; border-radius:11px; font-size:27px; line-height:1;
+    border:2px dashed rgba(34,48,74,.25); color:var(--red);
+  }
+  .theme-btn .tp-name{ display:block; font-family:"Caveat",cursive; font-size:22px; font-weight:700; line-height:1.1; margin-top:5px; }
+  .theme-btn.active{ border-color:var(--red); box-shadow:0 0 0 4px rgba(244,184,201,.8), 2px 3px 0 rgba(34,48,74,.2); transform:rotate(0) scale(1.03); }
+  .theme-btn.active::after{
+    content:"♥"; position:absolute; top:-13px; right:-7px; width:30px; height:30px;
+    display:grid; place-items:center; border-radius:50% 46% 52% 48%;
+    background:var(--pink); color:#fff; border:2.5px solid var(--ink); font-size:16px;
+    animation:heartBeat 1.3s ease-in-out infinite;
+  }
+  .prev-libreta{ background:linear-gradient(90deg,transparent 0 12px,rgba(201,58,75,.4) 12px 14px,transparent 14px),repeating-linear-gradient(#fdfdf7 0 11px,#dbe7f5 11px 12px); }
+  .prev-atardecer{ background:radial-gradient(circle at 82% 18%,#ffd68c 0 13px,transparent 22px),linear-gradient(180deg,#ffe7c4,#ffd3dc 55%,#e7d6ff); }
+  .prev-algodon{ background:radial-gradient(ellipse at 18% 20%,rgba(249,194,224,.95),transparent 65%),radial-gradient(ellipse at 85% 30%,rgba(191,227,245,.95),transparent 65%),linear-gradient(180deg,#fff5fa,#f3ecff); }
+  .prev-jardin{ background:radial-gradient(rgba(226,84,122,.55) 3px,transparent 4px),linear-gradient(180deg,#eaf7e3,#fff9e8); background-size:22px 22px,auto; }
+  .prev-cielo{ background:radial-gradient(ellipse at 24% 26%,#fff,transparent 62%),radial-gradient(ellipse at 82% 40%,#fff,transparent 60%),linear-gradient(180deg,#bfe6fb,#fff3f7); }
+  .prev-noche{ background:radial-gradient(rgba(255,255,255,.95) 1.5px,transparent 2px),linear-gradient(180deg,#1b2748,#463a6b); background-size:26px 26px,auto; color:#ffe9a8 !important; }
+  .fun-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:15px; }
+  .fun-btn{
+    flex:1; min-width:150px; background:var(--pink); color:#fff; border:2.5px solid var(--ink);
+    border-radius:999px; padding:9px 16px; font-family:"Caveat",cursive; font-size:24px; font-weight:700;
+    box-shadow:2px 3px 0 rgba(34,48,74,.3);
+  }
+  .fun-btn.alt{ background:var(--gold); color:var(--ink); }
+  .fun-btn:active{ transform:scale(.95) rotate(-1deg); }
+  .tp-current{ font-family:"Caveat",cursive; font-size:22px; margin:11px 0 0; text-align:center; color:var(--red); }
+
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
     .ambient{ display:none; }
   }
 </style>
 </head>
-<body>
+<body data-theme="atardecer">
 
 <div class="ambient" id="ambient" aria-hidden="true"></div>
+<div class="garland" id="garland" aria-hidden="true"></div>
 
 <!-- ============ SOBRE ============ -->
 <div class="envelope-overlay" id="envelope-overlay">
@@ -657,8 +804,8 @@
   <section id="home">
     <div class="doodles" aria-hidden="true"><span>♥</span><span class="g">★</span><span class="r">♥</span><span>☾</span><span class="g">♥</span></div>
     <h1>para Verónica</h1>
-    <p class="subtitle">parte 2: ¡ahora con 12 niveles!</p>
-    <p class="intro">Me pediste más… y aquí tienes <b>12 niveles</b> en total: los que ya te encantaron y <b>6 juegos nuevos</b> todavía más ñoños. En cada nivel se desbloquea un <b>vale de verdad</b> para hacer cosas juntos, así que al final tendrás la cartera llenita. Pásalos en orden y quédate con todos. Sin trampas, eh. Bueno… alguna trampita a tu favor sí que hay.</p>
+    <p class="subtitle">parte 2: ¡ahora con fondos a tu gusto!</p>
+    <p class="intro">Me pediste más… y aquí tienes <b>12 niveles</b> en total: los que ya te encantaron y <b>6 juegos nuevos</b> todavía más ñoños. En cada nivel se desbloquea un <b>vale de verdad</b> para hacer cosas juntos, así que al final tendrás la cartera llenita. Pásalos en orden y quédate con todos. Y ojo a lo nuevo: <b>puedes cambiar el fondo de toda la página</b> cuando quieras, justo aquí debajo. Sin trampas, eh. Bueno… alguna trampita a tu favor sí que hay.</p>
 
     <div class="progress-row">
       <span class="progress-hearts" id="progress-hearts" aria-hidden="true"></span>
@@ -667,6 +814,25 @@
         <button class="sound-btn" id="music-btn" type="button">música: no</button>
         <button class="sound-btn" id="sound-btn" type="button">sonido: sí</button>
       </span>
+    </div>
+
+
+    <div class="theme-picker">
+      <p class="tp-title">elige el fondo de <span>tu página</span> ✿</p>
+      <p class="tp-sub">Toca uno y mira cómo cambia todo: el fondo, los corazones que flotan, la guirnalda de arriba… y hasta Corazoncito se pone contento. Pruébalos todos, que para eso están.</p>
+      <div class="theme-grid" id="theme-grid">
+        <button type="button" class="theme-btn active" data-theme-btn="atardecer" aria-pressed="true"><span class="tp-prev prev-atardecer">♥</span><span class="tp-name">atardecer rosa</span></button>
+        <button type="button" class="theme-btn" data-theme-btn="algodon" aria-pressed="false"><span class="tp-prev prev-algodon">♡</span><span class="tp-name">algodón de azúcar</span></button>
+        <button type="button" class="theme-btn" data-theme-btn="noche" aria-pressed="false"><span class="tp-prev prev-noche">★</span><span class="tp-name">noche estrellada</span></button>
+        <button type="button" class="theme-btn" data-theme-btn="jardin" aria-pressed="false"><span class="tp-prev prev-jardin">✿</span><span class="tp-name">jardín de pétalos</span></button>
+        <button type="button" class="theme-btn" data-theme-btn="cielo" aria-pressed="false"><span class="tp-prev prev-cielo">☁</span><span class="tp-name">cielo con nubes</span></button>
+        <button type="button" class="theme-btn" data-theme-btn="libreta" aria-pressed="false"><span class="tp-prev prev-libreta">✎</span><span class="tp-name">libreta de amor</span></button>
+      </div>
+      <div class="fun-row">
+        <button type="button" class="fun-btn" id="theme-random">sorpréndeme ✦</button>
+        <button type="button" class="fun-btn alt" id="heart-rain">lluvia de corazones ♥</button>
+      </div>
+      <p class="tp-current" id="tp-current">ahora mismo: atardecer rosa ♥</p>
     </div>
 
     <div class="love-meter">
@@ -928,6 +1094,84 @@
     document.body.appendChild(s);
     setTimeout(function(){ s.remove(); }, 920);
   }, { passive:true });
+
+
+  /* ---------------- fondos, guirnalda y lluvia ---------------- */
+  var THEMES = {
+    atardecer:{ name:"atardecer rosa", glyphs:["♥","☀","✦","♡"], colors:["#e86a92","#e99b3c","#bf3a5f","#f6c39a"],
+      say:"Atardecer rosa… como el cielo cuando pienso en ti, <b>Verónica</b> ♥" },
+    algodon:{ name:"algodón de azúcar", glyphs:["♡","♥","✿","☁"], colors:["#e58ac0","#b83a6e","#8ec9e8","#c9a8f0"],
+      say:"Algodón de azúcar: dulce, suave y un poquito pegajoso. Como Sergio contigo ♡" },
+    noche:{ name:"noche estrellada", glyphs:["★","☾","✦","♥"], colors:["#ffe9a8","#ffffff","#f4b8c9","#aebadd"],
+      say:"Noche estrellada… busca nuestra constelación, que está en el nivel 12 ★" },
+    jardin:{ name:"jardín de pétalos", glyphs:["✿","♥","❀","♡"], colors:["#e2547a","#3d9970","#f4b8c9","#e8b13c"],
+      say:"Jardín de pétalos. Sergio dice que tú eres la flor más bonita, y yo le creo ✿" },
+    cielo:{ name:"cielo con nubes", glyphs:["☁","♥","✦","♡"], colors:["#ffffff","#e2547a","#7db8dd","#f4b8c9"],
+      say:"Cielo con nubes… contigo hasta las nubes tienen forma de corazón ☁" },
+    libreta:{ name:"libreta de amor", glyphs:["♥","♥","★","✦"], colors:["#f4b8c9","#e2547a","#e8b13c","#f4b8c9"],
+      say:"La libreta de siempre, donde Sergio te escribe cosas bonitas a escondidas ✎" }
+  };
+  var currentTheme = "atardecer";
+
+  (function garland(){
+    var box = $("garland"), glyphs = ["♥","★","✿","☾","♡"];
+    var colors = ["#e2547a","#e8b13c","#e86a92","#8ea2d8","#c93a4b"];
+    for(var i=0;i<24;i++){
+      var sp = document.createElement("span");
+      sp.textContent = glyphs[i % glyphs.length];
+      sp.style.color = colors[i % colors.length];
+      sp.style.animationDelay = (i * 0.14) + "s";
+      box.appendChild(sp);
+    }
+  })();
+
+  function setTheme(id, announce, ev){
+    if(!THEMES[id]) return;
+    currentTheme = id;
+    document.body.setAttribute("data-theme", id);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-btn]"), function(btn){
+      var on = btn.getAttribute("data-theme-btn") === id;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("tp-current").textContent = "ahora mismo: " + THEMES[id].name + " ♥";
+    var t = THEMES[id];
+    Array.prototype.forEach.call(document.querySelectorAll("#ambient span"), function(sp, i){
+      sp.textContent = t.glyphs[i % t.glyphs.length];
+      sp.style.color = t.colors[i % t.colors.length];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#garland span"), function(sp, i){
+      sp.textContent = t.glyphs[i % t.glyphs.length];
+      sp.style.color = t.colors[i % t.colors.length];
+    });
+    if(announce){
+      [659,880,1047].forEach(function(f,i){ setTimeout(function(){ tone(f,0.24,"triangle",0.1); }, i*95); });
+      vibrate(22);
+      confetti(16);
+      if(ev && ev.clientX) burst(ev.clientX, ev.clientY, 14);
+      mascotSay(t.say, 4600);
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-theme-btn]"), function(btn){
+    btn.addEventListener("click", function(ev){
+      setTheme(btn.getAttribute("data-theme-btn"), true, ev);
+    });
+  });
+  $("theme-random").addEventListener("click", function(ev){
+    var ids = Object.keys(THEMES).filter(function(id){ return id !== currentTheme; });
+    setTheme(pick(ids), true, ev);
+  });
+  $("heart-rain").addEventListener("click", function(ev){
+    confetti(64); vibrate([30,50,30]);
+    burst(ev.clientX || window.innerWidth/2, ev.clientY || 200, 18);
+    [784,988,1175,1319].forEach(function(f,i){ setTimeout(function(){ tone(f,0.26,"triangle",0.1); }, i*110); });
+    mascotSay(pick([
+      "¡Lluvia de corazones! Recógelos todos, que son <b>para ti</b> ♥",
+      "Sergio ha encargado esta lluvia especialmente para ti ♥",
+      "Si cada corazón fuera un plan juntos, ya tendríamos para años ♥"
+    ]), 4600);
+  });
+  setTheme("atardecer", false);
 
   /* ---------------- mascota: Corazoncito ---------------- */
   var speechTimer = null;
